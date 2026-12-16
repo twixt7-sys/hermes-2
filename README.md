@@ -1,2 +1,74 @@
-# hermes-2
-Project Hermes Repository
+# Hermes
+
+Everything for running a freelance business, kept in plain files with one small program on top. The full plan is in [PLAN.md](PLAN.md).
+
+## Start here
+
+See where everything stands:
+
+```powershell
+node hermes.mjs
+```
+
+Then work down the "Your profile" list:
+
+1. Open `data/profile.json` and fill in your name, headline, about and email.
+2. Open `data/skills.json` and `data/projects.json`. The entries are drafts taken from your GitHub code. Correct them, add your level and role, then delete `"draft": true` from each one you agree with.
+3. Add what you sell to `data/services.json`, and where people can find you to `data/links.json`.
+
+Add a client:
+
+```powershell
+node hermes.mjs client "Client name"
+```
+
+Add something to your schedule:
+
+```powershell
+node hermes.mjs event "2027-01-15 14:00" "Intro call" client-name
+```
+
+The client folder at the end and the time are both optional.
+
+## What goes where
+
+```
+data/               Facts about you. Safe to publish.
+  profile.json        Name, headline, about, contact
+  services.json       What you sell
+  skills.json         What you can do
+  projects.json       Work to show
+  certifications.json
+  links.json          Sites and profiles
+  profiles/           Text for each platform, one file each
+assets/             Images and files. Safe to publish.
+  brand/  photos/  projects/  certificates/
+website/            Built in phase 2
+business-card/      Built in phase 2
+private/            Never uploaded. Created when you add a client or event.
+  clients/<name>/     client.json and notes.md
+  schedule.json
+hermes.mjs          The program
+```
+
+`private/` exists only on this computer, so back it up yourself. Don't store passwords anywhere in here.
+
+## What each entry looks like
+
+Put entries inside the `[ ]` in each file, with a comma between them.
+
+```json
+{ "name": "Landing page", "result": "A one-page site live in a week", "price_from": "" }
+```
+
+```json
+{ "name": "LinkedIn", "url": "https://" }
+```
+
+```json
+{ "name": "Certificate name", "issuer": "", "date": "2026-05-01", "file": "assets/certificates/name.pdf" }
+```
+
+Those are for `services.json`, `links.json` and `certifications.json`, in that order.
+
+A client's `stage` is one of `lead`, `talking`, `proposal`, `active`, `done` or `lost`. Set `next_step` and `next_date` in their `client.json` and it shows up in your schedule. To clear an event, change its `done` to `true` in `private/schedule.json`.

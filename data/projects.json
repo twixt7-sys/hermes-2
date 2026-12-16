@@ -1,0 +1,20 @@
+[
+  {
+    "name": "KnowingEye",
+    "summary": "Online exam platform that checks identity and analyzes webcam video during the exam, then alerts admins to critical events.",
+    "role": "",
+    "stack": ["Django", "WebSockets", "React", "TypeScript"],
+    "link": "https://github.com/twixt7-sys/project-KnowingEye",
+    "image": "",
+    "draft": true
+  },
+  {
+    "name": "Theria Finance",
+    "summary": "Personal finance web app with accounts, a dashboard, and data backup.",
+    "role": "",
+    "stack": ["React", "TypeScript", "Firebase"],
+    "link": "https://github.com/twixt7-sys/theria-FinanceApp",
+    "image": "",
+    "draft": true
+  }
+]

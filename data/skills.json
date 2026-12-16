@@ -1,0 +1,7 @@
+[
+  { "name": "React", "level": "", "seen_in": ["KnowingEye", "Theria Finance"], "draft": true },
+  { "name": "TypeScript", "level": "", "seen_in": ["KnowingEye", "Theria Finance"], "draft": true },
+  { "name": "Python", "level": "", "seen_in": ["KnowingEye"], "draft": true },
+  { "name": "Django", "level": "", "seen_in": ["KnowingEye"], "draft": true },
+  { "name": "Firebase", "level": "", "seen_in": ["Theria Finance"], "draft": true }
+]

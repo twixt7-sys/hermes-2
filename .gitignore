@@ -1,0 +1,8 @@
+# Clients, schedule and money stay on this computer.
+/private/
+
+.env
+.env.*
+node_modules/
+.DS_Store
+Thumbs.db
