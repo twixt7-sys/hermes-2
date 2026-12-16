@@ -10,6 +10,7 @@ const CLIENTS = "private/clients";
 const SCHEDULE = "private/schedule.json";
 const STAGES = ["lead", "talking", "proposal", "active", "done", "lost"];
 const DAYS_AHEAD = 14;
+const INTAKE = "private/intake.txt";
 
 const HELP = `Hermes commands
 
@@ -17,7 +18,8 @@ const HELP = `Hermes commands
   node hermes.mjs client "Client name"                Add a client
   node hermes.mjs event 2027-01-15 "What"             Add an event
   node hermes.mjs event "2027-01-15 14:00" "What" client-folder
-                                                      Add a timed event for a client`;
+                                                      Add a timed event for a client
+  node hermes.mjs intake                              Progress through private/intake.txt`;
 
 class UserError extends Error {}
 
@@ -100,6 +102,63 @@ function addEvent(when, title, client) {
   console.log(`Added: ${when}  ${title.trim()}`);
 }
 
+
+// Reads private/intake.txt. A question is "[A01] ..." and its answer is whatever
+// follows ">>" until the next question or section divider.
+function readIntake() {
+  if (!existsSync(path(INTAKE))) return null;
+  const sections = [];
+  let section = null;
+  let question = null;
+  let answering = false;
+  for (const line of readFileSync(path(INTAKE), "utf8").split(/\r?\n/)) {
+    const heading = /^==== (.+)$/.exec(line);
+    const id = /^\[([A-Z]{1,2}\d{2}(?:\.\d{2})?)\] (.*)$/.exec(line);
+    if (heading || /^(={4,}|-{4,})\s*$/.test(line)) {
+      answering = false;
+      if (heading) sections.push((section = { title: heading[1], questions: [] }));
+    } else if (id && section) {
+      question = { id: id[1], text: id[2], answer: "" };
+      section.questions.push(question);
+      answering = false;
+    } else if (question && line.startsWith(">>")) {
+      answering = true;
+      question.answer += line.slice(2);
+    } else if (answering) {
+      question.answer += "\n" + line;
+    }
+  }
+  const state = (question) => {
+    const answer = question.answer.trim();
+    return !answer ? "open" : /^later\.?$/i.test(answer) ? "later" : "done";
+  };
+  for (const entry of sections) for (const question of entry.questions) question.state = state(question);
+  return sections.filter((entry) => entry.questions.length);
+}
+
+function showIntake() {
+  const sections = readIntake();
+  if (!sections) throw new UserError(`${INTAKE} does not exist yet.`);
+  const all = sections.flatMap((entry) => entry.questions);
+  const count = (list, wanted) => list.filter((question) => question.state === wanted).length;
+
+  console.log("Intake\n");
+  for (const entry of sections) {
+    const done = count(entry.questions, "done");
+    const later = count(entry.questions, "later");
+    const total = entry.questions.length;
+    const bar = "#".repeat(Math.round((done / total) * 10)).padEnd(10, ".");
+    console.log(`  ${entry.title.replace(/\s+\[[a-z]+\]$/, "").replace(/ PROJECT:/, ":").slice(0, 44).padEnd(46)}${bar}  ${String(done).padStart(3)}/${total}${later ? `  (${later} later)` : ""}`);
+  }
+  const done = count(all, "done");
+  console.log(`\n  ${done} of ${all.length} answered, ${count(all, "later")} marked later.`);
+  const next = all.filter((question) => question.state === "open").slice(0, 3);
+  if (next.length) {
+    console.log("\nNext up");
+    for (const question of next) console.log(`  [${question.id}] ${question.text.slice(0, 90)}`);
+  }
+}
+
 function showStatus() {
   const problems = [];
   // One broken file is reported at the end and doesn't hide everything else.
@@ -140,6 +199,12 @@ function showStatus() {
     const note = items.length ? `${items.length}${drafts ? `, ${drafts} to confirm` : ""}` : "none yet";
     line((items.length && !drafts) || (optional && !items.length), label, optional && !items.length ? "none (optional)" : note);
     for (const item of items) checkAsset(`data/${file}.json (${item.name})`, item.image || item.file);
+  }
+
+  const intake = attempt(() => readIntake(), null);
+  if (intake) {
+    const questions = intake.flatMap((entry) => entry.questions);
+    console.log(`  Intake answered: ${questions.filter((question) => question.state === "done").length} of ${questions.length}  (node hermes.mjs intake)`);
   }
 
   const folders = clientFolders();
@@ -199,6 +264,7 @@ try {
   if (!command || command === "status") showStatus();
   else if (command === "client") addClient(args[0]);
   else if (command === "event") addEvent(...args);
+  else if (command === "intake") showIntake();
   else if (command === "help" || command === "--help") console.log(HELP);
   else throw new UserError(`Hermes doesn't know "${command}".\n\n${HELP}`);
 } catch (error) {

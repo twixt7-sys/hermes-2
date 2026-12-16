@@ -1,1 +1,15 @@
-[]
+[
+  {
+    "name": "GitHub",
+    "url": "https://github.com/twixt7-sys"
+  },
+  {
+    "name": "LinkedIn",
+    "url": "https://www.linkedin.com/in/twixt-jasley-tamera-6aa355257/"
+  },
+  {
+    "name": "LeetCode",
+    "url": "https://leetcode.com/u/busybloo7",
+    "draft": true
+  }
+]

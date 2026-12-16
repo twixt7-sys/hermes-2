@@ -10,11 +10,17 @@ See where everything stands:
 node hermes.mjs
 ```
 
-Then work down the "Your profile" list:
+Your to-do list is in [TODO.md](TODO.md). Then work down the "Your profile" list:
 
 1. Open `data/profile.json` and fill in your name, headline, about and email.
 2. Open `data/skills.json` and `data/projects.json`. The entries are drafts taken from your GitHub code. Correct them, add your level and role, then delete `"draft": true` from each one you agree with.
 3. Add what you sell to `data/services.json`, and where people can find you to `data/links.json`.
+
+Answer the questions in `private/intake.txt` (544 of them), then see your progress:
+
+```powershell
+node hermes.mjs intake
+```
 
 Add a client:
 
@@ -48,6 +54,8 @@ business-card/      Built in phase 2
 private/            Never uploaded. Created when you add a client or event.
   clients/<name>/     client.json and notes.md
   schedule.json
+  intake.txt          Questions to answer, and your answers
+  research/           What was found on GitHub and LinkedIn
 hermes.mjs          The program
 ```
 

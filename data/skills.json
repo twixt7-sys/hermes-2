@@ -1,7 +1,476 @@
 [
-  { "name": "React", "level": "", "seen_in": ["KnowingEye", "Theria Finance"], "draft": true },
-  { "name": "TypeScript", "level": "", "seen_in": ["KnowingEye", "Theria Finance"], "draft": true },
-  { "name": "Python", "level": "", "seen_in": ["KnowingEye"], "draft": true },
-  { "name": "Django", "level": "", "seen_in": ["KnowingEye"], "draft": true },
-  { "name": "Firebase", "level": "", "seen_in": ["Theria Finance"], "draft": true }
+  {
+    "name": "React",
+    "category": "Frontend",
+    "level": "",
+    "seen_in": [
+      "KnowingEye",
+      "Theria Finance",
+      "Theria Household",
+      "TrabaHub",
+      "it-system-2"
+    ],
+    "draft": true
+  },
+  {
+    "name": "TypeScript",
+    "category": "Language",
+    "level": "",
+    "seen_in": [
+      "KnowingEye",
+      "Theria Finance",
+      "Theria Household",
+      "TrabaHub"
+    ],
+    "draft": true
+  },
+  {
+    "name": "JavaScript",
+    "category": "Language",
+    "level": "",
+    "seen_in": [
+      "it-system-2",
+      "project_Hermes"
+    ],
+    "draft": true
+  },
+  {
+    "name": "Python",
+    "category": "Language",
+    "level": "",
+    "seen_in": [
+      "KnowingEye",
+      "ALAGA",
+      "Mini"
+    ],
+    "draft": true
+  },
+  {
+    "name": "Java",
+    "category": "Language",
+    "level": "",
+    "seen_in": [
+      "project_petSim",
+      "simple-java-student-management-system"
+    ],
+    "draft": true
+  },
+  {
+    "name": "Dart",
+    "category": "Language",
+    "level": "",
+    "seen_in": [
+      "LCC-GradeTrack"
+    ],
+    "draft": true
+  },
+  {
+    "name": "C / C++",
+    "category": "Language",
+    "level": "",
+    "seen_in": [
+      "Arduino-Projects"
+    ],
+    "draft": true
+  },
+  {
+    "name": "PHP",
+    "category": "Language",
+    "level": "",
+    "seen_in": [
+      "DropH"
+    ],
+    "draft": true
+  },
+  {
+    "name": "GDScript",
+    "category": "Language",
+    "level": "",
+    "seen_in": [
+      "project_JAIA"
+    ],
+    "draft": true
+  },
+  {
+    "name": "Django / DRF",
+    "category": "Backend",
+    "level": "",
+    "seen_in": [
+      "KnowingEye"
+    ],
+    "draft": true
+  },
+  {
+    "name": "FastAPI",
+    "category": "Backend",
+    "level": "",
+    "seen_in": [
+      "TrabaHub",
+      "STeemBang"
+    ],
+    "draft": true
+  },
+  {
+    "name": "Flask",
+    "category": "Backend",
+    "level": "",
+    "seen_in": [
+      "ALAGA",
+      "project_Mini"
+    ],
+    "draft": true
+  },
+  {
+    "name": "WebSockets (Django Channels)",
+    "category": "Backend",
+    "level": "",
+    "seen_in": [
+      "KnowingEye"
+    ],
+    "draft": true
+  },
+  {
+    "name": "JWT authentication",
+    "category": "Backend",
+    "level": "",
+    "seen_in": [
+      "KnowingEye",
+      "TrabaHub"
+    ],
+    "draft": true
+  },
+  {
+    "name": "Vue",
+    "category": "Frontend",
+    "level": "",
+    "seen_in": [
+      "STeemBang",
+      "first-vue-project"
+    ],
+    "draft": true
+  },
+  {
+    "name": "Angular",
+    "category": "Frontend",
+    "level": "",
+    "seen_in": [
+      "ALAGA"
+    ],
+    "draft": true
+  },
+  {
+    "name": "Tailwind CSS",
+    "category": "Frontend",
+    "level": "",
+    "seen_in": [
+      "KnowingEye",
+      "Theria Finance",
+      "Theria Household",
+      "TrabaHub"
+    ],
+    "draft": true
+  },
+  {
+    "name": "Vite",
+    "category": "Frontend",
+    "level": "",
+    "seen_in": [
+      "KnowingEye",
+      "Theria Finance",
+      "Theria Household"
+    ],
+    "draft": true
+  },
+  {
+    "name": "Progressive web apps (offline-first)",
+    "category": "Frontend",
+    "level": "",
+    "seen_in": [
+      "Theria Finance"
+    ],
+    "draft": true
+  },
+  {
+    "name": "Flutter",
+    "category": "Mobile",
+    "level": "",
+    "seen_in": [
+      "LCC-GradeTrack"
+    ],
+    "draft": true
+  },
+  {
+    "name": "React Native",
+    "category": "Mobile",
+    "level": "",
+    "seen_in": [
+      "project_Mini"
+    ],
+    "draft": true
+  },
+  {
+    "name": "Firebase (Auth, Firestore, App Check, AI Logic)",
+    "category": "Cloud",
+    "level": "",
+    "seen_in": [
+      "Theria Finance",
+      "Theria Household",
+      "it-system-2",
+      "project_Mini"
+    ],
+    "draft": true
+  },
+  {
+    "name": "Firestore security rules",
+    "category": "Cloud",
+    "level": "",
+    "seen_in": [
+      "it-system-2"
+    ],
+    "draft": true
+  },
+  {
+    "name": "PostgreSQL / SQLite / MySQL",
+    "category": "Data",
+    "level": "",
+    "seen_in": [
+      "KnowingEye",
+      "ALAGA",
+      "TrabaHub"
+    ],
+    "draft": true
+  },
+  {
+    "name": "Computer vision (YOLOv8, MediaPipe)",
+    "category": "AI",
+    "level": "",
+    "seen_in": [
+      "KnowingEye"
+    ],
+    "draft": true
+  },
+  {
+    "name": "Generative AI features (Gemini via Firebase)",
+    "category": "AI",
+    "level": "",
+    "seen_in": [
+      "Theria Finance",
+      "Theria Household"
+    ],
+    "draft": true
+  },
+  {
+    "name": "Automated testing (Vitest, Playwright, pytest)",
+    "category": "Quality",
+    "level": "",
+    "seen_in": [
+      "Theria Finance",
+      "KnowingEye"
+    ],
+    "draft": true
+  },
+  {
+    "name": "CI with GitHub Actions",
+    "category": "Quality",
+    "level": "",
+    "seen_in": [
+      "KnowingEye",
+      "Theria Finance",
+      "LCC-GradeTrack"
+    ],
+    "draft": true
+  },
+  {
+    "name": "Git and GitHub",
+    "category": "Tools",
+    "level": "",
+    "seen_in": [
+      "all"
+    ],
+    "draft": true
+  },
+  {
+    "name": "Godot game development",
+    "category": "Games",
+    "level": "",
+    "seen_in": [
+      "project_JAIA"
+    ],
+    "draft": true
+  },
+  {
+    "name": "Deployment (Vercel, Railway, Render)",
+    "category": "Cloud",
+    "level": "",
+    "seen_in": [
+      "KnowingEye",
+      "Theria Finance",
+      "Theria Household"
+    ],
+    "draft": true
+  },
+  {
+    "name": "Project management and documentation",
+    "category": "Practice",
+    "level": "",
+    "seen_in": [
+      "KnowingEye",
+      "AquaVision",
+      "Theria Household"
+    ],
+    "draft": true
+  },
+  {
+    "name": "Photoshop, Lightroom, Premiere, After Effects, Blender, Aseprite",
+    "category": "Creative",
+    "level": "",
+    "seen_in": [
+      "listed on your GitHub profile, no repository evidence"
+    ],
+    "draft": true
+  },
+  {
+    "name": "System architecture",
+    "category": "Practice",
+    "level": "",
+    "seen_in": [
+      "LinkedIn"
+    ],
+    "draft": true
+  },
+  {
+    "name": "System analysis",
+    "category": "Practice",
+    "level": "",
+    "seen_in": [
+      "LinkedIn"
+    ],
+    "draft": true
+  },
+  {
+    "name": "UI/UX design",
+    "category": "Creative",
+    "level": "",
+    "seen_in": [
+      "LinkedIn"
+    ],
+    "draft": true
+  },
+  {
+    "name": "Sound design",
+    "category": "Creative",
+    "level": "",
+    "seen_in": [
+      "LinkedIn"
+    ],
+    "draft": true
+  },
+  {
+    "name": "Editing",
+    "category": "Creative",
+    "level": "",
+    "seen_in": [
+      "LinkedIn"
+    ],
+    "draft": true
+  },
+  {
+    "name": "Canva",
+    "category": "Creative",
+    "level": "",
+    "seen_in": [
+      "LinkedIn"
+    ],
+    "draft": true
+  },
+  {
+    "name": "Technical communication",
+    "category": "Practice",
+    "level": "",
+    "seen_in": [
+      "LinkedIn"
+    ],
+    "draft": true
+  },
+  {
+    "name": "Product development",
+    "category": "Practice",
+    "level": "",
+    "seen_in": [
+      "LinkedIn"
+    ],
+    "draft": true
+  },
+  {
+    "name": "Creative pitching",
+    "category": "Practice",
+    "level": "",
+    "seen_in": [
+      "LinkedIn"
+    ],
+    "draft": true
+  },
+  {
+    "name": "Business development",
+    "category": "Practice",
+    "level": "",
+    "seen_in": [
+      "LinkedIn"
+    ],
+    "draft": true
+  },
+  {
+    "name": "Writing",
+    "category": "Practice",
+    "level": "",
+    "seen_in": [
+      "LinkedIn"
+    ],
+    "draft": true
+  },
+  {
+    "name": "Research skills",
+    "category": "Practice",
+    "level": "",
+    "seen_in": [
+      "LinkedIn"
+    ],
+    "draft": true
+  },
+  {
+    "name": "Artificial intelligence and prompt engineering",
+    "category": "AI",
+    "level": "",
+    "seen_in": [
+      "LinkedIn"
+    ],
+    "draft": true
+  },
+  {
+    "name": "NotebookLM",
+    "category": "AI",
+    "level": "",
+    "seen_in": [
+      "LinkedIn"
+    ],
+    "draft": true
+  },
+  {
+    "name": "Information security and endpoint security",
+    "category": "Security",
+    "level": "",
+    "seen_in": [
+      "LinkedIn"
+    ],
+    "draft": true
+  },
+  {
+    "name": "Networking (Internet Protocol)",
+    "category": "Security",
+    "level": "",
+    "seen_in": [
+      "LinkedIn"
+    ],
+    "draft": true
+  }
 ]

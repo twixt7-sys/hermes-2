@@ -1,1 +1,72 @@
-[]
+[
+  {
+    "name": "AI for Data Analysis",
+    "issuer": "Google",
+    "date": "2026-07",
+    "file": "",
+    "draft": true
+  },
+  {
+    "name": "AI for Writing and Communication",
+    "issuer": "Google",
+    "date": "2026-07",
+    "file": "",
+    "draft": true
+  },
+  {
+    "name": "AI for Research and Insights",
+    "issuer": "Google",
+    "date": "2026-07",
+    "file": "",
+    "draft": true
+  },
+  {
+    "name": "Hackathon Challenge 2026",
+    "issuer": "Department of Trade and Industry",
+    "date": "2026-07",
+    "file": "",
+    "draft": true
+  },
+  {
+    "name": "Introduction to Cybersecurity",
+    "issuer": "Cisco Networking Academy",
+    "date": "2026-05",
+    "file": "",
+    "draft": true
+  },
+  {
+    "name": "Endpoint Security",
+    "issuer": "Cisco Networking Academy",
+    "date": "2026-05",
+    "file": "",
+    "draft": true
+  },
+  {
+    "name": "Essentials of Management Information Systems and Cybersecurity",
+    "issuer": "UniAthena",
+    "date": "2026-04",
+    "file": "",
+    "draft": true
+  },
+  {
+    "name": "Test of Practical Competency in ICT (TOPCIT), Level 2",
+    "issuer": "Institute for Information & Communications Technology Promotion",
+    "date": "2026-01",
+    "file": "",
+    "draft": true
+  },
+  {
+    "name": "Regional Organization Leadership Award",
+    "issuer": "Philippine Society of Information Technology Students",
+    "date": "2024-08",
+    "file": "",
+    "draft": true
+  },
+  {
+    "name": "CreateLabz Workshop Completion",
+    "issuer": "CreateLabz",
+    "date": "2018-01",
+    "file": "",
+    "draft": true
+  }
+]

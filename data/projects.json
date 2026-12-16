@@ -1,20 +1,172 @@
 [
   {
     "name": "KnowingEye",
-    "summary": "Online exam platform that checks identity and analyzes webcam video during the exam, then alerts admins to critical events.",
+    "summary": "Full-stack online exam platform that verifies identity and analyzes webcam video in real time (face, head pose, gaze, posture), then alerts admins to critical events and produces reports.",
     "role": "",
-    "stack": ["Django", "WebSockets", "React", "TypeScript"],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Django",
+      "Channels",
+      "YOLOv8",
+      "MediaPipe",
+      "PostgreSQL"
+    ],
     "link": "https://github.com/twixt7-sys/project-KnowingEye",
+    "demo": "https://project-knowing-eye.vercel.app",
     "image": "",
+    "status": "needs case study, screenshots, demo-mode note",
     "draft": true
   },
   {
     "name": "Theria Finance",
-    "summary": "Personal finance web app with accounts, a dashboard, and data backup.",
+    "summary": "Offline-first personal finance app that models money as flows between accounts and streams, with budgets, savings goals and an in-app AI buddy.",
     "role": "",
-    "stack": ["React", "TypeScript", "Firebase"],
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Tailwind",
+      "Firebase",
+      "Playwright"
+    ],
     "link": "https://github.com/twixt7-sys/theria-FinanceApp",
+    "demo": "https://theria-finance-app.vercel.app",
     "image": "",
+    "status": "live; fix the balance-ledger gap, add screenshots",
+    "draft": true
+  },
+  {
+    "name": "Theria Household",
+    "summary": "Household monitoring app that answers 'what is the state of my home?' in seconds: stock, bills, deadlines and a companion assistant.",
+    "role": "",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Firebase",
+      "Tailwind"
+    ],
+    "link": "https://github.com/twixt7-sys/theria-household",
+    "demo": "https://theria-household.vercel.app",
+    "image": "",
+    "status": "phases 9-10 unfinished; pick one companion name",
+    "draft": true
+  },
+  {
+    "name": "ALAGA",
+    "summary": "E-commerce app for a pet-supplies store with customer and owner roles: browsing, cart, checkout without online payment, ratings and a sales report.",
+    "role": "",
+    "stack": [
+      "Flask",
+      "Angular",
+      "MySQL"
+    ],
+    "link": "https://github.com/twixt7-sys/project-ALAGA",
+    "demo": "",
+    "image": "",
+    "status": "needs deployed demo, remove committed virtualenv",
+    "draft": true
+  },
+  {
+    "name": "LCC GradeTrack",
+    "summary": "Offline Android app for tracking scores and computing weighted grades and GWA, with targets, reminders and PIN or fingerprint lock.",
+    "role": "",
+    "stack": [
+      "Flutter",
+      "Dart",
+      "SQLite"
+    ],
+    "link": "https://github.com/twixt7-sys/LCC-GradeTrack",
+    "demo": "",
+    "image": "",
+    "status": "needs release APK and store-style screenshots",
+    "draft": true
+  },
+  {
+    "name": "Mini",
+    "summary": "Mini social media mobile app with posts, likes and comments.",
+    "role": "",
+    "stack": [
+      "React Native",
+      "Flask",
+      "Firebase"
+    ],
+    "link": "https://github.com/twixt7-sys/project_Mini",
+    "demo": "",
+    "image": "",
+    "status": "needs setup instructions",
+    "draft": true
+  },
+  {
+    "name": "JAIA",
+    "summary": "Fantasy survival adventure mobile game with real-time combat and proficiency-based growth.",
+    "role": "",
+    "stack": [
+      "Godot",
+      "GDScript"
+    ],
+    "link": "https://github.com/twixt7-sys/project_JAIA",
+    "demo": "",
+    "image": "",
+    "status": "needs playable build and trailer",
+    "draft": true
+  },
+  {
+    "name": "TrabaHub",
+    "summary": "Job listings and PESO announcements portal.",
+    "role": "",
+    "stack": [
+      "React",
+      "FastAPI",
+      "MySQL",
+      "Tailwind"
+    ],
+    "link": "https://github.com/twixt7-sys/TrabaHub",
+    "demo": "",
+    "image": "",
+    "status": "MVP; needs screenshots, tests, demo",
+    "draft": true
+  },
+  {
+    "name": "STeemBang",
+    "summary": "Fitness tracking mobile app.",
+    "role": "",
+    "stack": [
+      "FastAPI",
+      "Vue"
+    ],
+    "link": "https://github.com/twixt7-sys/STeemBang",
+    "demo": "",
+    "image": "",
+    "status": "README is one line; needs everything",
+    "draft": true
+  },
+  {
+    "name": "LCC BSIT Evaluation System",
+    "summary": "Teacher evaluation and course survey system with student sign-in, live admin dashboards and tested security rules.",
+    "role": "",
+    "stack": [
+      "React",
+      "Firebase"
+    ],
+    "link": "https://github.com/twixt7-sys/it-system-2",
+    "demo": "",
+    "image": "",
+    "status": "remove committed node_modules; confirm it may be shown",
+    "draft": true
+  },
+  {
+    "name": "AquaVision",
+    "summary": "Concept and knowledge base for an AI aquaculture platform in three phases, from a free farming guide to drone and sensor monitoring.",
+    "role": "",
+    "stack": [
+      "Product design",
+      "Research"
+    ],
+    "link": "https://github.com/twixt7-sys/AquaVision",
+    "demo": "",
+    "image": "",
+    "status": "clarify your role and whether it is a thesis",
     "draft": true
   }
 ]
