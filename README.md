@@ -71,7 +71,7 @@ data/               Facts about you. Safe to publish.
   profiles/           Text for each platform, one file each
 assets/             Images and files. Safe to publish.
   brand/  photos/  projects/  certificates/
-website/            Built by "build". Only style.css is edited by hand.
+website/            The site. style.css, site.js and steel.js are edited by hand. "build" writes the rest.
 business-card/      Built by "build". card.pdf is ready for a print shop.
 templates/          Proposal, agreement, client interview, project README
 private/            Never uploaded. Created when you add a client or event.
@@ -104,6 +104,8 @@ Put entries inside the `[ ]` in each file, with a comma between them.
 
 Those are for `services.json`, `links.json` and `certifications.json`, in that order.
 
-In `projects.json`, `"featured": 1` puts a project first on the website, and `"more": true` lists it under smaller projects.
+In `projects.json`, `"featured": 1` puts a project first on the website, and `"more": true` lists it under smaller projects. `"by_hand"` and `"hand_note"` are the handwritten line it gets in the opening scene. `"stage"` picks its demo: `gaze`, `ratings`, `records`, `attendance` or `money`. A project without a `"stage"` is shown without one.
+
+`assets/brand/share.png` is the picture people see when you share the link. It has your business name in it, so make a new one if that changes.
 
 A client's `stage` is one of `lead`, `talking`, `proposal`, `active`, `done` or `lost`. Set `next_step` and `next_date` in their `client.json` and it shows up in your schedule. To clear an event, change its `done` to `true` in `private/schedule.json`.

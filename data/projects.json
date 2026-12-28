@@ -21,7 +21,9 @@
     "answer": "The webcam is checked in real time, and the examiner gets an alert when something looks wrong.",
     "hard_part": "Getting webcam analysis to run in real time during an exam.",
     "featured": 1,
-    "image_alt": "The examiner's live monitoring screen, shown with sample data."
+    "image_alt": "The examiner's live monitoring screen, shown with sample data.",
+    "stage": "gaze",
+    "hand_note": "one proctor, 40 faces"
   },
   {
     "name": "Faculty Evaluation System",
@@ -41,7 +43,9 @@
     "demo": "",
     "image": "",
     "status": "live with users; refactor the frontend by 2027-01-05, then take screenshots with sample data",
-    "featured": 2
+    "featured": 2,
+    "stage": "ratings",
+    "hand_note": "add it all up. again."
   },
   {
     "name": "Student Management System",
@@ -59,7 +63,9 @@
     "demo": "",
     "image": "",
     "status": "built with a teammate who owns the repository; ask before showing screenshots",
-    "featured": 3
+    "featured": 3,
+    "stage": "records",
+    "hand_note": "which drawer??"
   },
   {
     "name": "BSIT Attendance System",
@@ -80,7 +86,9 @@
     "demo": "",
     "image": "",
     "status": "used before, server currently down; built with a teammate who owns the repository",
-    "featured": 4
+    "featured": 4,
+    "stage": "attendance",
+    "hand_note": "who signed for who?"
   },
   {
     "name": "Theria Finance",
@@ -103,7 +111,9 @@
     "answer": "Every peso in or out takes a few taps, and the app shows where the month went.",
     "hard_part": "Connecting everything to a cloud database and an AI assistant while keeping it usable offline.",
     "featured": 5,
-    "image_alt": "The Theria Finance dashboard, shown with sample data."
+    "image_alt": "The Theria Finance dashboard, shown with sample data.",
+    "stage": "money",
+    "hand_note": "where did 500 go"
   },
   {
     "name": "Theria Household",
