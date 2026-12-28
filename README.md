@@ -36,6 +36,26 @@ node hermes.mjs event "2027-01-15 14:00" "Intro call" client-name
 
 The client folder at the end and the time are both optional.
 
+Save a note, so everything ends up in one place:
+
+```powershell
+node hermes.mjs note "Ask about the logo"
+```
+
+Start a proposal, or an agreement, for a client who already has a folder:
+
+```powershell
+node hermes.mjs proposal client-name "Booking system"
+```
+
+Rebuild the website and business card after changing anything in `data/` or `assets/`:
+
+```powershell
+node hermes.mjs build
+```
+
+Then open `website/index.html` in your browser. Entries marked `"draft": true` are left out.
+
 ## What goes where
 
 ```
@@ -49,14 +69,17 @@ data/               Facts about you. Safe to publish.
   profiles/           Text for each platform, one file each
 assets/             Images and files. Safe to publish.
   brand/  photos/  projects/  certificates/
-website/            Built in phase 2
-business-card/      Built in phase 2
+website/            Built by "build". Only style.css is edited by hand.
+business-card/      Built by "build". card.pdf is ready for a print shop.
+templates/          Proposal, agreement, client interview, project README
 private/            Never uploaded. Created when you add a client or event.
   clients/<name>/     client.json and notes.md
   schedule.json
+  notes.md            Your notes
+  goals.md            Targets and pricing notes
   intake.txt          Questions to answer, and your answers
   research/           What was found on GitHub and LinkedIn
-hermes.mjs          The program
+hermes.mjs, lib/    The program
 ```
 
 `private/` exists only on this computer, so back it up yourself. Don't store passwords anywhere in here.
@@ -66,7 +89,7 @@ hermes.mjs          The program
 Put entries inside the `[ ]` in each file, with a comma between them.
 
 ```json
-{ "name": "Landing page", "result": "A one-page site live in a week", "price_from": "" }
+{ "name": "Landing page", "result": "A one-page site live in a week", "for": "Small shops", "time": "7 days", "price_from": "PHP 3,500", "includes": ["Contact details"] }
 ```
 
 ```json
@@ -78,5 +101,7 @@ Put entries inside the `[ ]` in each file, with a comma between them.
 ```
 
 Those are for `services.json`, `links.json` and `certifications.json`, in that order.
+
+In `projects.json`, `"featured": 1` puts a project first on the website, and `"more": true` lists it under smaller projects.
 
 A client's `stage` is one of `lead`, `talking`, `proposal`, `active`, `done` or `lost`. Set `next_step` and `next_date` in their `client.json` and it shows up in your schedule. To clear an event, change its `done` to `true` in `private/schedule.json`.

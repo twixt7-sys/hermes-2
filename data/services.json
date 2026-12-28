@@ -1,1 +1,41 @@
-[]
+[
+  {
+    "name": "Business website",
+    "result": "A fast, mobile-friendly site that introduces your business and takes inquiries.",
+    "for": "Businesses that want to reach more people than a social media page can.",
+    "includes": [
+      "Photo showcase",
+      "Products or services list",
+      "About and owner profile",
+      "Contact details and inquiries"
+    ],
+    "excludes": [
+      "Databases",
+      "APIs",
+      "Connected devices"
+    ],
+    "time": "7 to 14 days",
+    "price_from": "PHP 3,500"
+  },
+  {
+    "name": "Business system",
+    "result": "A secure, custom system that takes over work your team does by hand.",
+    "for": "Businesses and schools that have trouble keeping up with daily operations.",
+    "includes": [
+      "Built around how your team works",
+      "Room to grow as you do"
+    ],
+    "excludes": [],
+    "time": "7 to 30 days",
+    "price_from": "PHP 7,500",
+    "price_to": "PHP 30,000"
+  },
+  {
+    "name": "Asset creation and data handling",
+    "result": "Marketing assets and data work, done for you.",
+    "for": "Businesses that need help with marketing or handling data.",
+    "time": "Varies",
+    "price_from": "100 to 200 per video (confirm the currency)",
+    "draft": true
+  }
+]

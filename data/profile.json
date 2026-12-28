@@ -1,9 +1,22 @@
 {
-  "name": "Twixt Tamera",
-  "headline": "",
-  "about": "",
+  "name": "Twixt Jasley Tamera",
+  "short_name": "Twixt Tamera",
+  "call_me": "Twixt",
+  "pronouns": "he/him",
+  "business": "Theria Solutions",
+  "headline": "Solutions developer",
+  "about": "I'm Twixt, a solutions developer in Davao de Oro. I'm finishing a degree in Information Technology and already work part-time in IT support, so I see every day where paperwork slows people down.\n\nI've built systems for real offices while studying. The one I'm proudest of runs faculty evaluation for a whole college, and I built it on my own. I also lead an IT student organization of more than 300 members, and I spent six years as a private tutor, so I'm used to explaining technical things plainly.\n\nI speak English, Tagalog and Bisaya.",
+  "about_draft": true,
   "email": "",
-  "location": "Philippines",
-  "timezone": "",
+  "phone": "+63 907 094 9100",
+  "location": "Davao de Oro, Philippines",
+  "timezone": "Philippine time (UTC+8)",
+  "hours": "Weekdays, 9am to 6pm",
+  "languages": [
+    "English",
+    "Tagalog",
+    "Bisaya"
+  ],
+  "website": "https://twixttamera.xyz",
   "photo": ""
 }

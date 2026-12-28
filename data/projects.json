@@ -1,8 +1,8 @@
 [
   {
     "name": "KnowingEye",
-    "summary": "Full-stack online exam platform that verifies identity and analyzes webcam video in real time (face, head pose, gaze, posture), then alerts admins to critical events and produces reports.",
-    "role": "",
+    "summary": "A web system that runs exams and watches over them. It checks who is taking the test, analyzes the webcam in real time, and alerts the examiner when something looks wrong.",
+    "role": "Lead full-stack developer, capstone team",
     "stack": [
       "React",
       "TypeScript",
@@ -13,15 +13,79 @@
       "PostgreSQL"
     ],
     "link": "https://github.com/twixt7-sys/project-KnowingEye",
-    "demo": "https://project-knowing-eye.vercel.app",
+    "demo": "",
+    "image": "assets/projects/knowingeye.webp",
+    "status": "polished; redeploy the demo (the old address is gone) and write the case study",
+    "for": "Admission testing at the Wellness and Care Center, Legacy College of Compostela",
+    "by_hand": "Watching over exams",
+    "answer": "The webcam is checked in real time, and the examiner gets an alert when something looks wrong.",
+    "hard_part": "Getting webcam analysis to run in real time during an exam.",
+    "featured": 1,
+    "image_alt": "The examiner's live monitoring screen, shown with sample data."
+  },
+  {
+    "name": "Faculty Evaluation System",
+    "summary": "Handles faculty evaluation for a whole college in one place, from student sign-in to finished reports.",
+    "role": "Solo developer",
+    "for": "Wellness and Care Center, Legacy College of Compostela",
+    "by_hand": "Evaluation forms",
+    "answer": "Students answer online, and the results compile themselves into reports.",
+    "result": "Covers around 1,500 students and more than 50 teachers.",
+    "hard_part": "There was no student or course list to start from, so students register themselves and their subjects.",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Firebase"
+    ],
+    "link": "",
+    "demo": "",
     "image": "",
-    "status": "needs case study, screenshots, demo-mode note",
-    "draft": true
+    "status": "live with users; refactor the frontend by 2027-01-05, then take screenshots with sample data",
+    "featured": 2
+  },
+  {
+    "name": "Student Management System",
+    "summary": "A web system that helps a college's student affairs office manage student records and daily work.",
+    "role": "Co-developer",
+    "for": "Office of Student Affairs and Services, Legacy College of Compostela",
+    "by_hand": "Student records",
+    "answer": "The office works from one shared system instead of separate files.",
+    "stack": [
+      "Laravel",
+      "React",
+      "Tailwind"
+    ],
+    "link": "",
+    "demo": "",
+    "image": "",
+    "status": "built with a teammate who owns the repository; ask before showing screenshots",
+    "featured": 3
+  },
+  {
+    "name": "BSIT Attendance System",
+    "summary": "QR attendance for department events. Students scan a code at the venue, and organizers get the attendance data without encoding it.",
+    "role": "Co-developer",
+    "for": "BS Information Technology department, Legacy College of Compostela",
+    "by_hand": "Event attendance",
+    "answer": "Students scan a QR code that changes every 7 seconds, so nobody can check in for a friend.",
+    "result": "Used at real department events.",
+    "hard_part": "Stopping students from sharing the QR code. It now changes every 7 seconds.",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Express",
+      "MySQL"
+    ],
+    "link": "",
+    "demo": "",
+    "image": "",
+    "status": "used before, server currently down; built with a teammate who owns the repository",
+    "featured": 4
   },
   {
     "name": "Theria Finance",
-    "summary": "Offline-first personal finance app that models money as flows between accounts and streams, with budgets, savings goals and an in-app AI buddy.",
-    "role": "",
+    "summary": "A personal finance app that tracks where money comes from and where it goes, and works offline.",
+    "role": "Solo developer",
     "stack": [
       "React",
       "TypeScript",
@@ -32,9 +96,14 @@
     ],
     "link": "https://github.com/twixt7-sys/theria-FinanceApp",
     "demo": "https://theria-finance-app.vercel.app",
-    "image": "",
-    "status": "live; fix the balance-ledger gap, add screenshots",
-    "draft": true
+    "image": "assets/projects/theria-finance.webp",
+    "status": "live; works but rough. Make it simpler, fix the balance-ledger gap",
+    "for": "Myself, and friends who now use it too",
+    "by_hand": "Tracking expenses",
+    "answer": "Every peso in or out takes a few taps, and the app shows where the month went.",
+    "hard_part": "Connecting everything to a cloud database and an AI assistant while keeping it usable offline.",
+    "featured": 5,
+    "image_alt": "The Theria Finance dashboard, shown with sample data."
   },
   {
     "name": "Theria Household",
@@ -54,8 +123,8 @@
   },
   {
     "name": "ALAGA",
-    "summary": "E-commerce app for a pet-supplies store with customer and owner roles: browsing, cart, checkout without online payment, ratings and a sales report.",
-    "role": "",
+    "summary": "An online store for pet supplies, with a landing page, product listings, cart and checkout.",
+    "role": "Solo developer",
     "stack": [
       "Flask",
       "Angular",
@@ -64,13 +133,14 @@
     "link": "https://github.com/twixt7-sys/project-ALAGA",
     "demo": "",
     "image": "",
-    "status": "needs deployed demo, remove committed virtualenv",
-    "draft": true
+    "status": "works but rough; database needs rewiring, finish later",
+    "for": "School project",
+    "more": true
   },
   {
     "name": "LCC GradeTrack",
-    "summary": "Offline Android app for tracking scores and computing weighted grades and GWA, with targets, reminders and PIN or fingerprint lock.",
-    "role": "",
+    "summary": "An offline mobile app that helps students track their scores and work out their grades.",
+    "role": "Solo developer",
     "stack": [
       "Flutter",
       "Dart",
@@ -79,13 +149,14 @@
     "link": "https://github.com/twixt7-sys/LCC-GradeTrack",
     "demo": "",
     "image": "",
-    "status": "needs release APK and store-style screenshots",
-    "draft": true
+    "status": "polished; needs documentation and a release APK",
+    "for": "Students of Legacy College of Compostela",
+    "more": true
   },
   {
     "name": "Mini",
-    "summary": "Mini social media mobile app with posts, likes and comments.",
-    "role": "",
+    "summary": "A mobile social media app with custom visuals.",
+    "role": "Solo developer",
     "stack": [
       "React Native",
       "Flask",
@@ -94,12 +165,12 @@
     "link": "https://github.com/twixt7-sys/project_Mini",
     "demo": "",
     "image": "",
-    "status": "needs setup instructions",
-    "draft": true
+    "status": "prototype; finish later",
+    "for": "School project"
   },
   {
     "name": "JAIA",
-    "summary": "Fantasy survival adventure mobile game with real-time combat and proficiency-based growth.",
+    "summary": "A survival adventure game with art I made myself.",
     "role": "",
     "stack": [
       "Godot",
@@ -157,8 +228,8 @@
   },
   {
     "name": "AquaVision",
-    "summary": "Concept and knowledge base for an AI aquaculture platform in three phases, from a free farming guide to drone and sensor monitoring.",
-    "role": "",
+    "summary": "A prototype tool that helps fish farmers in Davao de Oro monitor their farms and track feeding.",
+    "role": "Co-developer",
     "stack": [
       "Product design",
       "Research"
@@ -166,7 +237,8 @@
     "link": "https://github.com/twixt7-sys/AquaVision",
     "demo": "",
     "image": "",
-    "status": "clarify your role and whether it is a thesis",
-    "draft": true
+    "status": "prototype; leave as is",
+    "for": "Hackathon entry",
+    "more": true
   }
 ]

@@ -44,30 +44,26 @@ Retest after 1 day, 3 days, 7 days, 14 days and 30 days. Spacing the tests is wh
 function hermes { node "C:\Users\Twixt\Documents\hermes\hermes.mjs" @args }
 ```
 
-## 2. Fill it in (week 1)
+## 2. Before the website goes live (target: January 5)
 
-Answer in `private/intake.txt`. Check progress with `node hermes.mjs intake`.
+- [ ] Save `private/intake.txt` in VS Code (Ctrl+S).
+- [ ] Read the About text in `data/profile.json`. Change what isn't you, then delete the `about_draft` line.
+- [ ] Create your professional email and put it in `data/profile.json`.
+- [ ] Buy the domain. The QR code on the card points to it, so don't print cards before the site is live there.
+- [ ] Take a photo, save it in `assets/photos/`, and put its path in `photo`.
+- [ ] Put the KnowingEye demo back online. Its old address no longer works.
+- [ ] Ask your teammate if the Student Management System and the attendance system may be on your site.
+- [ ] Ask the college if you may name it as a client.
+- [ ] Run `node hermes.mjs build`, then open `website/index.html` and read every line.
 
-- [ ] Section A, Identity and contact (15 min)
-- [ ] Section B, Positioning and goals (30 min)
-- [ ] Section C, Services and pricing (30 min)
-- [ ] Section D, Skills: mark each of the 33 skills with a level, or write `drop` (30 min)
-- [ ] Sign in to LinkedIn in the browser pane and tell Claude, or paste section I by hand (10 min)
-- [ ] Section P, one project at a time. Start with KnowingEye (20 min each)
-- [ ] Section R, Privacy decisions (10 min). Do this before anything is published.
-- [ ] Then E to O and Q, S, whenever you have a spare hour
+## 3. Still to confirm in data/
 
-Tell Claude when a section is done, and it moves your answers into `data/*.json`.
+- [ ] `data/skills.json`: the skills you marked "later" are still drafts.
+- [ ] `data/services.json`: the third service needs a clear price and currency.
+- [ ] `data/projects.json`: JAIA, TrabaHub, STeemBang, Theria Household and the evaluation system in `it-system-2`.
+- [ ] `data/certifications.json`: put the certificate files in `assets/certificates/`.
 
-## 3. Review what was pulled from GitHub (week 1)
-
-- [ ] `data/skills.json`: delete `"draft": true` on skills you agree with, add a level.
-- [ ] `data/projects.json`: correct each summary, fill `role`, delete `draft` when happy.
-- [ ] `data/links.json`: confirm LeetCode, decide on Instagram and Facebook.
-- [ ] `data/profile.json`: confirm your name, add headline, about and email.
-- [ ] Decide whether your public GitHub email stays public (question R01).
-
-## 3b. Improve LinkedIn (after sections B, D, E, F and P are answered)
+## 3b. Improve LinkedIn (draft text is in data/profiles/linkedin.md)
 
 Your LinkedIn already has an About, education, organizations, certificates, languages and posts. What it is missing:
 
@@ -90,15 +86,16 @@ From `private/research/github-inventory.md`:
 - [ ] Write the missing READMEs (STeemBang, Mini instructions).
 - [ ] Add screenshots to TrabaHub, STeemBang, it-system-2, Theria Household.
 - [ ] Pick one companion name for Theria Household (Hana or Homi).
-- [ ] Update your profile README: current stack, remove the age, check the streak image loads.
+- [ ] Replace your profile README with `data/profiles/github-readme.md`. It leaves out your age.
 - [ ] Delete or fill the two empty repositories.
 - [ ] Choose a license for each repository, or state all rights reserved.
 
 ## 5. Finish the showcase projects (weeks 2 to 6)
 
-Choose after answering section Q. Suggested order, by how much each improves your pitch:
+Your order from section Q, then the rest:
 
-- [ ] KnowingEye: case study, 2-minute video, honest note on what the live demo is
+- [ ] Faculty Evaluation System: refactor the frontend, then screenshots with sample data (your target: January 5)
+- [ ] KnowingEye: case study, 2-minute video, demo back online
 - [ ] Theria Finance: fix the balance-ledger gap, screenshots
 - [ ] Theria Household: phase 9 polish, one real household test
 - [ ] LCC GradeTrack: signed APK, classmate quotes

@@ -1,9 +1,10 @@
 // Hermes: reads and writes the files in data/ and private/. No other storage.
 // Run "node hermes.mjs help" for the commands.
 
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { build } from "./lib/build.mjs";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const CLIENTS = "private/clients";
@@ -11,6 +12,7 @@ const SCHEDULE = "private/schedule.json";
 const STAGES = ["lead", "talking", "proposal", "active", "done", "lost"];
 const DAYS_AHEAD = 14;
 const INTAKE = "private/intake.txt";
+const NOTES = "private/notes.md";
 
 const HELP = `Hermes commands
 
@@ -19,6 +21,10 @@ const HELP = `Hermes commands
   node hermes.mjs event 2027-01-15 "What"             Add an event
   node hermes.mjs event "2027-01-15 14:00" "What" client-folder
                                                       Add a timed event for a client
+  node hermes.mjs note "Anything"                     Save a note to private/notes.md
+  node hermes.mjs proposal client-folder "Project"    Start a proposal for a client
+  node hermes.mjs agreement client-folder "Project"   Start an agreement for a client
+  node hermes.mjs build                               Rebuild the website and business card
   node hermes.mjs intake                              Progress through private/intake.txt`;
 
 class UserError extends Error {}
@@ -102,6 +108,45 @@ function addEvent(when, title, client) {
   console.log(`Added: ${when}  ${title.trim()}`);
 }
 
+function addNote(text) {
+  if (!text.trim()) throw new UserError('Say what to save: node hermes.mjs note "Ask about the logo"');
+  mkdirSync(path("private"), { recursive: true });
+  const now = new Date();
+  const heading = `## ${formatDate(now)}`;
+  const existing = existsSync(path(NOTES)) ? readFileSync(path(NOTES), "utf8") : "# Notes\n";
+  const time = now.toTimeString().slice(0, 5);
+  const start = existing.includes(heading) ? "" : `${existing.endsWith("\n") ? "" : "\n"}\n${heading}\n\n`;
+  appendFileSync(path(NOTES), `${existsSync(path(NOTES)) ? "" : existing}${start}- ${time}  ${text.trim()}\n`);
+  console.log(`Saved to ${NOTES}`);
+}
+
+// Fills templates/<kind>.md with what Hermes knows and puts the copy in the client's folder.
+function startDocument(kind, client, project) {
+  if (!client || !project?.trim()) throw new UserError(`Name the client folder and the project: node hermes.mjs ${kind} client-folder "Project"`);
+  if (!clientFolders().includes(client)) throw new UserError(`There is no client folder called "${client}".`);
+  const today = formatDate(new Date());
+  const file = `${CLIENTS}/${client}/${kind}-${today}.md`;
+  if (existsSync(path(file))) throw new UserError(`${file} already exists.`);
+  const profile = readJson("data/profile.json");
+  const values = {
+    client: readJson(`${CLIENTS}/${client}/client.json`).name,
+    project: project.trim(),
+    date: today,
+    name: profile.name,
+    business: profile.business,
+    phone: profile.phone,
+  };
+  const text = readFileSync(path(`templates/${kind}.md`), "utf8").replace(/\{\{(\w+)\}\}/g, (whole, key) => values[key] || whole);
+  writeFileSync(path(file), text);
+  console.log(`Created ${file}\nFill in everything in [square brackets] before you send it.`);
+}
+
+function buildSite() {
+  const profile = readJson("data/profile.json");
+  const { pdf } = build(ROOT, { profile, services: readList("data/services.json"), projects: readList("data/projects.json"), links: readList("data/links.json") });
+  console.log("Built website/index.html and business-card/card.html");
+  console.log(pdf ? "Built business-card/card.pdf" : "No PDF: open business-card/card.html in Chrome or Edge and print it to PDF.");
+}
 
 // Reads private/intake.txt. A question is "[A01] ..." and its answer is whatever
 // follows ">>" until the next question or section divider.
@@ -184,7 +229,7 @@ function showStatus() {
 
   const profile = attempt(() => readJson("data/profile.json"), {});
   const missing = ["name", "headline", "about", "email"].filter((key) => !profile[key]);
-  line(!missing.length, "Profile", missing.length ? `still needs ${missing.join(", ")}` : "complete");
+  line(!missing.length, "Profile", missing.length ? `still needs ${missing.join(", ")}` : profile.about_draft ? "complete, about text to confirm" : "complete");
   checkAsset("data/profile.json", profile.photo);
 
   for (const [file, label, optional] of [
@@ -264,6 +309,9 @@ try {
   if (!command || command === "status") showStatus();
   else if (command === "client") addClient(args[0]);
   else if (command === "event") addEvent(...args);
+  else if (command === "note") addNote(args.join(" "));
+  else if (command === "proposal" || command === "agreement") startDocument(command, ...args);
+  else if (command === "build") buildSite();
   else if (command === "intake") showIntake();
   else if (command === "help" || command === "--help") console.log(HELP);
   else throw new UserError(`Hermes doesn't know "${command}".\n\n${HELP}`);

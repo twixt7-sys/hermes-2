@@ -39,7 +39,7 @@ Folders, data files, and three commands: see where you stand, add a client, add 
 
 **Done when** `node hermes.mjs` shows every line under "Your profile" ticked.
 
-### Phase 2: Be findable
+### Phase 2: Be findable (built, not published)
 - Website built from `data/` and `assets/`: who you are, services, work, contact.
 - Business card from the same data, ready to print.
 - Text for each platform profile.
@@ -47,7 +47,7 @@ Folders, data files, and three commands: see where you stand, add a client, add 
 **Done when** you can send someone a single link that explains what you do.
 
 ### Phase 3: Win clients
-- Reusable proposal and contract templates.
+- Reusable proposal and contract templates. (Built, in `templates/`.)
 - A record of who you contacted, where, and what happened.
 - A follow-up date on every open lead.
 

@@ -2,7 +2,7 @@
   {
     "name": "React",
     "category": "Frontend",
-    "level": "",
+    "level": "can build with docs",
     "seen_in": [
       "KnowingEye",
       "Theria Finance",
@@ -10,29 +10,29 @@
       "TrabaHub",
       "it-system-2"
     ],
-    "draft": true
+    "years": "2"
   },
   {
     "name": "TypeScript",
     "category": "Language",
-    "level": "",
+    "level": "can build with docs",
     "seen_in": [
       "KnowingEye",
       "Theria Finance",
       "Theria Household",
       "TrabaHub"
     ],
-    "draft": true
+    "years": "2"
   },
   {
     "name": "JavaScript",
     "category": "Language",
-    "level": "",
+    "level": "can build with docs",
     "seen_in": [
       "it-system-2",
       "project_Hermes"
     ],
-    "draft": true
+    "years": "4"
   },
   {
     "name": "Python",
@@ -48,165 +48,165 @@
   {
     "name": "Java",
     "category": "Language",
-    "level": "",
+    "level": "can build with docs",
     "seen_in": [
       "project_petSim",
       "simple-java-student-management-system"
     ],
-    "draft": true
+    "years": "5"
   },
   {
     "name": "Dart",
     "category": "Language",
-    "level": "",
+    "level": "can build with docs",
     "seen_in": [
       "LCC-GradeTrack"
     ],
-    "draft": true
+    "years": "under 1"
   },
   {
     "name": "C / C++",
     "category": "Language",
-    "level": "",
+    "level": "comfortable",
     "seen_in": [
       "Arduino-Projects"
     ],
-    "draft": true
+    "years": "3"
   },
   {
     "name": "PHP",
     "category": "Language",
-    "level": "",
+    "level": "learning",
     "seen_in": [
       "DropH"
     ],
-    "draft": true
+    "years": "2"
   },
   {
     "name": "GDScript",
     "category": "Language",
-    "level": "",
+    "level": "comfortable",
     "seen_in": [
       "project_JAIA"
     ],
-    "draft": true
+    "years": "3"
   },
   {
     "name": "Django / DRF",
     "category": "Backend",
-    "level": "",
+    "level": "learning",
     "seen_in": [
       "KnowingEye"
     ],
-    "draft": true
+    "years": "1"
   },
   {
     "name": "FastAPI",
     "category": "Backend",
-    "level": "",
+    "level": "can build with docs",
     "seen_in": [
       "TrabaHub",
       "STeemBang"
     ],
-    "draft": true
+    "years": "2"
   },
   {
     "name": "Flask",
     "category": "Backend",
-    "level": "",
+    "level": "comfortable",
     "seen_in": [
       "ALAGA",
       "project_Mini"
     ],
-    "draft": true
+    "years": "3"
   },
   {
     "name": "WebSockets (Django Channels)",
     "category": "Backend",
-    "level": "",
+    "level": "can build with docs",
     "seen_in": [
       "KnowingEye"
     ],
-    "draft": true
+    "years": "1"
   },
   {
     "name": "JWT authentication",
     "category": "Backend",
-    "level": "",
+    "level": "can build with docs",
     "seen_in": [
       "KnowingEye",
       "TrabaHub"
     ],
-    "draft": true
+    "years": "2"
   },
   {
     "name": "Vue",
     "category": "Frontend",
-    "level": "",
+    "level": "learning",
     "seen_in": [
       "STeemBang",
       "first-vue-project"
     ],
-    "draft": true
+    "years": "1"
   },
   {
     "name": "Angular",
     "category": "Frontend",
-    "level": "",
+    "level": "can build with docs",
     "seen_in": [
       "ALAGA"
     ],
-    "draft": true
+    "years": "2"
   },
   {
     "name": "Tailwind CSS",
     "category": "Frontend",
-    "level": "",
+    "level": "learning",
     "seen_in": [
       "KnowingEye",
       "Theria Finance",
       "Theria Household",
       "TrabaHub"
     ],
-    "draft": true
+    "years": "2"
   },
   {
     "name": "Vite",
     "category": "Frontend",
-    "level": "",
+    "level": "comfortable",
     "seen_in": [
       "KnowingEye",
       "Theria Finance",
       "Theria Household"
     ],
-    "draft": true
+    "years": "3"
   },
   {
     "name": "Progressive web apps (offline-first)",
     "category": "Frontend",
-    "level": "",
+    "level": "can teach",
     "seen_in": [
       "Theria Finance"
     ],
-    "draft": true
+    "years": "3"
   },
   {
     "name": "Flutter",
     "category": "Mobile",
-    "level": "",
+    "level": "can build with docs",
     "seen_in": [
       "LCC-GradeTrack"
     ],
-    "draft": true
+    "years": "1"
   },
   {
     "name": "React Native",
     "category": "Mobile",
-    "level": "",
+    "level": "can build with docs",
     "seen_in": [
       "project_Mini"
     ],
-    "draft": true
+    "years": "1"
   },
   {
     "name": "Firebase (Auth, Firestore, App Check, AI Logic)",
@@ -283,11 +283,11 @@
   {
     "name": "Git and GitHub",
     "category": "Tools",
-    "level": "",
+    "level": "can teach",
     "seen_in": [
       "all"
     ],
-    "draft": true
+    "years": "4"
   },
   {
     "name": "Godot game development",
@@ -301,13 +301,13 @@
   {
     "name": "Deployment (Vercel, Railway, Render)",
     "category": "Cloud",
-    "level": "",
+    "level": "can build with docs",
     "seen_in": [
       "KnowingEye",
       "Theria Finance",
       "Theria Household"
     ],
-    "draft": true
+    "years": "3"
   },
   {
     "name": "Project management and documentation",
@@ -472,5 +472,53 @@
       "LinkedIn"
     ],
     "draft": true
+  },
+  {
+    "name": "Planning",
+    "category": "Soft skills",
+    "level": "",
+    "seen_in": [
+      "Intake"
+    ]
+  },
+  {
+    "name": "Documentation",
+    "category": "Soft skills",
+    "level": "",
+    "seen_in": [
+      "Intake"
+    ]
+  },
+  {
+    "name": "Teaching",
+    "category": "Soft skills",
+    "level": "",
+    "seen_in": [
+      "Intake"
+    ]
+  },
+  {
+    "name": "Coordination",
+    "category": "Soft skills",
+    "level": "",
+    "seen_in": [
+      "Intake"
+    ]
+  },
+  {
+    "name": "Autonomy",
+    "category": "Soft skills",
+    "level": "",
+    "seen_in": [
+      "Intake"
+    ]
+  },
+  {
+    "name": "Adaptability",
+    "category": "Soft skills",
+    "level": "",
+    "seen_in": [
+      "Intake"
+    ]
   }
 ]
