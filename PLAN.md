@@ -39,7 +39,7 @@ Folders, data files, and three commands: see where you stand, add a client, add 
 
 **Done when** `node hermes.mjs` shows every line under "Your profile" ticked.
 
-### Phase 2: Be findable (built, not published)
+### Phase 2: Be findable (live, still needs the domain and email)
 - Website built from `data/` and `assets/`: who you are, services, work, contact.
 - Business card from the same data, ready to print.
 - Text for each platform profile.

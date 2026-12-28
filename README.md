@@ -56,6 +56,8 @@ node hermes.mjs build
 
 Then open `website/index.html` in your browser. Entries marked `"draft": true` are left out.
 
+The live site is https://twixt7-sys.github.io/hermes-2/. Pushing a change in `website/` to GitHub updates it in a minute or two.
+
 ## What goes where
 
 ```

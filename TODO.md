@@ -44,7 +44,7 @@ Retest after 1 day, 3 days, 7 days, 14 days and 30 days. Spacing the tests is wh
 function hermes { node "C:\Users\Twixt\Documents\hermes\hermes.mjs" @args }
 ```
 
-## 2. Before the website goes live (target: January 5)
+## 2. Finish the live website (target: January 5)
 
 - [ ] Save `private/intake.txt` in VS Code (Ctrl+S).
 - [ ] Read the About text in `data/profile.json`. Change what isn't you, then delete the `about_draft` line.
