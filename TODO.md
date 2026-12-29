@@ -50,7 +50,7 @@ function hermes { node "C:\Users\Twixt\Documents\hermes\hermes.mjs" @args }
 - [ ] Read the About text in `data/profile.json`. Change what isn't you, then delete the `about_draft` line.
 - [ ] Create your professional email and put it in `data/profile.json`.
 - [ ] Buy the domain. The QR code on the card points to it, so don't print cards before the site is live there.
-- [ ] Take a photo, save it in `assets/photos/`, and put its path in `photo`.
+- [ ] Take the photo in your tux. How to take it and where to put it is in [README.md](README.md) under "Your photo".
 - [ ] Put the KnowingEye demo back online. Its old address no longer works.
 - [ ] Ask your teammate if the Student Management System and the attendance system may be on your site.
 - [ ] Ask the college if you may name it as a client.
@@ -94,9 +94,9 @@ From `private/research/github-inventory.md`:
 
 Your order from section Q, then the rest:
 
-- [ ] Faculty Evaluation System: refactor the frontend, then screenshots with sample data (your target: January 5)
+- [ ] Faculty Evaluation System: refactor the frontend (your target: January 5)
 - [ ] KnowingEye: case study, 2-minute video, demo back online
-- [ ] Theria Finance: fix the balance-ledger gap, screenshots
+- [ ] Theria Finance: fix the balance-ledger gap. Refreshing any page except the first shows "404 not found" for new visitors, so add a rewrite rule to its `vercel.json`.
 - [ ] Theria Household: phase 9 polish, one real household test
 - [ ] LCC GradeTrack: signed APK, classmate quotes
 - [ ] ALAGA: deploy a demo, clean the repository

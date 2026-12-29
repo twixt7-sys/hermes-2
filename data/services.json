@@ -1,6 +1,7 @@
 [
   {
     "name": "Business website",
+    "short": "Website",
     "result": "A fast, mobile-friendly site that introduces your business and takes inquiries.",
     "for": "Businesses that want to reach more people than a social media page can.",
     "includes": [
@@ -19,6 +20,7 @@
   },
   {
     "name": "Business system",
+    "short": "System",
     "result": "A secure, custom system that takes over work your team does by hand.",
     "for": "Businesses and schools that have trouble keeping up with daily operations.",
     "includes": [

@@ -3,52 +3,40 @@
 <head>
 <meta charset="utf-8">
 <title>Business card: Twixt Tamera</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&amp;display=swap&amp;text=%20!%22%23%24%25%26'()*%2B%2C-.%2F0123456789%3A%3B%3C%3D%3E%3F%40ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~%C2%A0%E2%80%99%C3%B1%E2%82%B1"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&amp;display=swap&amp;text=%20!%22%23%24%25%26'()*%2B%2C-.%2F0123456789%3A%3B%3C%3D%3E%3F%40ABCDEFGHIJKLMNOPQRSTUVWXYZ%5B%5C%5D%5E_%60abcdefghijklmnopqrstuvwxyz%7B%7C%7D~%C2%A0%E2%80%99%C3%B1%E2%82%B1">
 <style>
   @page { size: 3.75in 2.25in; margin: 0; }
   * { box-sizing: border-box; margin: 0; }
-  body { font: 400 8.5pt/1.45 "Bai Jamjuree", "Segoe UI", sans-serif; color: #1d2328; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .side { position: relative; width: 3.75in; height: 2.25in; padding: 0.32in; overflow: hidden; break-after: page; }
+  body { font: 400 8pt/11pt Archivo, Arial, sans-serif; color: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .side { position: relative; width: 3.75in; height: 2.25in; background: #000; overflow: hidden; break-after: page; }
   .side:last-child { break-after: auto; }
-  .front { background: #f3f5f6; display: flex; flex-direction: column; justify-content: space-between; }
-  .brand { display: flex; align-items: center; gap: 0.09in; font-weight: 600; font-size: 10pt; }
-  .brand svg { height: 0.42in; }
-  .mark-letter { fill: #2a633a; stroke: #2a633a; }
-  h1 { font-size: 17pt; line-height: 1.1; font-weight: 600; letter-spacing: -0.01em; }
-  .role { font-size: 9.5pt; color: #4d555b; }
-  .back { background: #2a633a; color: #fff; display: grid; grid-template-columns: 1fr 1.05in; gap: 0.2in; align-items: center; }
-  .back strong { display: block; font-size: 11.5pt; line-height: 1.25; margin-bottom: 0.09in; }
-  .back p { overflow-wrap: anywhere; }
-  .back .small { font-size: 6.8pt; line-height: 1.4; margin-top: 0.07in; }
-  .code svg { display: block; width: 1.05in; height: 1.05in; }
-  @media screen { body { background: #9aa2a8; padding: 0.4in; display: flex; flex-wrap: wrap; gap: 0.3in; } }
+  .front img { display: block; width: 100%; height: 100%; }
+  .back { display: grid; grid-template-columns: 1fr 1.05in; column-gap: 0.25in; padding: 0.35in; }
+  .text { display: flex; flex-direction: column; justify-content: space-between; }
+  h1 { font-size: 21pt; line-height: 0.92; font-weight: 800; font-stretch: 125%; letter-spacing: -0.03em; }
+  .word { display: block; }
+  .tee { display: inline-block; height: 0.7em; margin-right: 0.012em; vertical-align: -0.008em; overflow: visible; }
+  .sr { position: absolute; clip-path: inset(50%); }
+  .line { max-width: 24ch; margin-top: 7pt; color: #c6c9cd; }
+  .reach { font-weight: 600; font-size: 9pt; line-height: 12.5pt; font-variant-numeric: tabular-nums; }
+  .right { display: flex; flex-direction: column; justify-content: space-between; }
+  .business { text-align: right; font-weight: 600; }
+  .code { width: 1.05in; height: 1.05in; }
+  .code svg { --s: 0.0017in; display: block; width: 100%; height: 100%; clip-path: polygon(0 calc(var(--s) * 62), calc(var(--s) * 73) 0, 100% 0, 100% calc(100% - var(--s) * 62), calc(100% - var(--s) * 73) 100%, 0 100%); }
+  @media screen { body { background: #4b4d50; padding: 0.4in; display: flex; flex-wrap: wrap; gap: 0.3in; } }
 </style>
 </head>
 <body>
-<div class="side front">
-  <div class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 275 310">
-  
-  <g fill="none" stroke="#878787" stroke-width="33" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M104 27 L31 89 L31 182"/>
-    <path d="M171 283 L244 221 L244 128"/>
-  </g>
-  <path d="M82 91 L210 91 L195 122 L153 122 L153 228 L123 242 L123 122 L67 122 Z" class="mark-letter" stroke-width="7" stroke-linejoin="round"/>
-</svg>
-<span>Theria Solutions</span></div>
-  <div>
-    <h1>Twixt Tamera</h1>
-    <p class="role">Solutions developer</p>
-  </div>
-</div>
+<div class="side front"><img src="../assets/brand/card-front.png" alt="The Theria Solutions logo: two silver brackets and a white T"></div>
 <div class="side back">
-  <div>
-    <strong>Websites and custom systems for your business</strong>
-    <p>+63 907 094 9100</p>
-    
-    <p>twixttamera.xyz</p>
-    <p class="small">linkedin.com/in/twixt-jasley-tamera-6aa355257</p>
+  <div class="text">
+    <div><h1><span class="sr">Twixt Tamera</span><span aria-hidden="true"><span class="word"><svg class="tee" viewBox="63.5 87.5 150 153"><path d="M82 91L210 91L195 122L153 122L153 228L123 242L123 122L67 122Z" fill="currentColor" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/></svg>wixt</span> <span class="word"><svg class="tee" viewBox="63.5 87.5 150 153"><path d="M82 91L210 91L195 122L153 122L153 228L123 242L123 122L67 122Z" fill="currentColor" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/></svg>amera</span></span></h1><p class="line">I build websites and systems for schools and businesses.</p></div>
+    <p class="reach">+63 907 094 9100<br>twixttamera.xyz</p>
   </div>
-  <div class="code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges" role="img" aria-label="QR code for https://twixttamera.xyz"><rect width="33" height="33" fill="#fff"/><path fill="#1d2328" d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM14 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM15 5h1v1h-1zM17 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM16 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM22 7h1v1h-1zM24 7h1v1h-1zM25 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM22 9h1v1h-1zM28 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM25 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM12 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM15 12h1v1h-1zM17 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM11 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM21 13h1v1h-1zM23 13h1v1h-1zM27 13h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM19 14h1v1h-1zM20 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM25 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM6 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM16 15h1v1h-1zM19 15h1v1h-1zM21 15h1v1h-1zM23 15h1v1h-1zM28 15h1v1h-1zM5 16h1v1h-1zM7 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM21 16h1v1h-1zM22 16h1v1h-1zM23 16h1v1h-1zM24 16h1v1h-1zM26 16h1v1h-1zM27 16h1v1h-1zM28 16h1v1h-1zM4 17h1v1h-1zM12 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM25 17h1v1h-1zM27 17h1v1h-1zM4 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM13 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM19 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM4 19h1v1h-1zM6 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM22 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM28 19h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM15 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM26 20h1v1h-1zM12 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM14 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM4 23h1v1h-1zM10 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM27 23h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM7 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM28 25h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM21 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM15 27h1v1h-1zM20 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM25 27h1v1h-1zM28 27h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM12 28h1v1h-1zM14 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1z"/></svg></div>
+  <div class="right">
+    <p class="business">Theria Solutions</p>
+    <div class="code"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges" role="img" aria-label="QR code for https://twixttamera.xyz"><rect width="33" height="33" fill="#fff"/><path fill="#000" d="M4 4h7v1H4zM14 4h1v1H14zM18 4h1v1H18zM20 4h1v1H20zM22 4h7v1H22zM4 5h1v1H4zM10 5h1v1H10zM15 5h1v1H15zM17 5h1v1H17zM19 5h2v1H19zM22 5h1v1H22zM28 5h1v1H28zM4 6h1v1H4zM6 6h3v1H6zM10 6h1v1H10zM12 6h1v1H12zM16 6h1v1H16zM19 6h2v1H19zM22 6h1v1H22zM24 6h3v1H24zM28 6h1v1H28zM4 7h1v1H4zM6 7h3v1H6zM10 7h1v1H10zM12 7h1v1H12zM15 7h5v1H15zM22 7h1v1H22zM24 7h3v1H24zM28 7h1v1H28zM4 8h1v1H4zM6 8h3v1H6zM10 8h1v1H10zM12 8h1v1H12zM14 8h1v1H14zM20 8h1v1H20zM22 8h1v1H22zM24 8h3v1H24zM28 8h1v1H28zM4 9h1v1H4zM10 9h1v1H10zM12 9h1v1H12zM14 9h2v1H14zM19 9h2v1H19zM22 9h1v1H22zM28 9h1v1H28zM4 10h7v1H4zM12 10h1v1H12zM14 10h1v1H14zM16 10h1v1H16zM18 10h1v1H18zM20 10h1v1H20zM22 10h7v1H22zM12 11h1v1H12zM18 11h3v1H18zM4 12h1v1H4zM6 12h5v1H6zM13 12h3v1H13zM17 12h1v1H17zM22 12h5v1H22zM5 13h1v1H5zM7 13h1v1H7zM11 13h1v1H11zM16 13h2v1H16zM20 13h2v1H20zM23 13h1v1H23zM27 13h1v1H27zM4 14h5v1H4zM10 14h13v1H10zM25 14h1v1H25zM27 14h2v1H27zM4 15h6v1H4zM11 15h2v1H11zM16 15h1v1H16zM19 15h1v1H19zM21 15h1v1H21zM23 15h1v1H23zM28 15h1v1H28zM5 16h1v1H5zM7 16h1v1H7zM10 16h3v1H10zM16 16h4v1H16zM21 16h4v1H21zM26 16h3v1H26zM4 17h1v1H4zM12 17h1v1H12zM17 17h2v1H17zM20 17h1v1H20zM23 17h1v1H23zM25 17h1v1H25zM27 17h1v1H27zM4 18h1v1H4zM8 18h3v1H8zM13 18h1v1H13zM15 18h2v1H15zM19 18h1v1H19zM23 18h3v1H23zM27 18h2v1H27zM4 19h1v1H4zM6 19h1v1H6zM8 19h2v1H8zM11 19h2v1H11zM14 19h2v1H14zM19 19h6v1H19zM28 19h1v1H28zM4 20h1v1H4zM6 20h1v1H6zM8 20h1v1H8zM10 20h2v1H10zM15 20h1v1H15zM17 20h8v1H17zM26 20h1v1H26zM12 21h1v1H12zM16 21h3v1H16zM20 21h1v1H20zM24 21h2v1H24zM4 22h7v1H4zM14 22h1v1H14zM20 22h1v1H20zM22 22h1v1H22zM24 22h1v1H24zM26 22h3v1H26zM4 23h1v1H4zM10 23h1v1H10zM12 23h2v1H12zM16 23h1v1H16zM18 23h1v1H18zM20 23h1v1H20zM24 23h2v1H24zM27 23h1v1H27zM4 24h1v1H4zM6 24h3v1H6zM10 24h1v1H10zM12 24h2v1H12zM16 24h9v1H16zM26 24h3v1H26zM4 25h1v1H4zM6 25h3v1H6zM10 25h1v1H10zM12 25h2v1H12zM17 25h3v1H17zM21 25h2v1H21zM24 25h5v1H24zM4 26h1v1H4zM6 26h3v1H6zM10 26h1v1H10zM12 26h2v1H12zM15 26h3v1H15zM21 26h1v1H21zM25 26h2v1H25zM28 26h1v1H28zM4 27h1v1H4zM10 27h1v1H10zM15 27h1v1H15zM20 27h1v1H20zM23 27h3v1H23zM28 27h1v1H28zM4 28h7v1H4zM12 28h1v1H12zM14 28h3v1H14zM22 28h7v1H22z"/></svg></div>
+  </div>
 </div>
 </body>
 </html>

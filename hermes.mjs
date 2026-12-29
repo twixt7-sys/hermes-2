@@ -5,6 +5,7 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, write
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "./lib/build.mjs";
+import { check } from "./lib/check.mjs";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const CLIENTS = "private/clients";
@@ -25,6 +26,7 @@ const HELP = `Hermes commands
   node hermes.mjs proposal client-folder "Project"    Start a proposal for a client
   node hermes.mjs agreement client-folder "Project"   Start an agreement for a client
   node hermes.mjs build                               Rebuild the website and business card
+  node hermes.mjs check                               Test the site against the rules in DESIGN.md
   node hermes.mjs intake                              Progress through private/intake.txt`;
 
 class UserError extends Error {}
@@ -141,11 +143,28 @@ function startDocument(kind, client, project) {
   console.log(`Created ${file}\nFill in everything in [square brackets] before you send it.`);
 }
 
-function buildSite() {
+async function buildSite() {
   const profile = readJson("data/profile.json");
-  const { pdf } = build(ROOT, { profile, services: readList("data/services.json"), projects: readList("data/projects.json"), links: readList("data/links.json") });
+  const { pdf, unused } = build(ROOT, { profile, services: readList("data/services.json"), projects: readList("data/projects.json"), links: readList("data/links.json") });
   console.log("Built website/index.html and business-card/card.html");
-  console.log(pdf ? "Built business-card/card.pdf" : "No PDF: open business-card/card.html in Chrome or Edge and print it to PDF.");
+  // Printing the card and testing the site take a few seconds each, so they run at the same time.
+  const [printed, rules] = await Promise.all([pdf, check(ROOT)]);
+  console.log(printed ? "Built business-card/card.pdf" : "No PDF: open business-card/card.html in Chrome or Edge and print it to PDF.");
+  if (unused.length) console.log(`The site no longer uses: ${unused.map((name) => `website/images/${name}`).join(", ")}`);
+  showRules(rules);
+}
+
+// Lists the broken design rules and what breaks them. Returns true when all of them hold.
+function showRules(rules) {
+  const tested = rules.filter(({ wrong }) => wrong), broken = tested.filter(({ wrong }) => wrong.length);
+  console.log(`Design rules: ${tested.length - broken.length} of ${tested.length} hold`);
+  for (const { number, text, wrong } of broken) {
+    console.log(`\n  ${number}. ${text}`);
+    for (const problem of wrong.slice(0, 5)) console.log(`     ${problem}`);
+    if (wrong.length > 5) console.log(`     and ${wrong.length - 5} more`);
+  }
+  if (tested.length < rules.length) console.log(`${rules.length - tested.length} rules were not tested. They need Chrome or Edge.`);
+  return !broken.length;
 }
 
 // Reads private/intake.txt. A question is "[A01] ..." and its answer is whatever
@@ -243,7 +262,7 @@ function showStatus() {
     const drafts = items.filter((item) => item.draft).length;
     const note = items.length ? `${items.length}${drafts ? `, ${drafts} to confirm` : ""}` : "none yet";
     line((items.length && !drafts) || (optional && !items.length), label, optional && !items.length ? "none (optional)" : note);
-    for (const item of items) checkAsset(`data/${file}.json (${item.name})`, item.image || item.file);
+    for (const item of items) for (const asset of [item.image, item.image_phone, item.file, ...(item.screens ?? []).map((screen) => screen.file)]) checkAsset(`data/${file}.json (${item.name})`, asset);
   }
 
   const intake = attempt(() => readIntake(), null);
@@ -311,7 +330,8 @@ try {
   else if (command === "event") addEvent(...args);
   else if (command === "note") addNote(args.join(" "));
   else if (command === "proposal" || command === "agreement") startDocument(command, ...args);
-  else if (command === "build") buildSite();
+  else if (command === "build") await buildSite();
+  else if (command === "check") process.exitCode = showRules(await check(ROOT)) ? 0 : 1;
   else if (command === "intake") showIntake();
   else if (command === "help" || command === "--help") console.log(HELP);
   else throw new UserError(`Hermes doesn't know "${command}".\n\n${HELP}`);
