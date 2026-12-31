@@ -232,8 +232,8 @@
     let put = 0, high = 0, w = 0, unit = 1, on = false, runs = [];
     const start = () => top(pile) - put;
     // The edge runs from the lower right corner to the upper left one. "c" is where it is: every point with 62x + 73y = c lies on it.
-    const region = (c) => {
-      const f = ([x, y]) => 62 * x + 73 * y - c, corners = [[0, 0], [w, 0], [w, high], [0, high]], points = [];
+    const region = (c, wide = w, tall = high) => {
+      const f = ([x, y]) => 62 * x + 73 * y - c, corners = [[0, 0], [wide, 0], [wide, tall], [0, tall]], points = [];
       corners.forEach((a, i) => { const b = corners[(i + 1) % 4], fa = f(a), fb = f(b); if (fa >= 0) points.push(a); if (fa * fb < 0) { const t = fa / (fa - fb); points.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); } });
       return points.length > 2 ? polygon(points) : "polygon(0 0, 0 0, 0 0)";
     };
@@ -265,6 +265,11 @@
       while (i && now < begins[i] - COME / 2) i--;
       cards.forEach((card, k) => { if (k !== i) return; turns[k](part(now, begins[k], begins[k] + stay[k])); });
     };
+    // Where the window is too low for the deck, the projects lie below each other. There every picture is uncovered with the same slanted edge as it comes in.
+    const uncover = (glass) => (p) => {
+      const t = soft(p), { offsetWidth: wide, offsetHeight: tall } = glass;
+      glass.style.clipPath = t >= 1 ? "" : region((62 * wide + 73 * tall) * (1 - t), wide, tall);
+    };
     cards.forEach((card, i) => {
       // A frame on the film can ask for one part of it.
       card.place = () => Math.round(start() + (begins[i] + (card.opened != null ? (stay[i] * (card.opened + 0.4)) / card.steps : i ? 0.02 : 0)) * unit);
@@ -289,9 +294,10 @@
       if (fits === on && runs.length) return;
       on = fits;
       runs.forEach((run) => run.stop());
+      glasses.forEach((glass) => (glass.style.clipPath = ""));
       cards.forEach((card, i) => { card.come = card.gone = null; card.style.zIndex = on ? i : ""; if (!on) { card.style.clipPath = card.style.visibility = glasses[i].style.transform = titles[i].style.fontStretch = ""; card.style.removeProperty("--gone"); } });
       blade.style.opacity = 0;
-      runs = on ? [scene({ start, end: () => start() + total * unit }, draw)] : cards.map((card, i) => scene({ trigger: card, start: "top 45%", end: "bottom 70%" }, turns[i]));
+      runs = on ? [scene({ start, end: () => start() + total * unit }, draw)] : cards.flatMap((card, i) => [scene({ trigger: card, start: "top 45%", end: "bottom 70%" }, turns[i]), scene({ trigger: glasses[i], start: "top 95%", end: "top 40%" }, uncover(glasses[i]))]);
     };
     cards.forEach((card) => { const { place } = card; Object.defineProperty(card, "place", { get: () => (on ? place : null) }); });
     measureDeck();

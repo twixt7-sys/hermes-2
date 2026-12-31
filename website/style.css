@@ -686,6 +686,14 @@ html:not(.js) .letter:not([action]) { display: none; }
   .deck { margin-left: calc(-1 * var(--pad)); margin-right: calc(-1 * var(--pad)); border-left: 0; border-right: 0; }
   .project { border-left: 0; border-right: 0; }
 }
+/* With the bars of its browser a phone is not high. There the text of a project stands closer, so the deck still fits and the next project can be pulled over the last one. */
+@media (max-width: 699px) and (max-height: 760px) {
+  .told { gap: 4px; padding-top: 12px; padding-bottom: 12px; }
+  .told .title { font-size: 28px; }
+  .told .parts { margin-top: 0; }
+  .told .tell > * + * { margin-top: 4px; }
+  .more .facts div { grid-template-columns: 88px minmax(0, 1fr); gap: 8px; padding: 4px 0; }
+}
 /* On narrow windows the prices take turns. */
 @media (max-width: 1023px) {
   .js .offers { position: relative; }
@@ -702,6 +710,7 @@ html:not(.js) .letter:not([action]) { display: none; }
 }
 @media (max-width: 359px) {
   .button { padding: 0 16px; }
+  .intro .ways { flex-wrap: wrap; }
   .intro .button { padding: 0 8px; font-size: 15px; }
   .top .monogram span { display: none; }
   .answer { min-height: 4.8em; }
