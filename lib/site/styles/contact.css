@@ -1,0 +1,54 @@
+/* ---- Contact is a postcard: the message on one side, the stamp and the address on the other. */
+
+.contact { padding-bottom: var(--between); }
+.contact .scene { --glow: #221147; }
+[data-theme="light"] .contact .scene { --glow: #ddd2fb; }
+.card { display: grid; grid-template-columns: minmax(0, 1fr); }
+.letter { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 24px var(--in); }
+/* Without scripts and without a key nobody could receive it. */
+html:not(.js) .letter:not([action]) { display: none; }
+.ask { max-width: none; font-size: clamp(25px, 2.7vw, 40px); line-height: 1.42; letter-spacing: -0.02em; text-wrap: wrap; }
+.word { position: relative; display: inline-block; max-width: 100%; border-bottom: 2px solid var(--violet); color: var(--violet-text); }
+/* On a phone a list is a little higher than its word, so a thumb can hit it. */
+.ask :is(select, input) { appearance: none; max-width: 100%; margin: -8px 0; padding: 8px 0; border: 0; background: none; font: inherit; font-stretch: inherit; letter-spacing: inherit; word-spacing: inherit; field-sizing: content; }
+.ask select { cursor: pointer; }
+.ask input { width: 6.4em; min-width: 5em; outline: none; }
+@supports (field-sizing: content) { .ask input { width: auto; } }
+.ask input::placeholder { color: var(--dim); opacity: 1; }
+.word:has(input:focus) { border-color: var(--text); }
+.word:has([aria-invalid="true"]) { border-bottom-style: dashed; border-color: var(--text); }
+.ask option { background: var(--surface); color: var(--text); font: 400 16px/24px var(--sans); }
+.wrongs { display: grid; gap: 4px; }
+.wrongs:not(:empty) { margin-top: 12px; }
+.wrongs small { font: 600 15px/22px var(--sans); }
+/* Lines to write on, as on every postcard */
+.ruled { position: relative; display: grid; max-width: none; margin-top: 24px; }
+.ruled textarea { width: 100%; min-height: 160px; height: 160px; padding: 0; border: 0; background: none; font-size: 16px; line-height: 40px; resize: none; outline: none; }
+.ruled::after { content: ""; position: absolute; inset: auto 0 0; height: 160px; background: var(--rim); opacity: 0.6; -webkit-mask: repeating-linear-gradient(transparent 0 39px, #000 39px 40px); mask: repeating-linear-gradient(transparent 0 39px, #000 39px 40px); pointer-events: none; }
+.ruled:focus-within::after { background: var(--violet-text); opacity: 1; }
+.trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.letter-end { display: grid; gap: 12px; margin-top: 24px; }
+.says { color: var(--dim); font-size: 15px; line-height: 22px; }
+.says.loud { color: var(--text); }
+.other { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.address { --post: 128px; display: flex; flex-direction: column; min-width: 0; padding: 24px var(--in); border-top: 1px solid var(--line); }
+.post { position: relative; display: flex; justify-content: flex-end; min-height: var(--post); }
+.stamp { position: relative; display: grid; place-items: center; width: var(--post); aspect-ratio: 1; padding: 16px; background: var(--deep); color: var(--deep-text); }
+.stamp .mark { height: 72px; }
+.stamp .code { width: 100%; aspect-ratio: 1; }
+.stamp:has(.code:not([hidden])) .mark { display: none; }
+/* His time, as the postmark */
+.clock { position: absolute; z-index: 3; left: 0; top: 0; max-width: 220px; min-height: var(--post); padding: 32px 0 0 calc(var(--post) + 16px); font-size: 14px; line-height: 20px; color: var(--dim); font-variant-numeric: tabular-nums; }
+.clock svg { position: absolute; top: 0; left: 0; width: var(--post); height: var(--post); fill: none; stroke: var(--dim); rotate: -9deg; }
+.clock text { font: 600 12px/1 var(--face); letter-spacing: 0.04em; text-anchor: middle; fill: var(--dim); stroke: none; }
+.clock b { position: absolute; top: calc(var(--post) / 2 - 12px); left: 0; width: var(--post); text-align: center; font: 700 15px/24px var(--face); color: var(--text); rotate: -9deg; }
+/* On a phone there is no room for words between the clock and the stamp, so they go under the clock. */
+@media (max-width: 459px) {
+  .post { align-items: flex-start; min-height: calc(var(--post) + 48px); }
+  .clock { max-width: none; padding: calc(var(--post) + 8px) 0 0; }
+}
+.scan { margin-top: 12px; text-align: right; font-size: 14px; line-height: 20px; color: var(--dim); max-width: none; }
+.rows { margin-top: 24px; }
+.rows :is(a, .soon) { display: grid; grid-template-columns: 80px minmax(0, 1fr); align-items: end; gap: 12px; min-height: 48px; padding: 12px 0 4px; border-bottom: 1px solid var(--rim); text-decoration: none; font-variant-numeric: tabular-nums; }
+.rows :is(a, .soon) > :last-child { overflow-wrap: anywhere; font: 600 17px/24px var(--sans); }
+.address .ways { margin-top: 24px; }

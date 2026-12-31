@@ -22,11 +22,11 @@ I'm open to work and to freelance projects. If your team still does something by
 
 ## Experience
 
-**IT Support (part-time)**, Legacy College of Compostela
+**IT Support (part-time)**, [the college, once it says that you may name it]
 Technical support and technical affairs for the college. [Add your start month and two things you fixed or set up.]
 
 **Freelance developer**, Theria Solutions, 2025 to present
-Systems for college offices, including faculty evaluation and student records, and a flood detection project for senior high school students.
+Systems for college offices, including faculty evaluation and student records, and a flood alarm built with an Arduino.
 
 **Private tutor**, [2017 to 2022]
 Science, mathematics and general education for elementary and high school students.

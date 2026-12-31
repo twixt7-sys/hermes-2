@@ -1,0 +1,28 @@
+/* ---- The opening. The logo is drawn in thin lines as far as the page has loaded, and the number below it says how far that is.
+   Then it fills, rests for a moment, and gives way to the page. motion.js does the last part. */
+
+.gate { display: none; }
+/* The place of the scrollbar stays free, so nothing jumps sideways when it comes. */
+:root.opening { --vw: var(--window); overflow: hidden; scrollbar-gutter: stable; }
+.opening .top { opacity: 0; }
+/* He is uncovered from below, in his place: the frame goes up, and the picture in it goes down as much. */
+.opening .figure { overflow: clip; }
+
+.opening .gate { --mark: clamp(96px, 15svh, 128px); position: fixed; z-index: 8; inset: 0; display: grid; place-items: center; background: var(--page); will-change: opacity; }
+.gate-logo { --u: calc(var(--mark) / 290); position: relative; width: calc(247 * var(--u)); height: var(--mark); animation: appear 0.3s both; }
+.gate-logo svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; will-change: opacity; }
+/* A line lies where its part of the logo is, and grows from its first end. */
+.gate-logo i { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); translate: 0 -50%; width: calc(var(--l) * var(--u) + 0.75px); height: 1.5px; background: var(--text); transform-origin: 0 50%; scale: 0 1; will-change: scale; }
+.gate-logo .b { background: var(--violet); }
+/* The number waits for its typeface, so it never changes its look. */
+.gate-logo p { position: absolute; top: calc(100% + 24px); left: 50%; width: 64px; margin-left: -32px; text-align: center; font: 500 13px/16px var(--face); font-stretch: 100%; font-variant-numeric: tabular-nums; color: var(--dim); visibility: hidden; }
+.named .gate-logo p { visibility: visible; }
+
+/* The short one, for who comes in further down: only the logo, already whole. */
+.brief .gate-logo svg { opacity: 1; }
+.brief .gate-logo :is(i, p) { display: none; }
+
+/* When motion.js needs too long, the page does not wait for it. The logo fades, and everything is there. */
+.late .gate { opacity: 0; }
+.late .top { opacity: 1; }
+.late :is(.gate, .top) { transition: opacity 0.35s ease-out; }

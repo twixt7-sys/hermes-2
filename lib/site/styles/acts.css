@@ -1,0 +1,21 @@
+/* ---- Scenes. An act is longer than what it shows. What it shows stays in the window until the act is over. */
+
+.run .first::after { content: ""; display: block; height: 125vh; }
+.run .hero { position: sticky; top: min(0px, 100svh - var(--high, 0px)); }
+.held { position: relative; }
+.pinned::after { content: ""; display: block; height: var(--long, 0px); }
+.pinned > .held { position: sticky; top: var(--rest, 0px); }
+
+/* ---- Sections and panels */
+
+.section { position: relative; max-width: var(--wide); margin: 0 auto; padding: var(--between) var(--pad) 0; scroll-margin-top: calc(32px - var(--between)); }
+.head { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+.head i { flex: 1; height: 1px; background: var(--dim); transform-origin: 0 0; }
+.head .label:first-child { color: var(--text); }
+.head .label:last-child { text-align: right; }
+.open { display: grid; gap: 12px; margin-bottom: 24px; }
+.open p { color: var(--dim); }
+.section > .title, .held > .title { max-width: 14em; margin-bottom: 24px; }
+/* A headline is cut into its lines before it stretches, so no word changes its line on the way. */
+.row { white-space: nowrap; font-stretch: var(--stretch, 112%); }
+.panel { border: 1px solid var(--line); background: var(--surface); }

@@ -1,0 +1,25 @@
+/* ---- Certificates: the rows roll past, and the frame holds the one you are at. */
+
+.record { display: grid; grid-template-columns: minmax(0, 1fr); }
+.papers { padding: 4px var(--in); }
+.papers li + li { border-top: 1px solid var(--line); }
+/* What a group of them is about stands above it, or beside it when there is room. */
+.subject { max-width: none; padding-top: 12px; font: 700 13px/20px var(--face); font-stretch: 106%; color: var(--text); }
+.paper { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; align-items: baseline; width: 100%; padding: 12px 0; text-align: left; color: var(--dim); transition: color 0.2s; }
+.paper b { font: 700 16px/24px var(--face); font-stretch: 104%; }
+.paper span:not(.label) { grid-row: 2; font-size: 15px; line-height: 24px; }
+.paper .label { grid-area: 1 / 2; }
+.js .paper[aria-pressed="true"] b { color: var(--text); }
+.js .paper[aria-pressed="true"] .label { color: var(--violet-text); }
+.pinned .roll { height: min(40svh, 344px); overflow: clip; -webkit-mask: linear-gradient(transparent, #000 15% 85%, transparent); mask: linear-gradient(transparent, #000 15% 85%, transparent); }
+.show { position: sticky; z-index: 2; top: var(--bar); order: -1; display: grid; padding: 16px var(--in); border-bottom: 1px solid var(--line); background: var(--surface); }
+.show > * { grid-area: 1 / 1; }
+.show .corners { position: relative; margin: 0; }
+.js .sheet { visibility: hidden; }
+.js .sheet.on { visibility: inherit; }
+.sheet .blank { position: relative; display: grid; align-content: center; gap: 4px; aspect-ratio: 5 / 2; padding: 16px 48px; background: var(--page); }
+.sheet img { width: 100%; aspect-ratio: 5 / 2; object-fit: contain; background: var(--page); }
+.sheet .ways { margin-top: 12px; }
+.who { font: 800 clamp(19px, 2.2vw, 32px)/1.1 var(--face); font-stretch: 112%; letter-spacing: -0.02em; text-wrap: balance; }
+.who.long { font-size: clamp(16px, 1.7vw, 24px); }
+html:not(.js) :is(.sheet.empty, .show:not(:has(.sheet:not(.empty)))) { display: none; }

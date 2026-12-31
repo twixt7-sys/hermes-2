@@ -1,0 +1,86 @@
+/* The frame: two violet brackets on a black and gray page. The rules are in DESIGN.md.
+   Spacing is always one of 4, 8, 12, 16, 24, 32, 48, 64, 96, 128 or 160.
+   Wide windows have one line that runs through the whole page: five parts to its left, three to its right. */
+
+/* One file holds every width from 50% to 150%. motion.js stretches it while you scroll. */
+@font-face { font-family: Anybody; font-weight: 400 900; font-stretch: 50% 150%; font-display: swap; src: url("fonts/anybody.woff2") format("woff2"); }
+@font-face { font-family: Onest; font-weight: 600; font-display: swap; src: url("fonts/onest-600.woff2") format("woff2"); }
+@font-face { font-family: Onest; font-weight: 400; font-display: swap; src: url("fonts/onest-400.woff2") format("woff2"); }
+/* Stands in for the big type until it has arrived. It is made just as wide, so nothing jumps when they change places. */
+@font-face { font-family: "Anybody Stand-in"; font-weight: 400 900; src: local("Arial Bold"), local("Arial-BoldMT"); size-adjust: 106%; }
+
+:root {
+  color-scheme: dark;
+  --page: #101010;
+  --surface: #181818;
+  --text: #f2f2f2;
+  --dim: #a0a0a0;
+  --line: #303030;
+  /* The frame, and a lighter step of it that small text can have */
+  --violet: #7c3cff;
+  --violet-text: #9b69ff;
+  /* Wherever violet fills a big part of the window it is this dark one, with flat sheets or brackets in it. The bright one hurts the eyes there. */
+  --deep: #150c28;
+  --sheet: #3d2085;
+  --deep-text: #ded3ff;
+  /* The surface of a button, and its edge */
+  --steel: url("images/steel.webp");
+  --rim: #7d7d7d;
+  /* The brightest place of a moving background. Text still has to be readable on it. */
+  --glow: #2e2e2e;
+  /* Film is black, in the dark and in the light. */
+  --film: #080808;
+  --edge: #8c8c8c;
+  /* Sizes */
+  --pad: 16px;
+  --in: 16px;
+  --bar: 64px;
+  --band: 48px;
+  --wide: 1376px;
+  --between: 64px;
+  --title: clamp(32px, 3.7vw, 52px);
+  /* A hundredth of the window. While the opening plays, 1vw leaves out the scrollbar and afterwards it does not. Then the page says the number itself, so the name keeps its size. */
+  --vw: 1vw;
+  /* Type */
+  --sans: Onest, "Helvetica Neue", Arial, sans-serif;
+  --face: Anybody, "Anybody Stand-in", Arial, sans-serif;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --page: #f2f2f2;
+  --surface: #fafafa;
+  --text: #101010;
+  --dim: #555555;
+  --line: #cccccc;
+  --violet: #6b21ff;
+  --violet-text: #5a14e0;
+  --deep: #ece5ff;
+  --sheet: #c9b8fb;
+  --deep-text: #2c1465;
+  --steel: url("images/steel-light.webp");
+  --glow: #d6d6d6;
+}
+
+*, ::before, ::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--page); scroll-padding-top: var(--bar); scrollbar-color: var(--dim) var(--page); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { background: var(--page); color: var(--text); font: 400 16px/26px var(--sans); -webkit-font-smoothing: antialiased; overflow-wrap: break-word; }
+main { overflow-x: clip; }
+/* The first screen is drawn first. Everything below it gets its shape right after. */
+.js:not(.whole) :is(.section, .foot) { content-visibility: auto; contain-intrinsic-height: 900px; }
+img, canvas, svg { display: block; }
+img { max-width: 100%; height: auto; }
+ul, ol { list-style: none; }
+i { font-style: normal; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; border-radius: 0; }
+button { border: 0; background: none; cursor: pointer; }
+fieldset { border: 0; min-width: 0; }
+a, button, label, select { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+:focus-visible { outline: 2px solid var(--violet-text); outline-offset: 4px; }
+.moved:not(.lenis) { scroll-behavior: smooth; }
+[tabindex="-1"] { outline: none; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; z-index: 9; top: 8px; left: 16px; padding: 12px 24px; background: var(--text); color: var(--page); translate: 0 -96px; }
+.skip:focus { translate: 0 0; }

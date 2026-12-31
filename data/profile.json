@@ -8,9 +8,14 @@
   "line": "I build websites and systems for schools and businesses.",
   "now": "Finishing my IT degree. Already working in IT support.",
   "reach": "Weekdays, 9 to 6. English, Tagalog or Bisaya.",
-  "about": "I'm Twixt, a solutions developer in Davao de Oro. I'm finishing a degree in Information Technology and already work part-time in IT support, so I see every day where paperwork slows people down.\n\nI've built systems for real offices while studying. The one I'm proudest of runs faculty evaluation for a whole college, and I built it on my own. I also lead an IT student organization of more than 300 members, and I spent six years as a private tutor, so I'm used to explaining technical things plainly.\n\nI speak English, Tagalog and Bisaya.",
+  "about": "I've built systems for real offices while studying.\n\nThe one I'm proudest of runs faculty evaluation for a whole college, and I built it on my own. I also lead an IT student organization of more than 300 members.",
   "about_draft": true,
+  "about_headline": "I see every day where paperwork slows people down.",
+  "roles": ["Solutions developer", "Full-stack developer", "AI developer", "IT support"],
+  "cv": "",
   "email": "",
+  "messenger": "",
+  "form_key": "",
   "phone": "+63 907 094 9100",
   "location": "Davao de Oro, Philippines",
   "timezone": "Philippine time (UTC+8)",
@@ -22,5 +27,5 @@
   ],
   "website": "https://twixttamera.xyz",
   "live": "https://twixt7-sys.github.io/hermes-2/",
-  "photo": ""
+  "photo": "assets/portrait/twixt.webp"
 }

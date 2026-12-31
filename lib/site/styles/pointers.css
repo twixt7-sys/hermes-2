@@ -1,0 +1,10 @@
+/* ---- Pointers */
+
+@media (hover: hover) {
+  .top nav a:hover, .paper:hover, .parts button:hover, .foot-end a:hover, .map a:hover, .made button:hover b { color: var(--text); }
+  /* The light runs along the grooves. */
+  .button:not(:disabled):hover { border-color: var(--text); background-position: 73px 0; }
+  .film:hover .track, .loop:hover .track { animation-play-state: paused; }
+  .film .cell:hover > :is(img, .code) { filter: none; transition-delay: 0s; }
+  .rows a:hover, .map a:hover { border-color: var(--violet-text); }
+}

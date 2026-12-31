@@ -1,0 +1,20 @@
+/* ---- Tools: threads run from every tool to what is made with it. site.js draws them. */
+
+.loom { position: relative; display: grid; grid-template-columns: auto minmax(48px, 1fr) auto; align-items: stretch; padding: 16px var(--in); }
+/* Room for the longest answer, so nothing below it moves when it changes. */
+.answer { grid-column: 1 / 4; min-height: 3.6em; max-width: 48ch; margin-bottom: 16px; font-size: 17px; line-height: 1.2; font-stretch: 100%; }
+.spools { display: flex; flex-direction: column; justify-content: space-between; }
+.spools li { display: flex; align-items: center; justify-content: flex-end; gap: 12px; min-height: 22px; }
+.spools b { font: 600 13px/20px var(--face); font-stretch: 92%; color: var(--dim); transition: color 0.3s; }
+.spools .label { display: none; }
+.made { grid-column: 3; display: flex; flex-direction: column; justify-content: space-between; gap: 4px; }
+.made button { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; gap: 8px; width: 100%; min-height: 48px; text-align: left; }
+.made .cell { width: 40px; aspect-ratio: 1; overflow: hidden; }
+.made b { overflow-wrap: normal; max-width: 96px; font: 700 14px/17px var(--face); font-stretch: 92%; color: var(--dim); transition: color 0.3s; }
+.js .spools .on b, .js .made [aria-pressed="true"] b { color: var(--text); }
+.made [aria-pressed="true"] :is(img, .code) { filter: none; }
+.threads { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--line); pointer-events: none; }
+.threads .on { stroke: var(--violet); stroke-width: 2; stroke-dasharray: 1; animation: thread 0.7s var(--ease) backwards; }
+@keyframes thread { from { stroke-dashoffset: 1; } }
+.spare { max-width: 50ch; margin-top: 16px; color: var(--dim); }
+.spare .label { display: block; color: var(--text); }

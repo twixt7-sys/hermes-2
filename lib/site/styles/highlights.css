@@ -1,0 +1,54 @@
+/* ---- Highlights: a line for each, and one of them is open. On a wide window the lines stand next to each other, like the leaves of a folder. */
+
+.feats { --line-high: 52px; --open: 200px; position: relative; isolation: isolate; height: calc(var(--all) * var(--line-high) + var(--open)); overflow: hidden; background: var(--deep); color: var(--deep-text); container-type: size; }
+/* Two flat sheets with the slant of the logo, across all of them: up by 50, to the right by 59. */
+.feats::before, .feats::after { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--sheet); clip-path: polygon(0 88cqh, 24cqw 88cqh, calc(24cqw + 59cqh) 38cqh, 100% 38cqh, 100% 100%, 0 100%); }
+.feats::before { opacity: 0.4; clip-path: polygon(0 64cqh, 8cqw 64cqh, calc(8cqw + 59cqh) 14cqh, 100% 14cqh, 100% 100%, 0 100%); }
+.feat { position: relative; display: flex; flex-direction: column; min-width: 0; height: var(--line-high); overflow: hidden; transition: height 0.5s var(--ease); }
+.feat + .feat { border-top: 1px solid var(--line); }
+.feat.on { height: calc(var(--line-high) + var(--open)); }
+.feat h3 { font-size: 20px; line-height: 52px; white-space: nowrap; }
+.feat button { --p: 0; padding: 0; text-align: left; letter-spacing: inherit; }
+.feat button b { display: block; font: inherit; font-stretch: inherit; }
+/* All of it can be hit, not only the words. */
+.feat button::after { content: ""; position: absolute; z-index: 1; inset: 0; }
+.feat button:focus-visible { outline: none; }
+.feat button:focus-visible::after { outline: 2px solid var(--violet-text); outline-offset: -4px; }
+.feat button::before { content: ""; position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: 2px; background: var(--violet); transform: scaleX(var(--p)); transform-origin: 0 0; }
+.feat h3 button { transition: color 0.3s; }
+.feat.on h3 button { color: var(--text); }
+.feat-says { flex: none; padding: 0 var(--in); }
+.feat-says p { max-width: none; min-height: 52px; padding-bottom: 12px; opacity: 0; transition: opacity 0.2s; }
+.feat.on .feat-says p { opacity: 1; transition: opacity 0.4s 0.2s; }
+.feat-says .label { margin-left: 8px; color: inherit; }
+.feat > img { flex: 1; width: 100%; min-height: 0; object-fit: cover; filter: grayscale(1) brightness(0.5); transition: filter 0.5s; }
+.feat.on > img { filter: none; }
+.feat > .blank { margin: auto var(--in) 16px; max-width: none; color: inherit; opacity: 0; transition: opacity 0.2s; }
+.feat.on > .blank { opacity: 1; transition: opacity 0.4s 0.2s; }
+html:not(.js) .feats, html:not(.js) .feat { height: auto; }
+html:not(.js) .feats { container-type: normal; }
+html:not(.js) .feat :is(p, .blank) { opacity: 1; }
+html:not(.run) .feat button[aria-pressed="true"]::before { transform: none; }
+
+@media (min-width: 1024px) {
+  .js .feats { --shut: clamp(144px, 13cqw, 200px); --wide-open: calc(100cqw - (var(--all) - 1) * var(--shut)); display: flex; height: clamp(320px, 56svh, 520px); }
+  .js .feat { flex: 0 0 var(--shut); flex-direction: column-reverse; justify-content: space-between; height: auto; transition: flex-basis 0.5s var(--ease); }
+  .js .feat + .feat { border-top: 0; border-left: 1px solid var(--line); }
+  .js .feat.on { flex-basis: var(--wide-open); }
+  .js .feat h3 { font-size: 18px; line-height: 24px; }
+  /* The word grows from where it stands. Only its size changes, so the graphics card does it. */
+  .js .feat h3 b { transform-origin: 0 100%; transition: transform 0.5s var(--ease); }
+  .js .feat.on h3 b { transform: scale(var(--big)); }
+  .js .feats { --big: 3.6; }
+  /* The space above it is for the word when it has grown, so a photo never covers it. */
+  .js .feat-says { padding: 64px 16px 24px; }
+  .js .feat:first-child .feat-says { padding-left: 32px; }
+  /* As wide as it will be when it is open, so its lines never change on the way. */
+  .js .feat-says p { width: calc(var(--wide-open) - 48px); min-height: 48px; padding: 8px 0 0; }
+  .js .feat > .blank { order: 1; margin: 24px 24px 0 auto; }
+}
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .js .feats { --big: 3; }
+  .js .feat-says p { min-height: 60px; }
+  .js .feat h3 { font-size: 17px; font-stretch: 92%; }
+}

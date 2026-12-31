@@ -1,0 +1,30 @@
+[
+  {
+    "from": "2026",
+    "to": "Now",
+    "name": "IT support, part-time",
+    "place": "A college in Davao de Oro",
+    "line": "Technical support for the whole school."
+  },
+  {
+    "from": "2025",
+    "to": "Now",
+    "name": "Freelance developer",
+    "place": "Theria Solutions",
+    "line": "First a flood alarm, built with an Arduino. Then systems for college offices."
+  },
+  {
+    "from": "2023",
+    "to": "2027",
+    "name": "BS Information Technology",
+    "place": "Graduating in August 2027",
+    "line": "Lead full-stack developer of the capstone team behind KnowingEye."
+  },
+  {
+    "from": "2017",
+    "to": "2022",
+    "name": "Private tutor",
+    "place": "Elementary and high school students",
+    "line": "Six years of explaining hard things simply."
+  }
+]

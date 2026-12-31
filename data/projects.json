@@ -2,12 +2,13 @@
   {
     "name": "KnowingEye",
     "short": "KnowingEye",
+    "frame": "assets/frames/knowingeye-live.webp",
     "line": "Flags odd behavior during the exam.",
     "part": "Team lead",
     "sample": true,
     "icon": "eye",
     "summary": "A web system that runs exams and watches over them. It checks who is taking the test, analyzes the webcam in real time, and alerts the examiner when something looks wrong.",
-    "role": "Lead full-stack developer, capstone team",
+    "role": "Lead developer of a capstone team. About four of every five commits are mine.",
     "stack": [
       "React",
       "TypeScript",
@@ -19,26 +20,36 @@
     ],
     "link": "https://github.com/twixt7-sys/project-KnowingEye",
     "demo": "",
-    "image": "assets/projects/knowingeye.webp",
-    "status": "polished; redeploy the demo (the old address is gone) and write the case study",
-    "for": "Admission testing at the Wellness and Care Center, Legacy College of Compostela",
+    "views": [
+      {"name": "Live", "says": "Every camera on one screen. It points at whoever keeps looking away.", "file": "assets/projects/knowingeye.webp", "phone": "assets/projects/knowingeye-phone.webp", "alt": "The examiner’s live screen: students on camera, each with a score, and an alert about one who keeps looking away. Sample data."},
+      {"name": "Dashboard", "says": "What is running, what needs a look, and how the scores are going.", "file": "assets/projects/knowingeye-dashboard.webp", "phone": "assets/projects/knowingeye-dashboard-phone.webp", "alt": "The examiner’s dashboard: exams under way, alerts to review, the average score, and the list of exams. Sample data."},
+      {"name": "Student", "says": "One student up close: face, head, posture and identity, each with a score.", "file": "assets/projects/knowingeye-student.webp", "phone": "assets/projects/knowingeye-student-phone.webp", "alt": "One student during the exam: the camera picture, scores for face, head, posture and identity, and one alert. Sample data."},
+      {"name": "Reports", "says": "A month of exams: what happened, how often, and how serious it was.", "file": "assets/projects/knowingeye-reports.webp", "phone": "assets/projects/knowingeye-reports-phone.webp", "alt": "Reports: behavior events over a month, their types, and alerts by severity. Sample data."}
+    ],
     "hard_part": "Getting webcam analysis to run in real time during an exam.",
-    "featured": 1,
-    "image_alt": "The examiner's live screen: students on camera, each with a score and any alerts. Sample data.",
-    "image_phone": "assets/projects/knowingeye-phone.webp"
+    "facts": [
+      { "name": "Tests", "says": "Over 900 automated ones, in the public code." },
+      { "name": "Accuracy", "says": "" },
+      { "name": "Next time", "says": "Show less at once, so it is faster to work with." }
+    ],
+    "featured": 1
   },
   {
     "name": "Faculty Evaluation System",
     "short": "Faculty Evaluation",
+    "frame": "assets/frames/faculty-evaluation-finished.webp",
     "line": "About 1,500 students rate over 50 teachers. The reports write themselves.",
     "part": "Solo build",
     "sample": true,
     "icon": "rating",
     "summary": "Handles faculty evaluation for a whole college in one place, from student sign-in to finished reports.",
     "role": "Solo developer",
-    "for": "Wellness and Care Center, Legacy College of Compostela",
-    "result": "Covers around 1,500 students and more than 50 teachers.",
     "hard_part": "There was no student or course list to start from, so students register themselves and their subjects.",
+    "facts": [
+      { "name": "Covers", "says": "Around 1,500 students and more than 50 teachers." },
+      { "name": "Tests", "says": "Over 600 automated ones." },
+      { "name": "Next time", "says": "Put fewer things on one screen." }
+    ],
     "stack": [
       "React",
       "TypeScript",
@@ -46,21 +57,23 @@
     ],
     "link": "",
     "demo": "",
-    "image": "assets/projects/faculty-evaluation.webp",
-    "status": "live with users; refactor the frontend by 2027-01-05",
-    "featured": 3,
-    "image_phone": "assets/projects/faculty-evaluation-phone.webp",
-    "image_alt": "The evaluation system: results for every college on a computer, the rating form on a phone. Sample data."
+    "views": [
+      {"name": "Progress", "says": "Who has answered, college by college, while the evaluation is still open.", "file": "assets/projects/faculty-evaluation-overview.webp", "phone": "assets/projects/faculty-evaluation-overview-phone.webp", "alt": "The overview: 74 percent of the students are finished, with one bar for every college. Sample data."},
+      {"name": "Form", "says": "Students rate their teachers on a phone. Answers are saved without a name or student number.", "file": "assets/projects/faculty-evaluation-form.webp", "phone": "assets/projects/faculty-evaluation-form-phone.webp", "alt": "The rating form: statements about a teacher, each answered from 5, always, to 1, never. Sample data."},
+      {"name": "Report", "says": "One teacher, compared with the college. With fewer than five answers, nothing is shown.", "file": "assets/projects/faculty-evaluation-report.webp", "phone": "assets/projects/faculty-evaluation-report-phone.webp", "alt": "The report of one teacher: the overall mean, three sections, and how the answers are spread. Sample data."},
+      {"name": "Ranking", "says": "All teachers in order, ready to print or to open in Excel.", "file": "assets/projects/faculty-evaluation-ranking.webp", "phone": "assets/projects/faculty-evaluation-ranking-phone.webp", "alt": "The ranking: every teacher with their college, the number of answers and their mean. Sample data."}
+    ],
+    "featured": 3
   },
   {
     "name": "Student Management System",
     "short": "Student Management",
+    "frame": "assets/frames/student-management-total.webp",
     "line": "One shared record for student affairs.",
-    "part": "Built with a teammate",
+    "part": "With a teammate",
     "sample": true,
     "summary": "A web system that helps a college's student affairs office manage student records and daily work.",
     "role": "Co-developer",
-    "for": "Office of Student Affairs and Services, Legacy College of Compostela",
     "stack": [
       "Laravel",
       "React",
@@ -70,7 +83,6 @@
     "demo": "",
     "image": "assets/projects/student-management.webp",
     "image_phone": "assets/projects/student-management-phone.webp",
-    "status": "built with a teammate who owns the repository; ask before showing screenshots",
     "more": true,
     "image_alt": "The office dashboard: how many students there are, and how many still need attention. Sample data."
   },
@@ -78,13 +90,16 @@
     "name": "BSIT Attendance System",
     "short": "Attendance",
     "line": "Scan it before it changes.",
-    "part": "Built with a teammate",
+    "part": "With a teammate",
+    "sample": true,
     "icon": "code",
     "summary": "QR attendance for department events. Students scan a code at the venue, and organizers get the attendance data without encoding it.",
     "role": "Co-developer",
-    "for": "BS Information Technology department, Legacy College of Compostela",
-    "result": "Used at real department events.",
     "hard_part": "Stopping students from sharing the QR code. It now changes every 7 seconds.",
+    "facts": [
+      { "name": "Used at", "says": "Real department events. The server is off right now." },
+      { "name": "Next time", "says": "Write more of it down for the next developer." }
+    ],
     "stack": [
       "React",
       "TypeScript",
@@ -93,18 +108,22 @@
     ],
     "link": "",
     "demo": "",
-    "image": "",
-    "status": "used before, server currently down; built with a teammate who owns the repository",
+    "views": [
+      {"name": "Dashboard", "says": "Every event, and how many students came.", "file": "assets/projects/attendance-dashboard.webp", "phone": "assets/projects/attendance-dashboard-phone.webp", "alt": "The organizer’s dashboard: events, average attendance, and how many students came to each event. Sample data."},
+      {"name": "Projector", "says": "The code stands on the big screen. Students scan it on their way in.", "file": "assets/projects/attendance-projector.webp", "phone": "assets/projects/attendance-projector-phone.webp", "alt": "The screen in the hall: a large QR code to scan, and how many students have checked in. Sample data."},
+      {"name": "Report", "says": "The list for the office, with everyone’s times, ready to print.", "file": "assets/projects/attendance-report.webp", "phone": "assets/projects/attendance-report-phone.webp", "alt": "The attendance report of one event, ready to print, with every student’s times. Sample data."}
+    ],
     "featured": 4
   },
   {
     "name": "Theria Finance",
     "short": "Theria Finance",
+    "frame": "assets/frames/theria-finance-ring.webp",
     "line": "Every peso, even offline.",
     "part": "Solo build",
     "sample": true,
     "icon": "finance",
-    "summary": "A personal finance app that tracks where money comes from and where it goes, and works offline.",
+    "summary": "A personal finance app that tracks where money comes from and where it goes.",
     "role": "Solo developer",
     "stack": [
       "React",
@@ -116,20 +135,29 @@
     ],
     "link": "https://github.com/twixt7-sys/theria-FinanceApp",
     "demo": "https://theria-finance-app.vercel.app",
-    "status": "live; works but rough. Make it simpler, fix the balance-ledger gap",
-    "for": "Myself, and friends who now use it too",
     "hard_part": "Connecting everything to a cloud database and an AI assistant while keeping it usable offline.",
+    "facts": [
+      { "name": "Used by", "says": "Me, and friends who like it." },
+      { "name": "Tests", "says": "Over 150 automated ones, in the public code." },
+      { "name": "Next time", "says": "Keep the code easier to read." }
+    ],
     "featured": 2,
     "screens": [
       {
+        "name": "Balance",
+        "says": "What is left this month, and what it went to.",
         "file": "assets/projects/theria-finance-dashboard.webp",
         "alt": "The home screen: this month's balance and a ring of spending by category. Sample data."
       },
       {
+        "name": "Streak",
+        "says": "A reason to write it down every day.",
         "file": "assets/projects/theria-finance-streak.webp",
         "alt": "The streak screen: 32 days in a row of writing down expenses. Sample data."
       },
       {
+        "name": "Calendar",
+        "says": "Money in and money out, day by day.",
         "file": "assets/projects/theria-finance-calendar.webp",
         "alt": "The calendar: money in and out for every day of the month. Sample data."
       }
@@ -148,12 +176,12 @@
     "link": "https://github.com/twixt7-sys/theria-household",
     "demo": "https://theria-household.vercel.app",
     "image": "",
-    "status": "phases 9-10 unfinished; pick one companion name",
     "draft": true
   },
   {
     "name": "ALAGA",
     "short": "ALAGA",
+    "frame": "assets/frames/alaga-dog.webp",
     "line": "Pet supplies, cart and checkout.",
     "part": "School project",
     "summary": "An online store for pet supplies, with a landing page, product listings, cart and checkout.",
@@ -167,14 +195,13 @@
     "demo": "",
     "image": "assets/projects/alaga.webp",
     "image_phone": "assets/projects/alaga-phone.webp",
-    "status": "works but rough; database needs rewiring, finish later",
-    "for": "School project",
     "more": true,
     "image_alt": "The store's front page, with a golden retriever and a kitten."
   },
   {
-    "name": "LCC GradeTrack",
+    "name": "GradeTrack",
     "short": "GradeTrack",
+    "frame": "assets/frames/gradetrack-average.webp",
     "line": "Scores in, grade out. Works offline.",
     "part": "Solo build",
     "sample": true,
@@ -188,8 +215,6 @@
     "link": "https://github.com/twixt7-sys/LCC-GradeTrack",
     "demo": "",
     "image": "assets/projects/gradetrack.webp",
-    "status": "polished; needs documentation and a release APK",
-    "for": "Students of Legacy College of Compostela",
     "more": true,
     "image_alt": "The home screen: a student's current grade and subjects. Sample data."
   },
@@ -204,9 +229,7 @@
     ],
     "link": "https://github.com/twixt7-sys/project_Mini",
     "demo": "",
-    "image": "",
-    "status": "prototype; finish later",
-    "for": "School project"
+    "image": ""
   },
   {
     "name": "JAIA",
@@ -219,7 +242,6 @@
     "link": "https://github.com/twixt7-sys/project_JAIA",
     "demo": "",
     "image": "",
-    "status": "needs playable build and trailer",
     "draft": true
   },
   {
@@ -235,7 +257,6 @@
     "link": "https://github.com/twixt7-sys/TrabaHub",
     "demo": "",
     "image": "",
-    "status": "MVP; needs screenshots, tests, demo",
     "draft": true
   },
   {
@@ -249,11 +270,10 @@
     "link": "https://github.com/twixt7-sys/STeemBang",
     "demo": "",
     "image": "",
-    "status": "README is one line; needs everything",
     "draft": true
   },
   {
-    "name": "LCC BSIT Evaluation System",
+    "name": "BSIT Evaluation System",
     "summary": "Teacher evaluation and course survey system with student sign-in, live admin dashboards and tested security rules.",
     "role": "",
     "stack": [
@@ -263,27 +283,38 @@
     "link": "https://github.com/twixt7-sys/it-system-2",
     "demo": "",
     "image": "",
-    "status": "remove committed node_modules; confirm it may be shown",
     "draft": true
   },
   {
     "name": "AquaVision",
     "short": "AquaVision",
+    "frame": "assets/frames/aquavision-weather.webp",
     "line": "Shows fish farmers how every pond is doing.",
     "part": "Hackathon team",
     "sample": true,
     "summary": "A prototype tool that helps fish farmers in Davao de Oro monitor their farms and track feeding.",
-    "role": "Co-developer",
-    "stack": [
-      "Product design",
-      "Research"
-    ],
+    "role": "Co-developer, product design and research",
+    "stack": [],
     "link": "https://github.com/twixt7-sys/AquaVision",
     "demo": "",
     "image": "assets/projects/aquavision.webp",
-    "status": "prototype; leave as is",
-    "for": "Hackathon entry",
     "more": true,
     "image_alt": "The farmer's home screen: the weather on the lake and the state of each pond. Sample data."
+  },
+  {
+    "name": "Alas Singko, a sample website",
+    "short": "Sample website",
+    "example": true,
+    "line": "A bakery website that knows what is warm now.",
+    "part": "Sample for a bakery that does not exist",
+    "summary": "A business website made to show what one can look like: products, prices, the owner, opening hours and an order form.",
+    "role": "Design and code",
+    "stack": [],
+    "link": "",
+    "demo": "samples/alas-singko/index.html",
+    "image": "assets/projects/sample-bakery.webp",
+    "image_phone": "assets/projects/sample-bakery-phone.webp",
+    "image_alt": "The sample website: six breads stand around a yellow sun, each at the hour it leaves the oven. Ensaymada is warm now.",
+    "more": true
   }
 ]

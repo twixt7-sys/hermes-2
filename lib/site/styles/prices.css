@@ -1,0 +1,25 @@
+/* ---- Prices */
+
+.offers { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.offer { display: grid; align-content: start; gap: 16px; padding: 24px var(--in); }
+.what h3 { font-size: 26px; }
+.what p { margin-top: 8px; color: var(--dim); }
+.cost { display: grid; gap: 16px; align-content: start; padding-top: 16px; border-top: 1px solid var(--line); }
+.price { display: flex; flex-wrap: wrap; align-items: baseline; align-content: flex-start; gap: 0 12px; max-width: none; }
+.price strong { font-size: clamp(42px, 3.8vw, 60px); line-height: 1.1; letter-spacing: -0.03em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.price .label:first-child { flex-basis: 100%; }
+.time { max-width: none; }
+.days { width: 100%; height: 16px; margin-bottom: 8px; }
+.days path { stroke: var(--line); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.days .on { stroke: var(--violet); }
+.has ul { display: grid; gap: 4px 24px; }
+.has li { display: flex; gap: 12px; }
+.has li::before { content: ""; flex: none; width: 6px; height: 8px; margin-top: 8px; background: var(--dim); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.has p { margin-top: 8px; font-size: 15px; line-height: 22px; color: var(--dim); }
+.offer .ways { align-self: end; }
+/* What comes after the work is not a third thing to choose, so it lies below, and lower. */
+.care { display: grid; gap: 16px; margin-top: 16px; padding: 16px var(--in) 24px; }
+.care h3 { font-size: 22px; }
+.care dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--line); }
+.care dl > div:last-child { padding-bottom: 0; }
+.care strong { font: 800 22px/28px var(--face); font-stretch: 108%; letter-spacing: -0.015em; }

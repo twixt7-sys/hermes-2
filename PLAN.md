@@ -8,20 +8,21 @@ Hermes is one place that holds everything your freelancing needs, and the small 
 
 **Public and private are separate.** `data/` and `assets/` hold what you would show a stranger. `private/` holds clients, schedule and money, and git ignores it, so it never reaches GitHub.
 
-**Nothing to install.** Hermes is one file, `hermes.mjs`, and needs only Node, which you already have.
+**Nothing to install.** Hermes is `hermes.mjs` and the small files in `lib/`. It needs only Node, which you already have.
 
 ## Where each goal lives
 
 | Your goal | Where it lives | State |
 |---|---|---|
-| Skills, certifications, links, services | `data/*.json` | Ready to fill in |
-| Past work for your portfolio | `data/projects.json` | Two drafts to confirm |
+| Certifications, links, services, steps, promises, quotes | `data/*.json` | Filled in. A quote and some pictures are still to come |
+| Your skills, and how good you are at each | `private/skills.json` | Only for you |
+| Past work for your portfolio | `data/projects.json` | On the website |
 | Images, logos, certificates | `assets/` | Ready |
 | Client management | `private/clients/<name>/` | Working |
 | Schedule | `private/schedule.json` | Working |
-| Website | `website/` | Phase 2 |
-| Business card | `business-card/` | Phase 2 |
-| Platform profiles (Upwork, LinkedIn and so on) | `data/profiles/`, one file each | Ready, text in phase 2 |
+| Website, and a sample for clients | `website/` | Live. The domain and an email address are still to come |
+| Business card | `business-card/` | Ready to print once the domain works |
+| Platform profiles (Upwork, LinkedIn and so on) | `data/profiles/`, one file each | Drafts to review |
 | Proposals, contracts, invoices, income | `private/` | Phases 3 and 4 |
 | One system around all of it | `hermes.mjs`, then a dashboard | Started, finished in phase 5 |
 
@@ -34,7 +35,7 @@ Folders, data files, and three commands: see where you stand, add a client, add 
 
 ### Phase 1: Know what you sell
 - Fill in `data/profile.json`.
-- Confirm or correct the draft skills and projects.
+- Confirm or correct the draft projects.
 - Write one to three services, each with a clear result and a starting price.
 
 **Done when** `node hermes.mjs` shows every line under "Your profile" ticked.
@@ -66,7 +67,7 @@ Folders, data files, and three commands: see where you stand, add a client, add 
 
 ## Graphify
 
-Graphify indexes your GitHub repositories so Claude can answer questions about the code. The plugin is enabled, this repository is indexed, and Graphify supplied the draft skills and projects.
+Graphify indexes your GitHub repositories so Claude can answer questions about the code. The plugin is enabled, this repository is indexed, and Graphify supplied the first drafts.
 
 It reads what is on GitHub, not what is on your computer, and re-indexes after each push. On the free plan it covers 3 repositories, and indexes code and `README.md` but no other documents.
 

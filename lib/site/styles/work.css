@@ -1,0 +1,60 @@
+/* ---- How I work: a path that climbs from the first talk to delivery. Its shapes come from lib/site/sections/work.mjs. */
+
+.way { --rise: 14px; --run: calc(var(--rise) * 1.177); position: relative; isolation: isolate; margin-top: -16px; background: var(--line); clip-path: var(--small-out); }
+.way::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--surface); clip-path: var(--small-in); }
+/* How far the scroll has come on the path */
+.walk { --p: 0; position: absolute; z-index: 1; inset: 0; clip-path: inset(0 calc(100% - var(--p) * 100%) 0 0); pointer-events: none; }
+.walk i { position: absolute; inset: 0; background: var(--violet); clip-path: var(--small-band); }
+.way .parts { display: grid; grid-template-columns: repeat(var(--all), minmax(0, 1fr)); gap: 0; }
+.way .parts button { min-width: 0; margin-top: calc(var(--up) * var(--rise)); padding: 12px 0 12px 8px; }
+.way .parts button::before, .way .parts button::after { display: none; }
+.stages { display: grid; grid-template-columns: minmax(0, 1fr); padding: 0 var(--in); }
+.stage-of { display: grid; gap: 16px; align-content: start; padding: 16px 0 24px; }
+.stage-of h3 { font-size: 26px; }
+.stage-of p { margin-top: 8px; color: var(--dim); }
+/* What the client does is all that somebody in a hurry has to read. */
+.stage-of .you { margin-top: 12px; font: 700 20px/26px var(--face); font-stretch: 100%; letter-spacing: -0.01em; color: var(--text); text-wrap: balance; }
+.kept { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(176px, 100%), 1fr)); gap: 12px 24px; padding-top: 12px; border-top: 1px solid var(--line); }
+.kept dt { color: var(--text); }
+.kept dd { font-size: 15px; line-height: 22px; color: var(--dim); text-wrap: pretty; }
+/* A quote takes a line until there is one. */
+.heard { border-top: 1px solid var(--line); }
+.quote { position: relative; margin: 0; }
+.quote + .quote { border-top: 1px solid var(--line); }
+.quote.soon { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 16px; padding: 12px var(--in) 16px; font-size: 15px; line-height: 22px; }
+figure.quote { display: grid; gap: 16px; padding: 48px; background: var(--deep); color: var(--deep-text); }
+.quote blockquote { font: 700 20px/28px var(--face); text-wrap: pretty; }
+.quote figcaption { display: grid; align-content: end; font-size: 15px; line-height: 22px; }
+
+@media screen and (max-width: 1199px) {
+  .js .stage-of { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity 0.2s, visibility 0s 0.2s; align-content: space-between; }
+  .js .stage-of.on { visibility: inherit; opacity: 1; transition: opacity 0.4s 0.15s; }
+  html:not(.js) .stages { padding-top: calc(var(--rise) * 4); }
+}
+@media (max-width: 359px) {
+  .way .parts button { padding-left: 4px; font-size: 12px; font-stretch: 66%; }
+}
+@media (min-width: 700px) and (max-width: 1199px) {
+  .way { --rise: 24px; margin-top: -48px; }
+  .way .parts button { padding: 16px 0 16px 16px; }
+  .stage-of { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; padding: 16px 0 32px; }
+  .kept { align-content: start; grid-template-columns: minmax(0, 1fr); padding: 0 0 0 24px; border-top: 0; border-left: 1px solid var(--line); }
+  .js .stage-of { align-content: start; }
+}
+/* The first steps lie under the headline, the last ones climb up next to it. A step is as high as one line of the headline, so they never touch. */
+@media (min-width: 1200px) {
+  .way { --rise: calc(var(--title) * 1.04); margin-top: calc(var(--title) * -2.04 - 32px); clip-path: var(--wide-out); }
+  .way::before { clip-path: var(--wide-in); }
+  .walk i { clip-path: var(--wide-band); }
+  .way .parts { display: none; }
+  .stages { grid-template-columns: var(--columns); padding: 0; }
+  .stage-of { grid-template-rows: auto 1fr; gap: 16px; margin-top: calc(var(--up) * var(--rise)); padding: 24px 16px 24px 24px; }
+  .stage-of + .stage-of { border-left: 1px solid var(--line); }
+  .stage-of h3 { font-size: 24px; }
+  .stage-of p { font-size: 15px; line-height: 22px; }
+  .stage-of .you { font-size: 18px; line-height: 23px; }
+  /* What he promises stands at the bottom, on one line through all the steps. */
+  .kept { align-self: end; grid-template-columns: minmax(0, 1fr); }
+  .quote.soon { padding: 12px 24px; }
+  figure.quote { grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); gap: 32px; }
+}

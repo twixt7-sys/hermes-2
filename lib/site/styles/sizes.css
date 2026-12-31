@@ -1,0 +1,235 @@
+/* ---- Sizes of window */
+
+@media (max-width: 699px) {
+  /* Call and Text do more on a phone than Copy. */
+  .ways [data-copy] { display: none; }
+  .top .tools { margin-left: 0; }
+  .address .button, .offer .ways .button, .told .ways .button, .letter-end .button { flex: 1; }
+  .other .button { flex: 1 0 auto; }
+  /* A phone cannot scan itself. There the stamp is a stamp. */
+  @media (hover: none) {
+    .stamp .code, .scan { display: none; }
+    .stamp:has(.code:not([hidden])) .mark { display: block; }
+  }
+  /* Pictures reach the edges of a phone. Text stays inside. */
+  .deck { margin-left: calc(-1 * var(--pad)); margin-right: calc(-1 * var(--pad)); border-left: 0; border-right: 0; }
+  .project { border-left: 0; border-right: 0; }
+}
+/* On narrow windows the prices take turns. */
+@media (max-width: 1023px) {
+  .js .offers { position: relative; }
+  .js .offers > .slide { position: relative; inset: auto; grid-area: 1 / 1; }
+}
+@media (max-width: 1199px) {
+  .staged .project { grid-template-rows: minmax(0, 1fr) auto; height: min(100svh - var(--bar), 900px); }
+  .staged .project .glass { aspect-ratio: auto; }
+}
+
+/* With a CV in the bar there is only room for the mark. */
+@media (max-width: 479px), (min-width: 1024px) and (max-width: 1299px) {
+  .full .monogram span { display: none; }
+}
+@media (max-width: 359px) {
+  .button { padding: 0 16px; }
+  .intro .button { padding: 0 8px; font-size: 15px; }
+  .top .monogram span { display: none; }
+  .answer { min-height: 4.8em; }
+}
+
+@media (min-width: 700px) {
+  :root { --pad: 32px; --in: 24px; --between: 96px; }
+  .name { font-size: min(21 * var(--vw), 18svh); }
+  .side { font-size: min(9vw, 9svh); }
+  .s2 { top: calc(24px + var(--up) + min(9vw, 9svh)); }
+  .intro { grid-template-columns: 1fr auto; align-items: end; gap: 24px 48px; margin-top: 24px; }
+  .intro .button { padding: 0 24px; }
+  .stage { flex-basis: 400px; }
+  .film { --cell: 160px; }
+  .lead { font-size: 20px; }
+  .parts { gap: 8px; }
+  .parts button { font-size: 15px; font-stretch: 100%; }
+  .open { grid-template-columns: 5fr 3fr; align-items: end; gap: 32px; }
+  .project .glass { aspect-ratio: 25 / 16; }
+  .reel { gap: 24px; padding: 32px 32px 0; }
+  .js .phone { opacity: 0.5; translate: none; }
+  .phone { flex: 1 1 0; }
+  .checkin { gap: 48px; padding: 48px; }
+  .checkin .code { width: 224px; height: 224px; }
+  .letters { --size: clamp(72px, 9.4vw, 120px); margin-bottom: 12px; }
+  .told { padding: 24px var(--in); }
+  .told .title { font-size: 38px; }
+  .mine { padding: 32px; }
+  .mine .facts { --row: 8px; --lead: 30px; --fact: 17px; }
+  .mine .facts div { grid-template-columns: 112px minmax(0, 1fr); gap: 24px; }
+  .mine .facts dt { line-height: 24px; }
+  .has ul { grid-template-columns: 1fr 1fr; }
+  .loom { padding: 24px; }
+  .answer { min-height: 2.4em; font-size: 21px; }
+  .spools b { font-size: 15px; font-stretch: 100%; }
+  .made button { grid-template-columns: 56px minmax(0, 1fr); gap: 16px; }
+  .made .cell { width: 56px; }
+  .made b { max-width: none; font-size: 18px; }
+  .letter-end { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 24px; }
+}
+/* Between a phone and a wide window the text stands under the picture in two columns. */
+@media (min-width: 700px) and (max-width: 1199px) {
+  .told { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; gap: 8px 48px; }
+  .told .parts { grid-area: 1 / 1 / 2 / 3; margin: 0; }
+  .told > :is(.whose, .title, .lead) { grid-column: 1; }
+  .told .tells { grid-area: 2 / 2 / 5 / 3; }
+  .told > .ways { grid-area: 5 / 1; }
+}
+
+@media (min-width: 1024px) {
+  :root { --pad: 48px; --in: 32px; --bar: 72px; --band: 56px; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; height: 100svh; min-height: 600px; max-height: 1200px; }
+  .words, .stage { grid-area: 1 / 1; }
+  .words { display: grid; align-content: space-between; width: 100%; max-width: var(--wide); margin: 0 auto; padding: 32px var(--pad); pointer-events: none; }
+  .words a { pointer-events: auto; }
+  .name { --stretch: 88%; font-size: min(9.8 * var(--vw), var(--wide) * 0.102, 18svh); }
+  .intro { display: grid; grid-template-columns: minmax(0, 288px); gap: 24px; margin: 0; }
+  .intro .lead { font-size: 24px; line-height: 1.2; }
+  .stage { margin: 0; }
+  .film { inset: var(--bar) max(var(--pad), calc(50% - var(--wide) / 2 + var(--pad))) var(--band) auto; display: flex; gap: 8px; width: 25%; }
+  .strip { flex: 1; min-width: 0; }
+  .film .track { flex-direction: column; width: auto; animation-name: climb; }
+  .strip + .strip .track { animation-direction: reverse; }
+  .half { grid-template-rows: none; grid-template-columns: 24px minmax(0, 1fr) 24px; }
+  .cells, .half .edge { padding: 0 0 8px; }
+  .cells { flex-direction: column; }
+  .cells .cell { width: 100%; }
+  .half .edge { writing-mode: vertical-rl; }
+  .half .edge:first-child span { font-size: inherit; }
+  .figure { height: min(100% - 24px, 62vw); }
+  /* Beside his head, where he leaves the most room */
+  .side b { font-stretch: 88%; }
+  .side { top: 12%; left: auto; right: calc(50% + min(13svh, 9vw)); font-size: min(7.4vw, 13.6svh); text-align: right; }
+  .s2 { right: auto; left: calc(50% + min(13svh, 9vw)); text-align: left; }
+  .band > div { padding: 0 var(--pad); }
+  .band > div > .label { display: block; margin-right: 24px; }
+  .band .loop { border-left: 1px solid var(--line); }
+  .open { gap: 0; }
+  .open p, .bio > div { padding-left: 32px; }
+  .head { margin-bottom: 24px; }
+  .section > .title, .held > .title, .open { margin-bottom: 32px; }
+  /* The prices stand next to each other. In each, the price is on the left and what it buys on the right. */
+  #prices .parts { display: none; }
+  .offers { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto 1fr auto; }
+  .js .offers > .slide { position: relative; inset: auto; visibility: inherit; -webkit-mask: none; mask: none; animation: none; }
+  .offer { grid-row: span 3; grid-template: subgrid / minmax(0, 1fr) minmax(0, 1fr); gap: 24px 32px; padding: 32px; }
+  .offer :is(.what, .ways) { grid-column: 1 / 3; }
+  .has { padding-top: 16px; border-top: 1px solid var(--line); }
+  .has ul { grid-template-columns: minmax(0, 1fr); }
+  .care { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; margin-top: 16px; padding: 24px 0; }
+  .care > * { padding: 0 32px; }
+  .care dl { border-left: 1px solid var(--line); }
+  .care dl > div:first-child { padding-top: 0; border-top: 0; }
+  .bio { grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); gap: 32px 0; }
+  .bio > div { grid-area: 1 / 2; }
+  .axis { display: flex; margin-left: 62.5%; padding: 8px 32px; border-left: 1px solid var(--line); }
+  .axis span { flex: 1; min-width: 0; white-space: nowrap; }
+  .axis b { font: inherit; }
+  .jobs li { grid-template-columns: 5fr 5fr 6fr; gap: 0; align-items: center; padding: 0; border-top: 1px solid var(--line); }
+  .jobs li > * { padding: 16px 32px; }
+  .jobs li > p { padding-left: 0; }
+  .jobs h3 { font-size: 20px; font-stretch: 104%; }
+  .jobs li > p { font-size: 15px; line-height: 24px; }
+  .steps { height: 100%; min-height: 88px; border-left: 1px solid var(--line); }
+  .record { grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); }
+  .roll { border-right: 1px solid var(--line); }
+  .record { min-height: min(54svh, 480px); }
+  .pinned .roll { height: 0; min-height: 100%; }
+  .papers { padding: 8px 32px; }
+  .papers li { display: grid; grid-template-columns: 96px minmax(0, 1fr); }
+  .papers li + li:not(.starts) { border-top: 0; }
+  .papers li:not(.starts) .paper { grid-column: 2; border-top: 1px solid var(--line); }
+  .subject { padding-top: 12px; line-height: 24px; }
+  .paper b { font-size: 18px; }
+  .show { top: calc(var(--bar) + 16px); align-self: start; order: 0; padding: 32px; border-bottom: 0; }
+  .sheet .blank, .sheet img { aspect-ratio: 7 / 5; }
+  /* These headlines are shorter in height when they get the whole width. */
+  #tools-name { max-width: none; }
+  #certificates-name { max-width: 18em; }
+  .loom { grid-template-columns: 34% minmax(0, 1fr) 30%; padding: 32px; }
+  .answer { margin-bottom: 24px; font-size: 24px; }
+  .spools li { min-height: 24px; }
+  .spools .starts { position: relative; }
+  .spools .label { display: block; position: absolute; left: 0; }
+  .spools b { font-size: 16px; }
+  .card { grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); }
+  /* The button that sends it stands in the first window of this part, on a short laptop too. */
+  .letter, .address { padding: 32px; }
+  .ask { font-size: clamp(25px, 2.4vw, 40px); }
+  .ruled textarea, .ruled::after { min-height: 120px; height: 120px; }
+  .rows :is(a, .soon) { min-height: 40px; padding: 8px 0 4px; }
+  .address { --post: 144px; border-top: 0; border-left: 1px solid var(--line); }
+  .clock { max-width: var(--post); padding: calc(var(--post) + 12px) 0 0; }
+  .clock b { font-size: 18px; }
+  .scan { max-width: var(--post); margin-left: auto; }
+  .rows { margin-top: auto; padding-top: 16px; }
+  .letter-end { margin-top: auto; padding-top: 24px; }
+  .foot-top { grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); padding-top: 64px; }
+  .foot > .map { padding-top: 64px; }
+  .map ul { display: flex; gap: 0; }
+  .map li { flex: var(--part, 0.125) 1 88px; }
+  .map a::before { content: ""; position: absolute; top: 0; left: 0; width: 1px; height: 8px; background: currentColor; }
+}
+@media (min-width: 1024px) and (max-width: 1299px) {
+  .top nav ul { gap: 16px; }
+  .top nav .home, .full .monogram span { display: none; }
+  .axis b { display: none; }
+  .address { --post: 128px; }
+}
+/* The narrowest window that shows every link */
+@media (min-width: 1024px) and (max-width: 1099px) {
+  .monogram span { display: none; }
+}
+
+/* From here on there is room for a second strip of film, and for the text of a project next to its picture. */
+@media (min-width: 1200px) {
+  .film { width: calc((min(100%, var(--wide)) - 2 * var(--pad)) * 0.375); }
+  .strip + .strip { display: block; }
+  .deck { grid-auto-rows: 1fr; }
+  .project { grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); }
+  .project .glass { aspect-ratio: auto; min-height: 100%; }
+  html:not(.js) .deck { grid-auto-rows: auto; }
+  html:not(.js) .project .glass { aspect-ratio: 3 / 2; min-height: 0; align-self: start; }
+  .js .project .glass::before { content: ""; flex: 0 0 0; aspect-ratio: auto; padding-top: 66.67%; }
+  .told { gap: 12px; padding: 32px; border-top: 0; border-left: 1px solid var(--line); }
+  .told .title { font-size: 42px; }
+  /* Next to a big picture the names stand under each other. */
+  .told .parts { flex-flow: column; gap: 0; margin-top: 12px; }
+  .told .parts button { flex: none; padding: 8px 0; font: 700 17px/28px var(--face); font-stretch: 106%; }
+  .told .tells { margin-top: 12px; }
+  .told .tell > p:not([class]) { font-size: 18px; line-height: 28px; }
+  .mine { padding: 48px; }
+  .mine .facts { --row: 12px; --lead: 38px; --fact: 18px; }
+  .mine .facts div:first-child dd { padding-bottom: 16px; }
+}
+/* Most office laptops are 768 high. The threads fit there with their headline. */
+@media (min-width: 1024px) and (max-height: 860px) {
+  .loom { padding: 24px 32px; }
+  .loom .answer { margin-bottom: 16px; font-size: 20px; }
+  .spools li { min-height: 22px; }
+  .made button { min-height: 44px; }
+  .made .cell { width: 44px; }
+}
+/* A short laptop: the text gets closer together, so that every project still fits into the window. */
+@media (min-width: 1200px) and (max-height: 700px) {
+  .told { gap: 8px; padding: 16px 32px; }
+  .told .title { font-size: 32px; }
+  .told .parts, .told .tells { margin-top: 4px; }
+  .told .parts button { padding: 4px 0; }
+  .told .tell > p:not([class]) { font-size: 16px; line-height: 24px; }
+  .mine .facts { --row: 8px; --lead: 30px; }
+  .offer { gap: 16px 32px; padding: 24px 32px; }
+  .job { padding-top: 16px; padding-bottom: 16px; }
+  .loom { padding: 16px 32px; }
+  .loom .answer { margin-bottom: 8px; }
+}
+@media (min-width: 1800px) {
+  :root { --wide: 1536px; --title: 60px; }
+}
+@media (min-width: 2400px) {
+  :root { --wide: 1776px; }
+}

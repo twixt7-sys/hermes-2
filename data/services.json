@@ -2,7 +2,7 @@
   {
     "name": "Business website",
     "short": "Website",
-    "result": "A fast, mobile-friendly site that introduces your business and takes inquiries.",
+    "result": "A fast, mobile-friendly site that introduces your business.",
     "for": "Businesses that want to reach more people than a social media page can.",
     "includes": [
       "Photo showcase",
@@ -16,12 +16,13 @@
       "Connected devices"
     ],
     "time": "7 to 14 days",
-    "price_from": "PHP 3,500"
+    "price_from": "PHP 3,500",
+    "sample": "samples/alas-singko/index.html"
   },
   {
     "name": "Business system",
     "short": "System",
-    "result": "A secure, custom system that takes over work your team does by hand.",
+    "result": "A custom system that takes over work your team does by hand.",
     "for": "Businesses and schools that have trouble keeping up with daily operations.",
     "includes": [
       "Built around how your team works",
@@ -30,7 +31,16 @@
     "excludes": [],
     "time": "7 to 30 days",
     "price_from": "PHP 7,500",
-    "price_to": "PHP 30,000"
+    "price_to": "PHP 35,000"
+  },
+  {
+    "name": "Maintenance",
+    "short": "Maintenance",
+    "result": "Optional. The agreement lists what it covers.",
+    "care": [
+      { "name": "In the cloud", "price": "PHP 200", "per": "a month" },
+      { "name": "On your own computers", "price": "Depends on the setup" }
+    ]
   },
   {
     "name": "Asset creation and data handling",

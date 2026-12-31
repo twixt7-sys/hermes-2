@@ -1,0 +1,75 @@
+/* ---- Film. A frame is silver until it is chosen, then it has its colors. */
+
+.cell { position: relative; display: block; flex: none; background: #1a1a1a; }
+.cell img { width: 100%; height: 100%; object-fit: cover; }
+.cell .code { position: absolute; inset: 11%; }
+.cell > :is(img, .code) { filter: grayscale(1) brightness(0.5); transition: filter 0.5s; }
+.code { display: block; background: #f2f2f2; overflow: hidden; }
+.code :is(svg, canvas) { width: 100%; height: 100%; }
+
+/* Things that go round. Their second half is a copy of the first, so the end is the beginning. */
+.track { animation: glide 90s linear infinite; }
+@keyframes glide { to { transform: translateX(-50%); } }
+@keyframes climb { to { transform: translateY(-50%); } }
+.away .track, .still .track { animation-play-state: paused; }
+.track:has(:focus-visible) { animation-play-state: paused; }
+
+/* ---- The first screen: his name, his work on film, and him between the two brackets */
+
+.scene { position: absolute; z-index: -1; inset: 0; }
+.scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; animation: appear 0.9s both; }
+.hero { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: 100svh; padding-top: var(--bar); overflow: clip; }
+/* The name lies on the frame, and he stands in front of both. */
+.words { position: relative; z-index: 2; padding: 16px var(--pad) 0; }
+/* 3.15: how much wider than its type is high the longest word of the name is. Another name needs another number. */
+.name { --stretch: 74%; font-size: min((100 * var(--vw) - 2 * var(--pad)) / 3.2, 17svh); font-stretch: var(--stretch); line-height: 0.84; letter-spacing: -0.03em; white-space: nowrap; contain: layout; }
+/* A little room above the letters, for the dot on the i */
+.name span { display: block; margin-top: -0.12em; padding-top: 0.12em; overflow: clip; overflow-clip-margin: 4px; }
+.name b { display: block; font-weight: inherit; }
+.intro { display: grid; gap: 16px; margin-top: 16px; }
+.intro .ways { flex-wrap: nowrap; }
+.intro .button { flex: 1 1 auto; padding: 0 12px; }
+
+.stage { position: relative; flex: 1 0 304px; margin-top: 16px; pointer-events: none; }
+.figure { position: absolute; z-index: 4; bottom: 0; left: 50%; height: 100%; aspect-ratio: 996 / 1432; translate: -50% 0; transform-origin: 50% 100%; }
+.figure img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+/* The flat brackets of the logo grow out from behind him, like behind the form. motion.js brings them in while you scroll. */
+.flood { position: absolute; z-index: 3; inset: var(--bar) 0 var(--band); background: var(--page); color: var(--text); overflow: hidden; visibility: hidden; pointer-events: none; }
+[data-flood] > .flood { visibility: visible; }
+.nest { --glow: var(--sheet); position: absolute; inset: 0; }
+.nest canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* On a small phone the first screen is higher than the window. The words come down as far as it has gone up. */
+.side { --up: max(0px, var(--high, 0px) - 100svh); position: absolute; left: var(--pad); right: var(--pad); top: calc(24px + var(--up)); display: grid; max-width: none; font-size: min(14.4vw, 9svh); line-height: 1; letter-spacing: -0.03em; white-space: nowrap; text-align: center; }
+.s2 { top: calc(24px + var(--up) + min(14.4vw, 9svh)); }
+.side span { grid-area: 1 / 1; overflow: clip; padding-bottom: 0.12em; }
+.side b { display: block; font-weight: inherit; font-stretch: 104%; transform: translateY(120%); will-change: transform; }
+
+.film { --cell: 104px; position: absolute; left: 0; right: 0; bottom: calc(var(--band) + 24px); }
+.strip { position: relative; isolation: isolate; overflow: clip; background: var(--film); color: var(--edge); }
+.strip + .strip { display: none; }
+.edge { font: 500 12px/24px var(--face); font-stretch: 90%; }
+.film .track { display: flex; width: max-content; }
+.half { display: grid; grid-template-rows: 24px auto 24px; }
+.cells, .half .edge { display: flex; gap: 8px; padding-right: 8px; }
+.cells .cell { width: var(--cell); aspect-ratio: 1; }
+.half .edge span { flex: 1; white-space: nowrap; }
+.half .edge:first-child span { font-size: 0; }
+.pick { z-index: 1; }
+.pick > :is(img, .code) { filter: none; }
+.pick:focus-visible { outline: 2px solid #f2f2f2; outline-offset: -4px; }
+
+.band { position: relative; z-index: 5; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--page); }
+.band > div { display: flex; align-items: center; max-width: var(--wide); height: var(--band); margin: 0 auto; }
+.band > div > .label { display: none; }
+.loop { flex: 1; min-width: 0; overflow: clip; }
+.loop .track { display: flex; width: max-content; animation-duration: 70s; }
+.loop ul { display: flex; }
+.loop li { display: flex; align-items: center; gap: 24px; padding-left: 24px; white-space: nowrap; }
+.loop li::before { content: ""; width: 6px; height: 8px; background: var(--violet); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+
+/* First the whole film is gray. Then he picks: four frames get their colors, and a white circle drawn by hand. */
+.ring { position: absolute; z-index: 1; inset: -14%; width: 128%; height: 128%; max-width: none; fill: none; stroke: #ffffff; stroke-width: 0.9; stroke-linecap: round; stroke-linejoin: round; overflow: visible; pointer-events: none; }
+.js:not(.ready) .pick > :is(img, .code) { filter: grayscale(1) brightness(0.5); }
+.js.ready .pick > :is(img, .code) { transition: filter 0.7s 0.4s; }
+.js .ring { opacity: 0; rotate: -14deg; scale: 1.2; transition: opacity 0.2s 0.6s, rotate 0.6s 0.6s var(--ease), scale 0.6s 0.6s var(--ease); }
+.js.ready .ring { opacity: 1; rotate: 0deg; scale: 1; }

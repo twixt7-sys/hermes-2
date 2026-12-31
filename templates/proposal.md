@@ -30,6 +30,7 @@ From {{name}}, {{business}}
 | Price | PHP [amount], fixed |
 | To start | 25% deposit, PHP [amount] |
 | On delivery | PHP [amount] |
+| Paid to others | [Domain PHP amount a year, hosting PHP amount a month, or "nothing"] |
 | Changes | Three rounds included |
 | Care after delivery | [PHP per month, and exactly what it covers] |
 

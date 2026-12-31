@@ -1,0 +1,8 @@
+[
+  { "name": "Talk", "says": "I ask how you work today.", "you": "You show me what goes wrong." },
+  { "name": "Proposal", "says": "What I’ll build, the risks, the price and the days.", "you": "You say yes or no." },
+  { "name": "Sign", "says": "A short agreement. Then I start.", "you": "You pay a 25% deposit." },
+  { "name": "Build", "says": "Up to 14 days for a website, 30 for a system.", "you": "You get three rounds of changes." },
+  { "name": "Delivery", "says": "I hand over the finished work.", "you": "You pay the rest." },
+  { "name": "After", "says": "Maintenance has its own price.", "you": "You decide if I stay on." }
+]

@@ -1,0 +1,49 @@
+/* On paper: black on white, everything developed, and no bar on every page. */
+@media print {
+  :root:root { color-scheme: light; --page: #ffffff; --surface: #ffffff; --text: #101010; --dim: #555555; --line: #c8c8c8; --deep: #ffffff; --deep-text: #101010; --steel: none; --between: 48px; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; animation: none !important; transition: none !important; }
+  .top, .skip, .parts, .scan, .scene, .letter, .gate, .flood, .foot nav, .letters, .ticks, .next, .pair, .blade, .threads, .walk, .feats::before, .feats::after, .sheet.empty, .act::after { display: none !important; }
+  .hero { height: auto; min-height: 0; }
+  .run .hero, .run .held, .staged > .stack { position: relative !important; top: 0 !important; }
+  .pile, .roll, .staged .project { height: auto !important; }
+  /* On the screen a project waits folded up until it is its turn. On paper all of them are open. */
+  .staged .deck { gap: 32px; overflow: visible; }
+  .staged .project { grid-area: auto; grid-template-rows: auto; clip-path: none !important; visibility: visible !important; }
+  .staged .project .glass { aspect-ratio: 25 / 16; transform: none !important; }
+  .project .title { font-stretch: 112% !important; }
+  .js .project .glass > .slide { visibility: hidden !important; opacity: 0 !important; }
+  .js .project .glass > .slide:first-of-type { visibility: visible !important; opacity: 1 !important; clip-path: none !important; transform: none !important; }
+  .project::after { display: none; }
+  .figure { scale: none !important; transform: none !important; }
+  .papers { transform: none !important; }
+  /* Paper has room for everything a part goes through. */
+  .js .tells { display: block; }
+  .js .tell, .js .offers > .slide { visibility: visible; opacity: 1 !important; }
+  .js .offers { display: grid; }
+  .js .offers > .slide { grid-area: auto; mask: none; -webkit-mask: none; }
+  .js .way { margin-top: 0; background: none; clip-path: none; }
+  .way::before { display: none; }
+  .js .stages { display: block; padding: 0; }
+  .js .stage-of { display: block; margin: 0; padding: 12px 0; border-top: 1px solid var(--line); border-left: 0; visibility: visible; opacity: 1 !important; break-inside: avoid; }
+  .js .stage-of .kept { margin-top: 12px; }
+  .js .feats { display: block; height: auto; container-type: normal; }
+  .js .feat { display: block; height: auto; border-left: 0; break-inside: avoid; }
+  .js .feat .feat-says { padding: 12px var(--in); }
+  .js .feat .feat-says p { min-height: 0; padding: 4px 0 0; opacity: 1; white-space: normal; }
+  .js .feat h3 b { transform: none; }
+  .js .feat + .feat { border-top: 1px solid var(--line); }
+  .feat > img { max-height: 320px; filter: none; }
+  .feat .blank, .axis, .sweep, .stamp .code, .stamp .corners { display: none !important; }
+  .stamp .mark { display: block !important; }
+  /* What the scroll had not finished yet is finished here. */
+  .title *, .jobs li, .papers li, .rows li, .offer { opacity: 1 !important; }
+  .rows li, .steps i { transform: none !important; }
+  .title * { --stretch: 112% !important; }
+  .price strong { font-stretch: 112% !important; }
+  .roll { mask: none !important; -webkit-mask: none !important; }
+  .head i { transform: none !important; }
+  .js .tell + .tell { margin-top: 24px; }
+  .title, .open { break-inside: avoid; }
+  .title, .head, .open { break-after: avoid; }
+  .strip, .glass, .facts > div, .project, .offer, .care, .bio, .jobs li, .papers li, .loom, .card, .foot { break-inside: avoid; }
+}

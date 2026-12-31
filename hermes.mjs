@@ -6,6 +6,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "./lib/build.mjs";
 import { check } from "./lib/check.mjs";
+import * as data from "./lib/data.mjs";
+import { mistake } from "./lib/text.mjs";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const CLIENTS = "private/clients";
@@ -29,26 +31,9 @@ const HELP = `Hermes commands
   node hermes.mjs check                               Test the site against the rules in DESIGN.md
   node hermes.mjs intake                              Progress through private/intake.txt`;
 
-class UserError extends Error {}
-
 const path = (file) => join(ROOT, file);
 
-function readJson(file) {
-  const text = readFileSync(path(file), "utf8").replace(/^﻿/, "");
-  try {
-    return JSON.parse(text);
-  } catch (error) {
-    throw new UserError(`${file} is not valid JSON: ${error.message}`);
-  }
-}
-
-function readList(file) {
-  if (!existsSync(path(file))) return [];
-  const value = readJson(file);
-  if (!Array.isArray(value)) throw new UserError(`${file} should be a list, starting with [ and ending with ]`);
-  return value;
-}
-
+const readJson = (file) => data.readJson(ROOT, file), readList = (file) => data.readList(ROOT, file);
 const writeJson = (file, value) => writeFileSync(path(file), JSON.stringify(value, null, 2) + "\n");
 
 function formatDate(date) {
@@ -72,17 +57,17 @@ function clientFolders() {
 }
 
 function addClient(name) {
-  if (!name?.trim()) throw new UserError('Give the client a name: node hermes.mjs client "Client name"');
+  if (!name?.trim()) throw mistake('Give the client a name: node hermes.mjs client "Client name"');
   const folder = name
     .normalize("NFKD")
     .replace(/\p{M}/gu, "")
     .toLowerCase()
     .replace(/[^\p{L}\p{N}]+/gu, "-")
     .replace(/^-+|-+$/g, "");
-  if (!folder) throw new UserError("The client name needs at least one letter or number.");
+  if (!folder) throw mistake("The client name needs at least one letter or number.");
 
   const home = `${CLIENTS}/${folder}`;
-  if (existsSync(path(home))) throw new UserError(`${home} already exists.`);
+  if (existsSync(path(home))) throw mistake(`${home} already exists.`);
   mkdirSync(path(home), { recursive: true });
   writeJson(`${home}/client.json`, {
     name: name.trim(),
@@ -98,9 +83,9 @@ function addClient(name) {
 }
 
 function addEvent(when, title, client) {
-  if (!when || !isWhen(when)) throw new UserError('Start with a real date, like 2027-01-15 or "2027-01-15 14:00".');
-  if (!title?.trim()) throw new UserError('Say what it is: node hermes.mjs event 2027-01-15 "Call about website"');
-  if (client && !clientFolders().includes(client)) throw new UserError(`There is no client folder called "${client}".`);
+  if (!when || !isWhen(when)) throw mistake('Start with a real date, like 2027-01-15 or "2027-01-15 14:00".');
+  if (!title?.trim()) throw mistake('Say what it is: node hermes.mjs event 2027-01-15 "Call about website"');
+  if (client && !clientFolders().includes(client)) throw mistake(`There is no client folder called "${client}".`);
 
   const events = readList(SCHEDULE);
   events.push({ when, title: title.trim(), client: client ?? "", done: false });
@@ -111,7 +96,7 @@ function addEvent(when, title, client) {
 }
 
 function addNote(text) {
-  if (!text.trim()) throw new UserError('Say what to save: node hermes.mjs note "Ask about the logo"');
+  if (!text.trim()) throw mistake('Say what to save: node hermes.mjs note "Ask about the logo"');
   mkdirSync(path("private"), { recursive: true });
   const now = new Date();
   const heading = `## ${formatDate(now)}`;
@@ -124,11 +109,11 @@ function addNote(text) {
 
 // Fills templates/<kind>.md with what Hermes knows and puts the copy in the client's folder.
 function startDocument(kind, client, project) {
-  if (!client || !project?.trim()) throw new UserError(`Name the client folder and the project: node hermes.mjs ${kind} client-folder "Project"`);
-  if (!clientFolders().includes(client)) throw new UserError(`There is no client folder called "${client}".`);
+  if (!client || !project?.trim()) throw mistake(`Name the client folder and the project: node hermes.mjs ${kind} client-folder "Project"`);
+  if (!clientFolders().includes(client)) throw mistake(`There is no client folder called "${client}".`);
   const today = formatDate(new Date());
   const file = `${CLIENTS}/${client}/${kind}-${today}.md`;
-  if (existsSync(path(file))) throw new UserError(`${file} already exists.`);
+  if (existsSync(path(file))) throw mistake(`${file} already exists.`);
   const profile = readJson("data/profile.json");
   const values = {
     client: readJson(`${CLIENTS}/${client}/client.json`).name,
@@ -144,8 +129,7 @@ function startDocument(kind, client, project) {
 }
 
 async function buildSite() {
-  const profile = readJson("data/profile.json");
-  const { pdf, unused } = build(ROOT, { profile, services: readList("data/services.json"), projects: readList("data/projects.json"), links: readList("data/links.json") });
+  const { pdf, unused } = build(ROOT);
   console.log("Built website/index.html and business-card/card.html");
   // Printing the card and testing the site take a few seconds each, so they run at the same time.
   const [printed, rules] = await Promise.all([pdf, check(ROOT)]);
@@ -163,7 +147,7 @@ function showRules(rules) {
     for (const problem of wrong.slice(0, 5)) console.log(`     ${problem}`);
     if (wrong.length > 5) console.log(`     and ${wrong.length - 5} more`);
   }
-  if (tested.length < rules.length) console.log(`${rules.length - tested.length} rules were not tested. They need Chrome or Edge.`);
+  if (tested.length < rules.length) console.log(`${rules.length - tested.length} rules were not tested. They need Chrome or Edge, and enough free memory to finish in four minutes.`);
   return !broken.length;
 }
 
@@ -202,7 +186,7 @@ function readIntake() {
 
 function showIntake() {
   const sections = readIntake();
-  if (!sections) throw new UserError(`${INTAKE} does not exist yet.`);
+  if (!sections) throw mistake(`${INTAKE} does not exist yet.`);
   const all = sections.flatMap((entry) => entry.questions);
   const count = (list, wanted) => list.filter((question) => question.state === wanted).length;
 
@@ -230,12 +214,9 @@ function showStatus() {
     try {
       return read();
     } catch (error) {
-      problems.push(error instanceof UserError ? error.message : `Could not read a file: ${error.message}`);
+      problems.push(error.mistake ? error.message : `Could not read a file: ${error.message}`);
       return fallback;
     }
-  };
-  const checkAsset = (owner, file) => {
-    if (file && !existsSync(path(file))) problems.push(`${owner} points to ${file}, which does not exist.`);
   };
 
   const today = formatDate(new Date());
@@ -246,24 +227,19 @@ function showStatus() {
   console.log(`Hermes  ${today}\n\nYour profile`);
   const line = (done, label, note) => console.log(`  [${done ? "x" : " "}] ${label.padEnd(16)}${note}`);
 
-  const profile = attempt(() => readJson("data/profile.json"), {});
-  const missing = ["name", "headline", "about", "email"].filter((key) => !profile[key]);
-  line(!missing.length, "Profile", missing.length ? `still needs ${missing.join(", ")}` : profile.about_draft ? "complete, about text to confirm" : "complete");
-  checkAsset("data/profile.json", profile.photo);
-
-  for (const [file, label, optional] of [
-    ["services", "Services"],
-    ["skills", "Skills"],
-    ["projects", "Projects"],
-    ["links", "Links"],
-    ["certifications", "Certifications", true],
-  ]) {
-    const items = attempt(() => readList(`data/${file}.json`), []);
-    const drafts = items.filter((item) => item.draft).length;
-    const note = items.length ? `${items.length}${drafts ? `, ${drafts} to confirm` : ""}` : "none yet";
-    line((items.length && !drafts) || (optional && !items.length), label, optional && !items.length ? "none (optional)" : note);
-    for (const item of items) for (const asset of [item.image, item.image_phone, item.file, ...(item.screens ?? []).map((screen) => screen.file)]) checkAsset(`data/${file}.json (${item.name})`, asset);
+  const profile = attempt(() => data.read(ROOT, "profile"), {});
+  const open = ["email", "messenger", "cv"].filter((key) => !profile[key]);
+  line(!open.length, "Profile", open.length ? `still needs ${open.join(", ")}` : profile.about_draft ? "complete, about text to confirm" : "complete");
+  line(profile.form_key, "Contact form", profile.form_key ? "sends to your email" : "needs a key, see README.md");
+  for (const [name, { label, one, bare, optional }] of Object.entries(data.FILES)) {
+    const value = attempt(() => data.read(ROOT, name), one ? {} : []);
+    problems.push(...attempt(() => data.problems(ROOT, name, value), []));
+    if (one || bare) continue;
+    const drafts = value.filter((item) => item.draft).length, note = value.length ? `${value.length}${drafts ? `, ${drafts} to confirm` : ""}` : "none yet";
+    line((value.length && !drafts) || (optional && !value.length), label, optional && !value.length ? "none (optional)" : note);
   }
+  const waiting = attempt(() => data.read(ROOT, "quotes"), []).filter((quote) => !quote.says).length;
+  if (waiting) line(false, "Real quotes", `${waiting} to ask for`);
 
   const intake = attempt(() => readIntake(), null);
   if (intake) {
@@ -275,7 +251,7 @@ function showStatus() {
   const clients = folders
     .map((folder) => ({ folder, ...attempt(() => {
       const file = `${CLIENTS}/${folder}/client.json`;
-      if (!existsSync(path(file))) throw new UserError(`${file} is missing.`);
+      if (!existsSync(path(file))) throw mistake(`${file} is missing.`);
       return readJson(file);
     }, {}) }))
     .filter((client) => client.name);
@@ -334,9 +310,9 @@ try {
   else if (command === "check") process.exitCode = showRules(await check(ROOT)) ? 0 : 1;
   else if (command === "intake") showIntake();
   else if (command === "help" || command === "--help") console.log(HELP);
-  else throw new UserError(`Hermes doesn't know "${command}".\n\n${HELP}`);
+  else throw mistake(`Hermes doesn't know "${command}".\n\n${HELP}`);
 } catch (error) {
-  if (!(error instanceof UserError)) throw error;
+  if (!error.mistake) throw error;
   console.error(error.message);
   process.exitCode = 1;
 }

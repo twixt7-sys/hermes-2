@@ -1,0 +1,38 @@
+/* ---- The bar at the top. The line under it says how far you have read. */
+
+.top { position: fixed; z-index: 5; top: 0; left: 0; right: 0; display: flex; align-items: center; height: var(--bar); padding: 0 max(var(--pad), calc((100% - var(--wide)) / 2 + var(--pad))); border-bottom: 1px solid var(--line); background: var(--page); }
+.read { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--violet); transform: scaleX(0); transform-origin: 0 0; }
+.monogram { flex: none; display: flex; align-items: center; gap: 12px; white-space: nowrap; min-width: 48px; height: 48px; margin-right: auto; text-decoration: none; font: 800 15px/24px var(--face); font-stretch: 112%; letter-spacing: -0.01em; }
+.monogram b { font-weight: inherit; color: var(--violet-text); }
+.mark { flex: none; height: 32px; }
+.top nav ul { display: flex; gap: 24px; }
+.top nav a { position: relative; display: block; white-space: nowrap; font: 500 13px/48px var(--face); font-stretch: 100%; text-decoration: none; color: var(--dim); transition: color 0.2s; }
+.top nav a::before { content: ""; position: absolute; left: -12px; top: calc(50% - 4px); width: 6px; height: 8px; background: var(--violet); clip-path: polygon(0 0, 100% 50%, 0 100%); opacity: 0; transition: opacity 0.2s; }
+.top nav [aria-current] { color: var(--text); }
+.top nav [aria-current]::before { opacity: 1; }
+.top .tools { display: flex; align-items: center; margin: 0 -12px 0 24px; }
+.tool { display: grid; place-items: center; width: 48px; height: 48px; }
+.tool svg { width: 24px; }
+.lamp svg { transition: rotate 0.4s var(--ease); }
+html:not(.js) :is(.lamp, .hush) { display: none; }
+[data-theme="light"] .lamp svg { rotate: 180deg; }
+.hush .paused, .still .hush .moving { display: none; }
+.still .hush .paused { display: block; }
+.cv { margin: 0 12px; line-height: 42px; }
+.burger { display: none; align-content: center; gap: 8px; }
+.burger i { width: 24px; height: 1.5px; background: currentColor; transition: transform 0.3s var(--ease); }
+.menu .burger i:first-child { transform: translateY(4.75px) rotate(45deg); }
+.menu .burger i:last-child { transform: translateY(-4.75px) rotate(-45deg); }
+
+@media (max-width: 1023px) {
+  .js .burger { display: grid; }
+  .js .top nav { position: fixed; z-index: -1; inset: var(--bar) 0 0; display: grid; align-content: safe center; padding: 24px var(--pad) 48px; background: var(--page); overflow-y: auto; overscroll-behavior: contain; visibility: hidden; opacity: 0; transition: opacity 0.25s, visibility 0.25s; }
+  .js.menu .top nav { visibility: visible; opacity: 1; }
+  .js.menu { overflow: hidden; }
+  .js .top nav ul { display: block; }
+  .js .top nav li + li { border-top: 1px solid var(--line); }
+  .js .top nav a { font: 800 min(36px, 7svh)/1.1 var(--face); font-stretch: 116%; letter-spacing: -0.02em; padding: 12px 0; min-height: 44px; }
+  .js .top nav a::before { display: none; }
+  /* Without scripts the links simply stand in a row that can be pushed aside. */
+  html:not(.js) .top nav { overflow-x: auto; margin: 0 16px; }
+}

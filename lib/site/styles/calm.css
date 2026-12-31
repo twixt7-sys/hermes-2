@@ -1,0 +1,17 @@
+/* The cut corner of the frame, on everything that is a box. Browsers that cannot cut a corner leave it square. */
+@supports (corner-shape: bevel) {
+  .button { border-radius: 12px 0; corner-shape: bevel; }
+  .panel:not(.project) { border-radius: 24px 0; corner-shape: bevel; }
+}
+
+/* ---- Light and dark melt into each other */
+
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.35s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .moved:not(.lenis) { scroll-behavior: auto; }
+  *, ::before, ::after, ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; transition: none !important; }
+  .js .pick > :is(img, .code) { filter: none !important; }
+  .js .ring { opacity: 1; rotate: 0deg; scale: 1; }
+  .hush { display: none; }
+}

@@ -1,0 +1,10 @@
+[
+  { "name": "Languages", "items": ["TypeScript", "JavaScript", "Java", "Dart", "C / C++", "GDScript"] },
+  { "name": "Frontend", "items": ["React", "Angular", "Tailwind", "Vite"] },
+  { "name": "Backend", "items": ["Django", "Channels", "Flask", "FastAPI", "Laravel", "Express"] },
+  { "name": "Mobile", "items": ["Flutter", "React Native"] },
+  { "name": "Data and cloud", "items": ["Firebase", "PostgreSQL", "MySQL", "SQLite", "Vercel", "Railway", "Render"] },
+  { "name": "Vision and testing", "items": ["YOLOv8", "MediaPipe", "Playwright"] },
+  { "name": "Tools", "items": ["Git", "GitHub"] },
+  { "name": "Learning now", "items": ["PHP", "Vue"], "learning": true }
+]

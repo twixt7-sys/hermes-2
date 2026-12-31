@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alas Singko Bakery, a sample website</title>
+<meta name="description" content="A sample website for a bakery that does not exist. It shows what a small business website can look like.">
+<!-- Made up, so it should not turn up when somebody looks for a real bakery. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffbf2f">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+
+<!-- The drawings. Every bread is used on the dial and in the list. -->
+<svg width="0" height="0" class="defs" aria-hidden="true"><defs>
+  <symbol id="pandesal" viewBox="0 0 200 160">
+    <path fill="#b9621f" d="M14 116c0-52 32-82 86-82s86 30 86 82c0 18-10 26-28 26H42c-18 0-28-8-28-26Z"/>
+    <path fill="#e59a3c" d="M20 108c0-46 28-74 80-74s80 28 80 74c0 14-10 20-26 20H46c-16 0-26-6-26-20Z"/>
+    <path fill="#f6bd66" d="M38 88c4-26 24-42 58-42 18 0 32 4 42 12-12-4-24-4-36-2-30 4-50 14-64 32Z"/>
+    <g fill="#ffe3b0"><circle cx="70" cy="74" r="4"/><circle cx="92" cy="60" r="3.500"/><circle cx="118" cy="68" r="4"/><circle cx="142" cy="84" r="3.500"/><circle cx="104" cy="88" r="4"/><circle cx="78" cy="98" r="3.500"/><circle cx="130" cy="104" r="4"/><circle cx="52" cy="104" r="3.500"/><circle cx="156" cy="108" r="3"/></g>
+  </symbol>
+  <symbol id="spanish" viewBox="0 0 200 160">
+    <path fill="#a9541a" d="M16 104c0-22 30-52 84-52s84 30 84 52-30 38-84 38-84-16-84-38Z"/>
+    <path fill="#e59a3c" d="M18 96c2-22 32-46 82-46s80 24 82 46c2 20-32 34-82 34s-84-14-82-34Z"/>
+    <path fill="none" stroke="#a9541a" stroke-width="7" stroke-linecap="round" d="M56 58c-10 18-10 46 2 66M88 51c-9 22-9 52 1 78M120 52c7 22 7 52-2 76M150 62c7 16 6 40-3 56"/>
+    <path fill="none" stroke="#f9cd85" stroke-width="5" stroke-linecap="round" d="M66 60c-6 12-8 26-6 38M98 56c-5 12-6 26-5 38M130 60c4 10 5 20 4 32"/>
+    <g fill="#ffe3b0"><circle cx="40" cy="92" r="3"/><circle cx="76" cy="112" r="3"/><circle cx="108" cy="116" r="3"/><circle cx="138" cy="106" r="3"/><circle cx="166" cy="92" r="3"/></g>
+  </symbol>
+  <symbol id="ensaymada" viewBox="0 0 200 160">
+    <ellipse cx="100" cy="98" rx="84" ry="50" fill="#b9621f"/>
+    <ellipse cx="100" cy="86" rx="84" ry="50" fill="#f0ab4e"/>
+    <path fill="none" stroke="#c9752b" stroke-width="8" stroke-linecap="round" d="M100 86c10-7 24-2 22 9-3 14-30 18-46 8-20-13-12-39 18-46 34-7 70 8 70 34 0 18-18 30-40 34"/>
+    <path fill="none" stroke="#fff3cf" stroke-width="5" stroke-linecap="round" d="m62 66 16-9M92 72l19-5M126 76l15 10M70 94l15 8M112 104l18-6M52 84l5 13M140 60l13 8M96 114l15 3M84 48l15-2"/>
+    <g fill="#fff"><circle cx="58" cy="78" r="3"/><circle cx="104" cy="58" r="3"/><circle cx="148" cy="98" r="3"/><circle cx="90" cy="100" r="3"/><circle cx="122" cy="116" r="3"/></g>
+  </symbol>
+  <symbol id="coco" viewBox="0 0 200 160">
+    <path fill="#8f4416" d="M14 104c0-36 34-62 86-62s86 26 86 62c0 24-34 38-86 38s-86-14-86-38Z"/>
+    <path fill="#cf7a2a" d="M16 94c2-34 34-56 84-56s82 22 84 56c2 24-36 36-84 36s-86-12-84-36Z"/>
+    <path fill="#eba24a" d="M42 78c8-18 28-28 56-28 22 0 40 6 50 16-14-5-32-6-50-4-26 3-44 8-56 16Z"/>
+    <g fill="#8f4416"><circle cx="80" cy="88" r="4"/><circle cx="96" cy="84" r="4"/><circle cx="112" cy="84" r="4"/><circle cx="128" cy="88" r="4"/></g>
+    <path fill="#fff6e2" d="M118 126c14-6 30-16 40-28 6 12 2 24-12 32-10 4-20 2-28-4Z"/>
+    <path fill="none" stroke="#d8c5a0" stroke-width="3" stroke-linecap="round" d="m134 124 8-4M146 122l7-6M150 112l4-5"/>
+  </symbol>
+  <symbol id="monay" viewBox="0 0 200 160">
+    <path fill="#b9621f" d="M12 110c0-40 26-66 58-66 12 0 22 4 30 10 8-6 18-10 30-10 32 0 58 26 58 66 0 22-16 32-40 32H52c-24 0-40-10-40-32Z"/>
+    <path fill="#f3b45a" d="M16 102c0-36 24-58 54-58 14 0 24 5 30 13 6-8 16-13 30-13 30 0 54 22 54 58 0 18-14 26-36 26H52c-22 0-36-8-36-26Z"/>
+    <path fill="#ffd998" d="M34 84c4-20 18-30 36-30 10 0 17 3 22 8-24 0-42 8-58 22ZM116 64c6-6 14-9 24-7 14 3 24 13 26 28-12-13-28-20-50-21Z"/>
+    <path fill="none" stroke="#a9541a" stroke-width="7" stroke-linecap="round" d="M100 60c-6 20-6 44 0 64"/>
+  </symbol>
+  <symbol id="ube" viewBox="0 0 200 160">
+    <path fill="#43216f" d="M14 116c0-52 32-82 86-82s86 30 86 82c0 18-10 26-28 26H42c-18 0-28-8-28-26Z"/>
+    <path fill="#7a4bb8" d="M20 108c0-46 28-74 80-74s80 28 80 74c0 14-10 20-26 20H46c-16 0-26-6-26-20Z"/>
+    <path fill="#a77ce0" d="M38 88c4-26 24-42 58-42 18 0 32 4 42 12-12-4-24-4-36-2-30 4-50 14-64 32Z"/>
+    <path fill="#ffcf4d" d="M74 128c4-14 16-20 32-20s28 6 32 20c-6 12-16 14-32 14s-26-2-32-14Z"/>
+    <g fill="#e2ccff"><circle cx="70" cy="74" r="4"/><circle cx="92" cy="60" r="3.500"/><circle cx="118" cy="68" r="4"/><circle cx="142" cy="84" r="3.500"/><circle cx="104" cy="88" r="4"/><circle cx="66" cy="98" r="3.500"/><circle cx="154" cy="106" r="3"/></g>
+  </symbol>
+</defs></svg>
+
+<p class="sample"><b>Sample website.</b> This bakery is made up. <a href="../../index.html#prices">See what a website costs</a></p>
+
+<header class="first" id="top">
+  <nav class="bar" aria-label="Main"><a class="name" href="#top">Alas Singko</a><ul><li><a href="#breads">Breads</a></li><li><a href="#shop">The shop</a></li><li><a href="#order">Order</a></li></ul></nav>
+  <h1>Alas Singko</h1>
+  <div class="intro">
+    <p>Bread at five in the morning, and something warm until the sun goes down.</p>
+    <p class="ways"><a class="button" href="#order">Order for a party</a></p>
+  </div>
+  <!-- A clock made of bread: every one stands at the hour it leaves the oven. -->
+  <div class="dial" role="group" aria-label="What leaves the oven when. Choose a bread to see its price.">
+    <i class="sun" aria-hidden="true"></i>
+    <i class="hand" aria-hidden="true"></i>
+    <button type="button" class="bread on" style="--a: 168deg" data-hour="5" data-name="Pandesal" data-price="₱5" aria-label="5 AM, pandesal"><svg aria-hidden="true"><use href="#pandesal"/></svg><span>5</span></button>
+    <button type="button" class="bread" style="--a: 142deg" data-hour="7" data-name="Spanish bread" data-price="₱12" aria-label="7 AM, Spanish bread"><svg aria-hidden="true"><use href="#spanish"/></svg><span>7</span></button>
+    <button type="button" class="bread" style="--a: 116deg" data-hour="9" data-name="Ensaymada" data-price="₱35" aria-label="9 AM, ensaymada"><svg aria-hidden="true"><use href="#ensaymada"/></svg><span>9</span></button>
+    <button type="button" class="bread" style="--a: 77deg" data-hour="12" data-name="Pan de coco" data-price="₱15" aria-label="12 noon, pan de coco"><svg aria-hidden="true"><use href="#coco"/></svg><span>12</span></button>
+    <button type="button" class="bread" style="--a: 38deg" data-hour="15" data-name="Monay" data-price="₱10" aria-label="3 PM, monay"><svg aria-hidden="true"><use href="#monay"/></svg><span>3</span></button>
+    <button type="button" class="bread" style="--a: 12deg" data-hour="17" data-name="Ube pandesal" data-price="₱10" aria-label="5 PM, ube pandesal"><svg aria-hidden="true"><use href="#ube"/></svg><span>5</span></button>
+    <p class="now" aria-live="polite"><span class="when">Out at 5 AM</span><b>Pandesal</b><span class="cost">₱5</span></p>
+  </div>
+</header>
+
+<main>
+  <section class="breads" id="breads" aria-labelledby="breads-name">
+    <h2 id="breads-name">Know when to come.</h2>
+    <ol>
+      <li data-hour="5"><b class="hour">5 AM</b><svg aria-hidden="true"><use href="#pandesal"/></svg><div><h3>Pandesal</h3><p>Soft inside, crumbs on top. Best before the coffee gets cold.</p></div><b class="price">₱5</b></li>
+      <li data-hour="7"><b class="hour">7 AM</b><svg aria-hidden="true"><use href="#spanish"/></svg><div><h3>Spanish bread</h3><p>Rolled around butter and brown sugar.</p></div><b class="price">₱12</b></li>
+      <li data-hour="9"><b class="hour">9 AM</b><svg aria-hidden="true"><use href="#ensaymada"/></svg><div><h3>Ensaymada</h3><p>Brushed with butter, covered with cheese.</p></div><b class="price">₱35</b></li>
+      <li data-hour="12"><b class="hour">12 NN</b><svg aria-hidden="true"><use href="#coco"/></svg><div><h3>Pan de coco</h3><p>Filled with sweet young coconut.</p></div><b class="price">₱15</b></li>
+      <li data-hour="15"><b class="hour">3 PM</b><svg aria-hidden="true"><use href="#monay"/></svg><div><h3>Monay</h3><p>Dense and milky, for cheese at merienda.</p></div><b class="price">₱10</b></li>
+      <li data-hour="17"><b class="hour">5 PM</b><svg aria-hidden="true"><use href="#ube"/></svg><div><h3>Ube pandesal</h3><p>Purple yam dough with cheese in the middle.</p></div><b class="price">₱10</b></li>
+    </ol>
+  </section>
+
+  <section class="shop" id="shop" aria-labelledby="shop-name">
+    <div class="about">
+      <h2 id="shop-name">Luz lights the oven at three.</h2>
+      <p>She learned from her father, and her two sons knead beside her. Most of the bread is gone before the first class starts.</p>
+      <dl>
+        <div><dt>Open</dt><dd>Every day, 5 AM to 7 PM</dd></div>
+        <div><dt>Where</dt><dd>Beside the plaza. Follow the smell.</dd></div>
+        <div><dt>Call</dt><dd>Your number goes here</dd></div>
+      </dl>
+    </div>
+    <figure class="views">
+      <svg viewBox="0 0 480 400" role="img" aria-label="A drawing of the shop before sunrise: a yellow awning and a lit window with bread in it">
+        <rect width="480" height="400" fill="#24327d"/><circle cx="404" cy="70" r="26" fill="#ffe9b8"/><circle cx="60" cy="54" r="3" fill="#ffe9b8"/><circle cx="150" cy="30" r="3" fill="#ffe9b8"/><circle cx="300" cy="46" r="3" fill="#ffe9b8"/>
+        <path fill="#101945" d="M0 330h480v70H0z"/><path fill="#ff8a70" d="M70 120h340v220H70z"/><path fill="#e06c54" d="M70 120h340v26H70z"/>
+        <path fill="#ffd879" d="M100 200h176v90H100z"/><path fill="#8f4416" d="M92 290h192v14H92z"/><path fill="#5a2a12" d="M308 196h74v144h-74z"/><path fill="#ffd879" d="M318 208h54v60h-54z"/>
+        <svg x="104" y="238" width="68" height="54"><use href="#pandesal"/></svg><svg x="156" y="238" width="68" height="54"><use href="#monay"/></svg><svg x="208" y="238" width="68" height="54"><use href="#coco"/></svg>
+        <path fill="#ffbf2f" d="M54 150h54l-12 44H40zM162 150h54v44h-60zM270 150h54l6 44h-60zM378 150h50l14 44h-56z"/><path fill="#fff" d="M108 150h54l-6 44H96zM216 150h54v44h-54zM324 150h54l8 44h-56z"/>
+      </svg>
+      <svg viewBox="0 0 480 400" role="img" aria-label="A drawing of the brick oven with a fire and a tray of pandesal">
+        <rect width="480" height="400" fill="#ff8a70"/><path fill="#c9503a" d="M50 400V190C50 90 130 30 240 30s190 60 190 160v210Z"/>
+        <path fill="none" stroke="#a83c29" stroke-width="6" d="M66 150h54M140 100h60M280 100h60M360 150h54M52 220h48M380 220h50M52 290h48M380 290h50M200 58h80"/>
+        <path fill="#2b1220" d="M110 330V214c0-66 54-106 130-106s130 40 130 106v116Z"/><path fill="#ff7a1f" d="M150 330c-14-46 24-62 22-104 28 18 34 40 32 58 14-16 18-44 8-72 42 22 58 62 48 92 12-8 18-20 18-34 26 24 24 44 14 60Z"/><path fill="#ffcf4d" d="M184 330c-6-26 16-36 18-58 18 14 20 28 20 38 10-8 14-22 12-36 22 16 30 38 22 56Z"/>
+        <path fill="#5a2a12" d="M84 330h312v18H84z"/>
+        <svg x="108" y="274" width="92" height="74"><use href="#pandesal"/></svg><svg x="194" y="274" width="92" height="74"><use href="#pandesal"/></svg><svg x="280" y="274" width="92" height="74"><use href="#pandesal"/></svg>
+      </svg>
+      <figcaption>Drawn for this sample. On your website these are photos of your own shop.</figcaption>
+    </figure>
+  </section>
+
+  <section class="order" id="order" aria-labelledby="order-name">
+    <h2 id="order-name">A hundred by Friday? Tell us today.</h2>
+    <form>
+      <label>Your name <input name="name" autocomplete="off" required></label>
+      <label>Your phone number <input name="phone" inputmode="tel" autocomplete="off" required></label>
+      <label>Which bread <select name="bread"><option>Pandesal</option><option>Spanish bread</option><option>Ensaymada</option><option>Pan de coco</option><option>Monay</option><option>Ube pandesal</option></select></label>
+      <label>How many <input name="pieces" type="number" min="20" step="10" value="100" required></label>
+      <p class="end"><button class="button" type="submit">Send the order</button> <span role="status">At least 20 pieces. Pay when you pick it up.</span></p>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p><b>Alas Singko does not exist.</b> The name, the people, the prices and the hours are made up to show what a business website can look like.</p>
+  <p><a class="button" href="../../index.html#contact">Ask for one like this</a> <a href="../../index.html#top">Made by Twixt Tamera, Theria Solutions</a></p>
+</footer>
+</body>
+</html>

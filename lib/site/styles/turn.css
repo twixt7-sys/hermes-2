@@ -1,0 +1,9 @@
+/* ---- Turning the page: a small note over the end of the row of roles, on phones and tablets only. It stands there on the first screen, until somebody has turned a page. site.js shows it. */
+
+.turn { position: fixed; z-index: 4; right: 0; bottom: 0; display: flex; align-items: center; gap: 12px; height: calc(var(--band) + 2px); padding: 0 max(var(--pad), calc((100% - var(--wide)) / 2 + var(--pad))) 0 16px; border: solid var(--line); border-width: 1px 0 1px 1px; background: var(--page); color: var(--text); font: 500 13px/24px var(--face); white-space: nowrap; pointer-events: none; transition: opacity 0.3s, visibility 0.3s; }
+.turn:not(.on) { visibility: hidden; opacity: 0; }
+.turn::before, .turn::after { content: ""; width: 6px; height: 8px; background: var(--violet); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.turn::before { transform: scaleX(-1); }
+/* The keys work on a computer too, but nothing says so there: the owner wants no note about them. */
+@media (hover: hover) and (pointer: fine) { .turn { display: none; } }
+@media print { .turn { display: none; } }

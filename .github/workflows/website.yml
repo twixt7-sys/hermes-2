@@ -1,4 +1,4 @@
-# Publishes the website/ folder whenever it changes on main.
+# Tests and publishes the website/ folder whenever it changes on main.
 name: Publish website
 on:
   push:
@@ -12,7 +12,14 @@ permissions:
 concurrency:
   group: pages
 jobs:
+  # Stops here if data/ has a mistake, or if website/ was not built after the last change.
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: node --test
   package:
+    needs: test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

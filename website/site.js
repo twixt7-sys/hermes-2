@@ -1,276 +1,397 @@
-// Moves the brackets, runs the attendance code, and handles the few buttons. The page works without this file.
+// What the page can do: show its parts one after the other, the attendance code, the threads of the tools, the menu, the form. It needs no library.
+// The page is complete without this file. What happens while you scroll is in motion.js.
+
+// How far down a part of the page begins
+const placeOf = (goal) => {
+  if (goal.id === "top") return 0;
+  // A project on the deck begins where the scroll opens it. motion.js knows where that is.
+  if (goal.place) return goal.place();
+  const y = goal.getBoundingClientRect().top + scrollY;
+  return Math.max(0, y - parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) - parseFloat(getComputedStyle(goal).scrollMarginTop));
+};
+
+// Goes there at once. motion.js replaces it, because a gliding wheel has to know about every jump.
+let jump = (y) => scrollTo({ top: y, behavior: "instant" });
+
+// Work that can wait until the first picture is on the screen. Then it is done piece by piece, while the browser has nothing better to do.
+const later = (work) => requestAnimationFrame(() => setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(work, { timeout: 1500 }) : work())));
+
 (() => {
-  const root = document.documentElement, main = document.querySelector("main");
+  const root = document.documentElement;
   const one = (selector, from = document) => from.querySelector(selector), every = (selector, from = document) => [...from.querySelectorAll(selector)];
-  const calm = matchMedia("(prefers-reduced-motion: reduce)");
-  const clamp = (n, low, high) => Math.min(high, Math.max(low, n)), mix = (a, b, t) => a + (b - a) * t, soft = (t) => t * t * (3 - 2 * t);
-  const late = (t) => 1 - (1 - t) ** 4;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)"), narrow = matchMedia("(max-width: 1023px)"), small = matchMedia("(max-width: 699px)"), mouse = matchMedia("(hover: hover) and (pointer: fine)");
+  const clamp = (n, low, high) => Math.min(high, Math.max(low, n)), mix = (a, b, t) => a + (b - a) * t;
+  // The same "random" numbers on every visit
+  const chance = (n) => { let t = Math.imul(n + 0x6d2b79f5, 0x2c1b3c6d); t = Math.imul(t ^ (t >>> 15), 0x297a2d39 | 1); return ((t ^ (t >>> 13)) >>> 0) / 4294967296; };
+  const step = (a, b, n) => { const t = clamp((n - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  // Tells "act" whether an element is in the window, or within "margin" of it.
+  const watch = (el, act, margin = "0px") => { const eye = new IntersectionObserver((seen) => act(seen.at(-1).isIntersecting, eye), { rootMargin: margin }); eye.observe(el); };
+  // The visitor can stop everything that moves by itself.
+  const still = () => root.classList.contains("still") || calm.matches;
 
-  // ---- The dock: where you are, and how far through the page
+  // ---- Arriving. The four chosen frames get their colors once the film is there, or after a moment without it.
 
-  const stops = every(".stops a").map((link) => ({ link, scene: one(link.hash), top: 0, bottom: 0 })), list = one(".stops"), home = one(".home");
-  // The window: where it is on the page, its size, and how far it can scroll. Noted once per frame, before anything changes,
-  // because asking after a change makes the browser lay out the whole page again.
-  const view = { x: 0, y: 0, w: innerWidth, h: innerHeight, high: 0 };
-  let current = null;
-  function showPlace() {
-    const middle = view.y + view.h / 2, here = stops.find(({ top, bottom }) => top <= middle && bottom > middle) ?? null;
-    home.style.setProperty("--read", (view.high > 0 ? clamp(view.y / view.high, 0, 1) * 100 : 0).toFixed(1));
-    if (here === current) return;
-    current?.link.removeAttribute("aria-current");
-    here?.link.setAttribute("aria-current", "true");
-    current = here;
-    if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: here ? here.link.offsetLeft - list.clientWidth / 2 + 22 : 0, behavior: calm.matches ? "auto" : "smooth" });
+  later(() => root.classList.add("whole"));
+  // The typeface changes the height of the text above. Whoever came for one part of the page is kept there until they move.
+  const goal = /^#[a-z-]+$/.test(location.hash) && performance.getEntriesByType("navigation")[0]?.type === "navigate" && one(location.hash);
+  const hold = goal && new ResizeObserver(() => jump(placeOf(goal)));
+  if (hold) hold.observe(document.body);
+  // From the first touch on, links glide to their section instead of jumping.
+  const moved = () => { root.classList.add("moved"); if (hold) hold.disconnect(); };
+  // A reload further down plays only the short opening, and comes back to this place.
+  addEventListener("pagehide", () => { try { sessionStorage.below = Math.round(scrollY); } catch { /* Private window */ } });
+  // Back and forward lead to a project too, and those all lie in the same place.
+  addEventListener("popstate", () => { const part = /^#[a-z-]+$/.test(location.hash) && one(location.hash); if (part?.place) requestAnimationFrame(() => jump(placeOf(part))); });
+  for (const kind of ["wheel", "touchstart", "keydown", "pointerdown", "resize"]) addEventListener(kind, moved, { once: true, passive: true });
+
+  // While the opening plays, nothing else begins to move.
+  const opened = new Promise((done) => {
+    const look = (eye) => { if (!root.classList.contains("opening")) { eye?.disconnect(); done(); } };
+    const eye = new MutationObserver(() => look(eye));
+    eye.observe(root, { attributeFilter: ["class"] });
+    look(eye);
+  });
+  const start = () => root.classList.add("ready"), here = (image) => image.decode().catch(() => {});
+  Promise.race([Promise.all(every(".film img").map(here)), new Promise((done) => setTimeout(done, 2000))]).then(() => opened).then(start);
+
+  // ---- Navigation: where you are, and the menu on small screens
+
+  const menu = one("#menu"), burger = one(".burger"), stops = every("a", menu);
+  // You are in the part that lies under a line, two fifths down the window. The browser tells when another one comes.
+  const line = new IntersectionObserver((seen) => {
+    const here = seen.findLast(({ isIntersecting }) => isIntersecting)?.target;
+    if (here) stops.forEach((link) => (link.hash === `#${here.id}` ? link.setAttribute("aria-current", "true") : link.removeAttribute("aria-current")));
+  }, { rootMargin: "-40% 0px -60% 0px" });
+  stops.forEach((link) => line.observe(one(link.hash)));
+
+  const behind = [one("main"), one(".foot"), one(".skip")];
+  function toggle(open) {
+    root.classList.toggle("menu", open);
+    burger.ariaExpanded = String(open);
+    menu.inert = narrow.matches && !open;
+    behind.forEach((part) => (part.inert = open));
   }
+  toggle(false);
+  burger.addEventListener("click", () => toggle(!root.classList.contains("menu")));
+  menu.addEventListener("click", ({ target }) => { if (target.closest("a")) toggle(false); });
+  one(".monogram").addEventListener("click", () => toggle(false));
+  addEventListener("keydown", ({ key }) => { if (key === "Escape" && root.classList.contains("menu")) { toggle(false); burger.focus(); } });
+  narrow.addEventListener("change", () => toggle(false));
 
-  // With the keyboard, the scene that has the focus fills the window. Between two scenes the brackets could fly over it.
-  main.addEventListener("focusin", ({ target }) => {
-    const scene = target.closest(".scene");
-    if (scene && target.matches(":focus-visible") && scene.offsetHeight < innerHeight * 1.15) requestAnimationFrame(() => scrollTo({ top: scene.offsetTop + (scene.offsetHeight - innerHeight) / 2 }));
+  // ---- Turning the page: the left and right keys, or a swipe to the side, go to the part before or after.
+
+  // A page is a part from the bar. Under Projects every project is one, because they all lie in the same place. The first of them comes with the headline.
+  const pages = stops.flatMap(({ hash }) => { const part = one(hash); return [part, ...every(".project", part).slice(1)]; });
+  // The page you are on, by the eye: the next one counts as soon as it fills most of the window.
+  const pageAt = () => { const last = root.scrollHeight - innerHeight; return pages.findLastIndex((page) => Math.min(placeOf(page), last) <= scrollY + innerHeight * 0.27); };
+  // While the page glides somewhere, the next press counts from there. So three quick ones go three pages on.
+  let bound = null;
+  const loose = () => (bound = null);
+  document.addEventListener("click", ({ target }) => { const i = pages.findIndex(({ id }) => target.closest?.("a")?.hash === `#${id}`); bound = i < 0 ? null : { i, until: performance.now() + 2000 }; });
+  for (const kind of ["wheel", "mousedown"]) addEventListener(kind, loose, { passive: true });
+  addEventListener("popstate", loose);
+  // Nothing turns behind the loading screen, the menu or the attendance ticket, or while the page is zoomed in with two fingers.
+  const free = () => !["opening", "menu"].some((name) => root.classList.contains(name)) && !one("dialog[open]") && !(visualViewport?.scale > 1.01);
+  // Fields, and whatever scrolls sideways itself, keep their own keys and swipes.
+  const taken = (el) => { for (let at = el; at && at !== document.body; at = at.parentElement) if (at.matches?.("input, select, textarea, [contenteditable]") || (at.scrollWidth > at.clientWidth && /auto|scroll/.test(getComputedStyle(at).overflowX))) return true; return false; };
+  // It goes there with a link, like the ones in the bar. So the address, the way it travels and the back button are the same.
+  const hint = one(".turn");
+  let known = false;
+  const hinted = () => hint?.classList.toggle("on", !known && scrollY < innerHeight * 0.27);
+  try { known = !!localStorage.turned; } catch { /* Private window */ }
+  const turnPage = (by) => {
+    const goal = pages[(bound?.until > performance.now() ? bound.i : pageAt()) + by];
+    if (!goal) return false;
+    const link = document.body.appendChild(Object.assign(document.createElement("a"), { href: `#${goal.id}`, hidden: true }));
+    link.click();
+    link.remove();
+    if (!known) { known = true; remember("turned", "yes"); hinted(); }
+    return true;
+  };
+  hinted();
+  addEventListener("scroll", hinted, { passive: true });
+
+  addEventListener("keydown", (event) => {
+    const by = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    if (!by) return loose();
+    if (event.defaultPrevented || event.ctrlKey || event.altKey || event.shiftKey || event.metaKey || !free() || taken(event.target)) return;
+    // A key that is held down turns one page, not all of them.
+    if (event.repeat || turnPage(by)) event.preventDefault();
   });
 
-  // ---- The brackets. They belong to a frame on the page and fly to the next one as you scroll.
-
-  const UNIT = 213; // The logo is this wide from corner to corner.
-  const pointer = { x: 0, y: 0 }, lamp = { x: 0, y: 0 };
-  let frames = [], running = false, last = 0, ready = false, held = null, flash = 0;
-  // Where the two brackets are between frames: 2.5 is halfway from the third frame to the fourth.
-  const at = { first: null, second: null };
-  // A move that is not tied to scrolling: arriving, or a frame that changed its shape.
-  let shift = null;
-  // The two brackets, and the T while the logo is on the page. Each has a canvas and a function that draws it.
-  let pieces = [];
-  // The most dots per pixel the metal is drawn with, and how long the last frames took.
-  let finest = 2, gaps = [];
-
-  // The scroll position where a frame's scene fills the window.
-  function rest(el, middle) {
-    const box = el.closest(".scene").getBoundingClientRect();
-    return box.height < innerHeight * 1.15 ? box.top + scrollY + (box.height - innerHeight) / 2 : middle - innerHeight / 2;
-  }
-
-  function measure() {
-    const high = Math.max(0, root.scrollHeight - innerHeight);
-    Object.assign(view, { x: scrollX, y: scrollY, w: innerWidth, h: innerHeight, high });
-    for (const stop of stops) { const box = stop.scene.getBoundingClientRect(); stop.top = box.top + view.y; stop.bottom = box.bottom + view.y; }
-    frames = every(".frame").map((el) => {
-      const box = el.getBoundingClientRect();
-      if (!box.width) return null;
-      const style = getComputedStyle(el), mark = el.classList.contains("mark"), s = mark ? box.width / UNIT : parseFloat(style.getPropertyValue("--s"));
-      const x = box.left + scrollX, y = box.top + scrollY;
-      return { el, mark, x, y, w: box.width, h: box.height, s, bar: mark ? s * 16.5 : parseFloat(style.getPropertyValue("--bar")), stop: clamp(rest(el, y + box.height / 2), 0, high), glow: glows.get(el) ?? [[0, 0, 0], [0, 0, 0]] };
-    }).filter(Boolean);
-    wake();
-  }
-
-  // The average color of a picture near each bracket. The metal reflects a little of it.
-  // The picture is shrunk to 6 by 6 pixels in the background, so scrolling never waits for it.
-  const glows = new WeakMap(), tiny = Object.assign(document.createElement("canvas"), { width: 6, height: 6 }).getContext("2d", { willReadFrequently: true });
-  function reflect(el) {
-    const picture = el.matches(".trio") ? one('[data-at="0"] img', el) : one("img.lit", el);
-    if (!picture) return;
-    const take = async () => {
-      try {
-        const file = await (await fetch(picture.currentSrc)).blob(), small = await createImageBitmap(file, { resizeWidth: 6, resizeHeight: 6, resizeQuality: "medium" });
-        tiny.drawImage(small, 0, 0);
-        const color = (x, y, w, h) => { const sum = [0, 0, 0]; tiny.getImageData(x, y, w, h).data.forEach((v, i) => { if (i % 4 < 3) sum[i % 4] += v / 255 / (w * h); }); return sum; };
-        glows.set(el, [color(0, 0, 3, 3), color(3, 3, 3, 3)].map((sum) => sum.map((v) => v * 0.55)));
-        // The name must not cross a bright picture.
-        const place = el.closest(".panel, .scene:not(.hero, .more)");
-        if (place && el.matches(".wide") && Math.max(...color(0, 5, 3, 1)) > 0.5) place.classList.add("apart");
-        measure();
-      } catch { /* Opened straight from the folder: browsers keep pictures private there. */ }
-    };
-    picture.complete && picture.naturalWidth ? take() : picture.addEventListener("load", take, { once: true });
-  }
-
-  function aim(y) {
-    let i = 0;
-    while (i < frames.length - 2 && y > frames[i + 1].stop) i++;
-    const a = frames[i], b = frames[i + 1] ?? a, p = clamp((y - a.stop) / (b.stop - a.stop || 1), 0, 1);
-    return { first: i + soft(clamp((p - 0.2) / 0.48, 0, 1)), second: i + soft(clamp((p - 0.32) / 0.48, 0, 1)), near: p < 0.5 ? a : b };
-  }
-
-  // One bracket's place on the page: its corner, size, thickness, color and turn.
-  function pose(which, g) {
-    const i = clamp(Math.floor(g), 0, frames.length - 1), a = frames[i], b = frames[Math.min(i + 1, frames.length - 1)], t = g - i, side = which === "first" ? 1 : -1, n = side > 0 ? 0 : 1;
-    const corner = (f) => (side > 0 ? [f.x, f.y + 62 * f.s] : [f.x + f.w, f.y + f.h - 62 * f.s]);
-    const [ax, ay] = corner(a), [bx, by] = corner(b), lift = Math.sin(Math.PI * t), wide = Math.min(view.w * 0.05, 64);
-    return { x: mix(ax, bx, t) - side * lift * wide, y: mix(ay, by, t), s: mix(a.s, b.s, t), bar: mix(a.bar, b.bar, t), glow: a.glow[n].map((v, c) => mix(v, b.glow[n][c], t) * (1 - lift)), turn: [lift * 0.9, -lift * 1.1], shade: 1 - lift * 0.5, most: [Math.max(a.s, b.s), Math.max(a.bar, b.bar)], mark: a.mark && t === 0 ? a : null };
-  }
-
-  function between(from, to, t) {
-    return { ...to, x: mix(from.x, to.x, t), y: mix(from.y, to.y, t), s: mix(from.s, to.s, t), bar: mix(from.bar, to.bar, t), turn: to.turn.map((v, i) => mix(from.turn[i], v, t)) };
-  }
-
-  // Draws a piece around a point on the page. The room it needs now is measured from that point. "plan" is the most it needs until the next frame.
-  function put(piece, x, y, room, plan, look) {
-    // Thin edges look jagged on screens with few dots, so there the metal is drawn twice as fine. Very large pieces do not need it.
-    const dots = devicePixelRatio || 1, need = plan.map((most, i) => Math.max(most, room[2 + i])), best = Math.min(finest, dots < 1.5 && need[0] * need[1] < 5e5 ? 2 : dots);
-    // A new canvas takes long, and the page would stand still. If a piece can keep the one it has by being drawn a little less finely, it does.
-    const fits = Math.min(...need.map((n, i) => (piece.size[i] - 2) / n)), least = Math.min(best, dots < 1.5 ? dots : dots * 0.75), sharp = fits >= least ? Math.min(best, fits) : best;
-    // The canvas sits on whole dots, so the metal stays crisp.
-    const left = Math.floor((x + room[0]) * dots) / dots, top = Math.floor((y + room[1]) * dots) / dots;
-    const size = need.map((n, i) => { const now = piece.size[i], dotted = n * sharp + 2; return dotted <= now + 0.01 && dotted > now * 0.5 ? now : Math.ceil(dotted / 32) * 32; });
-    const box = [left - x, top - y, size[0] / sharp, size[1] / sharp], { style } = piece.canvas;
-    piece.size = size;
-    piece.draw({ ...look, box, sharp, seen: [x - view.x, y - view.y], view: [view.w, view.h], lamp: [lamp.x * 0.5, lamp.y * 0.5] });
-    style.width = `${box[2]}px`; style.height = `${box[3]}px`;
-    style.transform = `translate(${left}px,${top}px)`;
-  }
-
-  function paint(piece, side, p) {
-    const lean = p.mark ? [lamp.y * -0.5, lamp.x * 0.6] : [0, 0], tilt = [p.turn[0] + lean[0], p.turn[1] + lean[1]];
-    const shape = { side, arm: 73 * p.s, bar: p.bar, tilt, pivot: p.mark ? [106.5 * p.s, 66 * p.s] : [0, 0] };
-    const [, , w, h] = metal.room({ side, arm: 73 * p.most[0], bar: p.most[1], tilt: [0, 0], pivot: [0, 0] });
-    put(piece, p.x, p.y, metal.room(shape), [w * 1.12, h * 1.12], { ...shape, screen: p.glow, shadow: 0.85 * p.shade, flash });
-  }
-
-  function paintLetter(piece, f) {
-    const r = 96 * f.s;
-    put(piece, f.x + f.w / 2, f.y + f.h / 2, [-r, -r, r * 2, r * 2], [r * 2, r * 2], { unit: f.s, tilt: [lamp.y * -0.5, lamp.x * 0.6] });
-    root.classList.add("solid");
-  }
-
-  function frame(now) {
-    const gap = now - last, dt = Math.min(0.05, gap / 1000 || 0.016);
-    last = now;
-    view.x = scrollX; view.y = scrollY;
-    if (ready) keepUp(gap);
-    showPlace();
-    let moving = false;
-    if (frames.length) {
-      const goal = aim(view.y), ease = 1 - Math.exp(-dt * 13);
-      if (goal.near !== held) {
-        held?.el.classList.remove("on");
-        goal.near.el.classList.add("on");
-        if (held) flash = 1;
-        held = goal.near;
-      }
-      if (ready) {
-        for (const name of ["first", "second"]) {
-          at[name] = at[name] === null || Math.abs(goal[name] - at[name]) < 0.0008 ? goal[name] : mix(at[name], goal[name], ease);
-          moving ||= at[name] !== goal[name];
-        }
-        for (const axis of ["x", "y"]) {
-          const gap = pointer[axis] - lamp[axis];
-          lamp[axis] = Math.abs(gap) < 0.001 ? pointer[axis] : lamp[axis] + gap * (1 - Math.exp(-dt * 7));
-          moving ||= lamp[axis] !== pointer[axis];
-        }
-        flash = flash < 0.02 ? 0 : flash * Math.exp(-dt * 7);
-        moving ||= flash > 0;
-        let poses = { first: pose("first", at.first), second: pose("second", at.second) };
-        if (shift) {
-          const t = clamp((now - shift.since) / shift.time, 0, 1), e = shift.ease(t);
-          for (const name of ["first", "second"]) poses[name] = between(shift.from[name], poses[name], e);
-          if (t === 1) shift = null; else moving = true;
-        }
-        shown = poses;
-        paint(pieces[0], 1, poses.first);
-        paint(pieces[1], -1, poses.second);
-        const logo = frames[0];
-        if (pieces[2] && logo.mark && view.y < logo.y + logo.h * 1.3) paintLetter(pieces[2], logo);
-      }
-    }
-    if (moving) requestAnimationFrame(frame); else running = false;
-  }
-
-  // A computer that cannot keep up first draws less finely. If that is not enough, the drawn brackets take over.
-  function keepUp(gap) {
-    gaps = [...gaps.slice(-47), gap];
-    if (!metal.tooSlow(gaps)) return;
-    gaps = [];
-    if (finest > 1) finest = 1; else goFlat();
-  }
-  function goFlat() {
-    ready = false;
-    root.classList.remove("solid");
-    root.classList.add("flat");
-    pieces.forEach(({ canvas }) => canvas.remove());
-  }
-  let shown = null;
-  function wake() { if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); } }
-
-  // A frame changed its shape: the brackets go from where they are to where they belong now.
-  function regrip(time = 520) {
-    if (ready && shown) shift = { from: shown, since: performance.now(), time, ease: late };
-    measure();
-  }
-
-  function arrive() {
-    ready = true;
-    measure();
-    if (scrollY > innerHeight * 0.4) return;
-    const f = frames[0], out = (side) => ({ x: f.x + f.w / 2 - side * innerWidth * 0.75, y: f.y + f.h / 2 - side * innerHeight * 0.67, s: f.s * 1.9, bar: f.bar * 1.9, turn: [side * -1.2, side * 1.7] });
-    shift = { from: { first: out(1), second: out(-1) }, since: performance.now(), time: 1500, ease: late };
-    setTimeout(() => { flash = 1; wake(); }, 620);
-  }
-
-  function startMetal() {
-    if (calm.matches || typeof metal === "undefined") return goFlat();
-    pieces = Array.from({ length: one(".mark") ? 3 : 2 }, () => ({ canvas: main.appendChild(Object.assign(document.createElement("canvas"), { className: "metal", ariaHidden: "true" })), size: [0, 0] }));
-    // Phones can take the graphics card away from a page that waits in the background.
-    pieces.forEach(({ canvas }) => canvas.addEventListener("webglcontextlost", goFlat));
-    metal.start(pieces.map(({ canvas }) => canvas)).then((draw) => {
-      if (!draw) return goFlat();
-      pieces.forEach((piece, i) => (piece.draw = draw[i]));
-      arrive();
-    });
-  }
-
-  addEventListener("scroll", wake, { passive: true });
-  addEventListener("pointermove", (event) => {
-    if (event.pointerType === "touch") return;
-    pointer.x = event.clientX / innerWidth - 0.5; pointer.y = event.clientY / innerHeight - 0.5;
-    const eye = one(".pupil"), box = eye.parentNode.getBoundingClientRect(), dx = event.clientX - box.left - box.width / 2, dy = event.clientY - box.top - box.height / 2, far = Math.hypot(dx, dy) || 1, reach = Math.min(1, far / 90);
-    eye.style.translate = `${((dx / far) * 4.2 * reach).toFixed(2)}px ${((dy / far) * 2.4 * reach).toFixed(2)}px`;
-    if (ready) wake();
+  // A swipe is one finger, quick and clearly sideways. At the edges of the screen it belongs to the phone, which goes back there.
+  const EDGE = 32, FAR = 56, QUICK = 800;
+  let swipe = null;
+  addEventListener("touchstart", ({ touches, target, timeStamp }) => {
+    const [{ clientX: x, clientY: y }] = touches;
+    swipe = touches.length === 1 && x > EDGE && x < innerWidth - EDGE && free() && !taken(target) ? { x, y, timeStamp } : null;
   }, { passive: true });
-  new ResizeObserver(measure).observe(main);
-  addEventListener("resize", measure);
-  document.fonts?.addEventListener?.("loadingdone", measure);
+  addEventListener("touchmove", (event) => {
+    const { touches } = event;
+    if (touches.length > 1) swipe = null;
+    if (!swipe) return;
+    const x = Math.abs(touches[0].clientX - swipe.x), y = Math.abs(touches[0].clientY - swipe.y);
+    if (!swipe.sure) {
+      if (Math.max(x, y) < 10) return;
+      // The first bit of the way decides. A finger that scrolls stays a finger that scrolls.
+      if (x > 1.5 * y) swipe.sure = true; else { swipe = null; return loose(); }
+    }
+    // Some browsers go back when a finger moves sideways, wherever it starts. Then both would happen.
+    if (event.cancelable) event.preventDefault();
+  }, { passive: false });
+  addEventListener("touchcancel", () => (swipe = null));
+  addEventListener("touchend", ({ changedTouches: [end], timeStamp }) => {
+    const from = swipe;
+    swipe = null;
+    if (!from?.sure || timeStamp - from.timeStamp > QUICK || !free() || !getSelection().isCollapsed) return;
+    const x = end.clientX - from.x, y = end.clientY - from.y;
+    // A moment later, because Lenis stops every glide when a finger leaves the screen.
+    if (Math.abs(x) >= FAR && Math.abs(x) >= 2 * Math.abs(y)) setTimeout(turnPage, 0, x < 0 ? 1 : -1);
+  }, { passive: true });
 
-  // ---- Three phones: tap one and it takes the middle
+  // ---- Light and dark, moving and still
 
-  for (const trio of every(".trio")) {
-    const phones = every("button", trio);
-    // The phone "from" places to the right of the middle takes the middle.
-    const bring = (from) => {
-      if (!from) return;
-      for (const phone of phones) {
-        const next = ((+phone.dataset.at - from + 4) % 3) - 1;
-        phone.dataset.at = next;
-        phone.ariaPressed = String(!next);
-      }
-      flash = 1;
-      reflect(trio);
-      wake();
+  const remember = (name, value) => { try { value ? (localStorage[name] = value) : localStorage.removeItem(name); } catch { /* Private window: it lasts for this visit. */ } };
+  const themeColor = one("[name=theme-color]");
+  one(".lamp").addEventListener("click", () => {
+    const change = () => {
+      const next = root.dataset.theme === "light" ? "dark" : "light";
+      root.dataset.theme = next;
+      themeColor.content = getComputedStyle(root).getPropertyValue("--page").trim();
+      remember("theme", next);
     };
-    trio.addEventListener("click", (event) => bring(+event.target.closest("button")?.dataset.at || 0));
-    // A swipe does the same.
-    let since = null;
-    trio.addEventListener("pointerdown", (event) => { since = event.pointerType === "touch" ? event.clientX : null; });
-    trio.addEventListener("pointerup", (event) => {
-      const far = since === null ? 0 : event.clientX - since;
-      since = null;
-      if (Math.abs(far) > 32) bring(-Math.sign(far));
+    document.startViewTransition && !calm.matches ? document.startViewTransition(change) : change();
+  });
+
+  const hush = one(".hush");
+  const quiet = (on) => { root.classList.toggle("still", on); hush.ariaPressed = String(on); };
+  quiet(root.classList.contains("still"));
+  hush.addEventListener("click", () => { quiet(!root.classList.contains("still")); remember("still", root.classList.contains("still") ? "yes" : ""); });
+
+  // ---- The moving backgrounds, and the things that go round
+
+  const hero = one(".hero"), backs = new Map();
+  // What goes round rests while nobody sees it.
+  if (hero) watch(hero, (seen) => hero.classList.toggle("away", !seen));
+  // The map at the end: the longer a part of the page, the wider it is there.
+  const map = every(".map a");
+  if (map.length) watch(one(".map"), (seen) => {
+    if (!seen) return;
+    const long = map.map((link) => document.getElementById(link.hash.slice(1))?.offsetHeight ?? 0), all = long.reduce((sum, one) => sum + one, 0);
+    map.forEach((link, i) => link.parentElement.style.setProperty("--part", (long[i] / all).toFixed(3)));
+  }, "50%");
+  if (!calm.matches && typeof scenes !== "undefined") {
+    const letter = one(".card");
+    const middles = {
+      bath: (w, h) => [w / 2, h / 2, Math.max(300, Math.min(w, h) / 2)],
+      // The brackets come out from behind him, at the height of his shoulders, and from behind the postcard.
+      nest: (w, h, place) => { const him = hero.contains(place) && one(".figure"), a = place.getBoundingClientRect(), b = (him || letter).getBoundingClientRect(); return [b.left - a.left + b.width / 2, b.top - a.top + b.height * (him ? 0.4 : 0.5), h / 300]; },
+    };
+    // On the first screen the liquid rests as soon as the brackets come, and the brackets rest until then.
+    const covered = (place) => hero.contains(place) && hero.hasAttribute("data-flood") !== (place.dataset.scene === "nest");
+    // A background is prepared when its part of the page comes near.
+    for (const place of every("[data-scene]")) watch(place, (seen, eye) => {
+      if (!seen) return;
+      eye.disconnect();
+      opened.then(() => later(async () => {
+        const back = await scenes.start(place, { still: () => still() || covered(place), middle: (w, h) => middles[place.dataset.scene](w, h, place) });
+        if (back) backs.set(place, back);
+        // The brackets are on the screen once, too faint to see. Then the first scroll does not have to wait for them.
+        if (back && place.matches(".flood > *")) place.parentElement.animate({ visibility: ["visible", "visible"], opacity: [0.002, 0.002] }, 400);
+      }));
+    }, "50%");
+    // The pointer stirs the developer.
+    addEventListener("pointermove", ({ pointerType, clientX, clientY, target }) => {
+      const place = pointerType === "mouse" && target.closest?.("section")?.querySelector(":scope > .scene"), back = backs.get(place);
+      if (!back) return;
+      const { left, top } = place.getBoundingClientRect();
+      back.stir(clientX - left, clientY - top, 0.1);
+    }, { passive: true });
+    document.addEventListener("rush", ({ detail }) => backs.forEach((back) => back.hurry(detail)));
+  }
+
+  // Whoever walks through the film with the keyboard gets the frame they are on into the middle.
+  every(".film .track").forEach((track) => track.addEventListener("focusin", ({ target }) => {
+    if (!target.matches(":focus-visible")) return;
+    const run = track.getAnimations?.()[0], half = track.firstElementChild, strip = track.parentElement, down = getComputedStyle(track).flexDirection === "column";
+    const [whole, window, at] = down ? [half.offsetHeight, strip.offsetHeight, target.offsetTop + target.offsetHeight / 2] : [half.offsetWidth, strip.offsetWidth, target.offsetLeft + target.offsetWidth / 2];
+    // The first frames cannot reach the middle. They stop at the edge.
+    const part = Math.max(0, (at - window / 2) / whole);
+    if (run) { const { duration } = run.effect.getComputedTiming(); run.currentTime = getComputedStyle(track).animationDirection === "reverse" ? duration * (1 - part) - 1 : duration * part; }
+    else track.style.transform = `translate${down ? "Y" : "X"}(${-part * whole}px)`;
+  }));
+
+  // The keyboard can reach a project that lies under another one, or one that is not open yet. Then the page goes to where it is on top.
+  const deck = one(".deck");
+  deck?.addEventListener("focusin", ({ target }) => {
+    const card = target.closest(".project"), { left, top, width, height } = target.getBoundingClientRect(), shown = document.elementFromPoint(left + width / 2, top + height / 2);
+    if (card.place && target.matches(":focus-visible") && !(shown && card.contains(shown))) jump(card.place());
+  });
+
+  // ---- Parts. Whatever has several parts shows one of them, and has a button for each. While you scroll, motion.js turns them.
+
+  // "go" shows part i. The buttons say which one it is. When motion.js knows where a part lies on the page, a click scrolls there.
+  const stepped = (host, buttons, go) => {
+    let now = Math.max(0, buttons.findIndex((button) => button.ariaPressed === "true"));
+    host.steps = buttons.length;
+    host.buttons = buttons;
+    host.turn = (i) => {
+      if (i === now || !buttons[i]) return;
+      buttons.forEach((button, k) => (button.ariaPressed = String(k === i)));
+      go(i, now);
+      now = i;
+    };
+    // Without a place on the page the visitor decides from the first click on, not the scroll.
+    const take = (i) => { if (!host.seek?.(i)) { host.taken = true; host.turn(i); } };
+    buttons.forEach((button, i) => button.addEventListener("click", () => take(i)));
+    host.take = take;
+  };
+  // Pulls slide i over the last one. "was" stays under it until it is covered.
+  const pull = (glass, slides, i, back) => {
+    if (slides[i].classList.contains("on")) return;
+    glass.classList.add("turned");
+    glass.classList.toggle("back", back);
+    slides.forEach((slide, k) => { slide.classList.toggle("was", slide.classList.contains("on")); slide.classList.toggle("on", k === i); });
+  };
+  const only = (list, i) => list.forEach((el, k) => el.classList.toggle("on", k === i));
+  const names = (host) => { const row = one(".parts", host); row.hidden = false; return every("button", row); };
+
+  // Projects: a slide, or one of the three screens on a slide, and the text that belongs to it.
+  for (const card of every(".project")) {
+    const glass = one(".glass", card), slides = every(":scope > .slide", glass), says = every(".tell", card);
+    const places = slides.flatMap((slide, k) => Array.from({ length: +slide.dataset.holds || 1 }, (_, n) => [k, n]));
+    stepped(card, names(card), (i, last) => {
+      const [k, n] = places[i], reel = slides[k].matches(".reel") && slides[k];
+      pull(glass, slides, k, i < last);
+      only(says, i);
+      if (reel) { only(every(".phone", reel), n); reel.style.setProperty("--at", n); }
+    });
+    // The pictures behind the first one start loading when the project comes near.
+    watch(card, (seen, eye) => { if (seen) { every("img", glass).forEach((picture) => (picture.loading = "eager")); eye.disconnect(); } }, "100%");
+  }
+  // A frame on the film opens its own project.
+  every("[data-opens]").forEach((link) => link.addEventListener("click", () => {
+    const more = one(".more"), i = +link.dataset.opens;
+    // Where the scroll turns the parts, the link leads to the moment of that part.
+    if (more.at?.(0) != null) { more.opened = i; setTimeout(() => (more.opened = null)); }
+    else { more.taken = true; more.turn(i); }
+  }));
+
+  const offers = one(".offers"), way = one(".way"), feats = one(".feats"), record = one(".record"), loom = one(".loom");
+  if (offers) { const slides = every(".offer", offers), host = offers.closest(".act"); stepped(host, names(host), (i, last) => pull(offers, slides, i, i < last)); }
+  if (way) { const all = every(".stage-of", way), host = way.closest(".act"), walk = one(".walk", way); stepped(host, names(host), (i) => { only(all, i); walk.style.setProperty("--p", (i + 1) / all.length); }); walk.style.setProperty("--p", 1 / all.length); }
+  if (feats) { const all = every(".feat", feats); stepped(feats.closest(".act"), every(".feat button", feats), (i) => only(all, i)); }
+  if (record) { const sheets = every(".sheet", record); stepped(record.closest(".act"), every(".paper", record), (i) => only(sheets, i)); }
+
+  // ---- Tools: a thread from every tool to every project that is made with it
+
+  if (loom) {
+    const NS = "http://www.w3.org/2000/svg", net = loom.appendChild(document.createElementNS(NS, "svg")), answer = one(".answer", loom);
+    const tools = every("[data-tool]", loom), made = every("[data-made]", loom), threads = [];
+    net.setAttribute("class", "threads");
+    net.ariaHidden = "true";
+    made.forEach((project, to) => project.dataset.made.split("|").forEach((name) => {
+      const from = tools.findIndex((tool) => tool.dataset.tool === name);
+      if (from < 0) return;
+      const path = net.appendChild(document.createElementNS(NS, "path"));
+      path.setAttribute("pathLength", "1");
+      threads.push({ from, to, path });
+    }));
+    const lay = () => {
+      const { left, top } = loom.getBoundingClientRect(), box = (el) => el.getBoundingClientRect(), air = 8, x0 = Math.max(...tools.map((tool) => box(one("b", tool)).right)) - left + air, x1 = box(made[0]).left - left - air, bend = Math.min(24, (x1 - x0) * 0.16);
+      const y = (el) => { const b = box(el); return b.top + b.height / 2 - top; };
+      // Threads that end in the same place lie next to each other there.
+      const spread = (list, thread) => (list.indexOf(thread) - (list.length - 1) / 2) * Math.min(5, 26 / list.length);
+      for (const thread of threads) {
+        const a = y(tools[thread.from]), b = y(made[thread.to]) + spread(threads.filter(({ to }) => to === thread.to), thread);
+        thread.path.setAttribute("d", `M${x0.toFixed(1)} ${a.toFixed(1)}h${bend.toFixed(1)}L${(x1 - bend).toFixed(1)} ${b.toFixed(1)}H${x1.toFixed(1)}`);
+      }
+    };
+    // What is lit: the threads of one project, or while the mouse is on a tool, the threads of that tool.
+    const light = (yes) => {
+      threads.forEach((thread) => { const on = yes(thread); thread.path.setAttribute("class", on ? "on" : ""); if (on) net.append(thread.path); });
+      tools.forEach((tool, i) => tool.classList.toggle("on", threads.some((thread) => thread.from === i && yes(thread))));
+    };
+    const show = (i) => { light(({ to }) => to === i); answer.textContent = made[i].dataset.says; };
+    let chosen = 0;
+    stepped(loom.closest(".act"), made, (i) => { chosen = i; show(i); });
+    new ResizeObserver(lay).observe(loom);
+    document.fonts?.ready.then(lay);
+    show(0);
+    tools.forEach((tool, i) => {
+      tool.addEventListener("pointerenter", ({ pointerType }) => {
+        if (pointerType !== "mouse") return;
+        light(({ from }) => from === i);
+        const used = made.filter((_, k) => threads.some((thread) => thread.from === i && thread.to === k)).map((project) => project.textContent.trim());
+        answer.textContent = `${tool.dataset.tool} is in ${[used.slice(0, -1).join(", "), used.at(-1)].filter(Boolean).join(" and ")}.`;
+      });
+      tool.addEventListener("pointerleave", () => show(chosen));
     });
   }
 
-  const more = one(".more");
-  // The pictures behind the other tabs start loading when this part comes near.
-  if (more) new IntersectionObserver(([entry], watch) => {
-    if (!entry.isIntersecting) return;
-    every("img", more).forEach((picture) => (picture.loading = "eager"));
-    watch.disconnect();
-  }, { rootMargin: "100%" }).observe(more);
-  more?.addEventListener("change", (event) => {
-    event.target.parentNode.scrollIntoView({ block: "nearest", inline: "center" });
-    held?.el.classList.remove("on");
-    held = null;
-    regrip();
-    flash = 1;
-  });
+  // ---- A magnifying glass over the big pictures, for the mouse
+
+  // How big a picture is shown, and how much of its left side is cut off.
+  const shown = (picture, w, h) => { const size = Math.max(w / picture.naturalWidth, h / picture.naturalHeight), wide = picture.naturalWidth * size; return { size, wide, left: (w - wide) / 2 }; };
+  const LARGER = 1.9;
+  for (const view of every(".project .glass")) {
+    let lens = null;
+    const lift = () => { lens?.classList.remove("on"); view.style.cursor = ""; };
+    view.addEventListener("pointermove", ({ pointerType, clientX, clientY }) => {
+      const picture = one(".slide.on:not(.reel) > picture img", view);
+      if (pointerType !== "mouse" || !mouse.matches || !picture?.naturalWidth) return lift();
+      lens ??= view.appendChild(Object.assign(document.createElement("span"), { className: "lens", ariaHidden: "true" }));
+      const { left, top, width, height } = picture.getBoundingClientRect(), fine = picture.offsetWidth / width, x = (clientX - left) * fine, y = (clientY - top) * fine, side = picture.parentElement.offsetLeft, above = picture.parentElement.offsetTop;
+      const half = lens.offsetWidth / 2, source = `url("${picture.currentSrc}")`, whole = shown(picture, width * fine, height * fine);
+      if (lens.style.backgroundImage !== source) lens.style.backgroundImage = source;
+      lens.style.backgroundSize = `${whole.wide * LARGER}px auto`;
+      lens.style.backgroundPosition = `${half - (x - whole.left) * LARGER}px ${half - y * LARGER}px`;
+      lens.style.transform = `translate(${x + side - half}px, ${y + above - half}px)`;
+      lens.classList.add("on");
+      view.style.cursor = "none";
+    });
+    view.addEventListener("pointerleave", lift);
+  }
+
+  // ---- Codes made of loose squares. When a code changes, squares slide from where they are to where they are needed.
+
+  function mosaic(canvas, time = 620) {
+    let size = 0, w = 0, now = [], since = -1e9, busy = false;
+    const pen = canvas.getContext("2d"), key = ([x, y]) => x + y * 1000;
+    const draw = () => {
+      busy = false;
+      if (!w || !size) return;
+      if (canvas.width !== w) canvas.width = canvas.height = w; else pen.clearRect(0, 0, w, w);
+      // Four empty squares on every side, which scanners need.
+      const n = size + 8, unit = Math.floor(w / n), start = Math.floor((w - unit * n) / 2) + 4 * unit, age = performance.now() - since;
+      pen.fillStyle = "#101010";
+      for (const [x, y, full, fx = x, fy = y, fs = full, wait = 0] of now) {
+        const t = clamp((age - wait * time * 0.45) / (time * 0.55), 0, 1), s = Math.round(unit * mix(fs, full, step(0, 1, t))), air = (unit - s) / 2;
+        if (s > 0) pen.fillRect(Math.round(start + mix(fx, x, step(0, 0.55, t)) * unit + air), Math.round(start + mix(fy, y, step(0.45, 1, t)) * unit + air), s, s);
+      }
+      if (age < time) { busy = true; requestAnimationFrame(draw); }
+    };
+    return {
+      fit(width) { w = Math.round(width * Math.min(devicePixelRatio || 1, 2)); if (!busy) draw(); },
+      show(grid, still) {
+        const before = now, all = grid.flatMap((row, y) => row.flatMap((dark, x) => (dark ? [[x, y, 1]] : [])));
+        const had = new Set(before.map(key)), has = new Set(all.map(key)), loose = before.filter((spot) => spot[2] && !has.has(key(spot)));
+        size = grid.length;
+        now = all.map(([x, y]) => {
+          if (still || had.has(key([x, y]))) return [x, y, 1];
+          if (!loose.length) return [x, y, 1, x, y, 0, chance(x * 91 + y)];
+          // The nearest square that is not needed any more moves here.
+          let best = 0, near = 1e9;
+          loose.forEach((spot, i) => { const far = Math.abs(spot[0] - x) + Math.abs(spot[1] - y); if (far < near) { near = far; best = i; } });
+          const [[fx, fy]] = loose.splice(best, 1);
+          return [x, y, 1, fx, fy, 1, chance(x * 91 + y)];
+        });
+        if (!still) now.push(...loose.map(([x, y]) => [x, y, 0, x, y, 1, chance(x * 91 + y)]));
+        since = still ? -1e9 : performance.now();
+        if (!busy) draw();
+      },
+    };
+  }
 
   // ---- The attendance code: real, and only good for 7 seconds
 
@@ -281,60 +402,59 @@
     for (let i = 0; i < 5; i++) { n = Math.imul(n ^ (n >>> 15), 0x2c1b3c6d + i * 2) >>> 0; text += CODE[(n >>> 9) % CODE.length]; }
     return text;
   }
-  const tile = one(".frame.code"), next = one(".next");
-  if (tile && typeof qr === "function") {
-    const face = document.createElement("canvas"), left = one("b", next);
-    one(".lit", tile).replaceChildren(face);
+  const tile = one(".checkin .code"), able = typeof qr === "function";
+  if (tile && able) {
+    // The big one, and its frame on the film. Both show the same code at the same moment.
+    const codes = [tile, ...every(".film .code")].map((place) => {
+      const face = Object.assign(document.createElement("canvas"), { ariaHidden: "true" }), code = { ...mosaic(face), place, face };
+      new ResizeObserver(() => code.fit(place.clientWidth)).observe(place);
+      watch(place, (seen) => { code.near = seen; slot ? tick() : later(tick); }, "50%");
+      return code;
+    });
+    const box = tile.closest(".checkin"), letters = one(".letters", box), next = one(".next", box), ticks = one(".ticks", box);
     const local = !/^https?:$/.test(location.protocol) || /^(localhost|127\.|\[::1\])/.test(location.hostname);
     const address = (local && one("link[rel=canonical]")?.href) || location.href.split("#")[0];
-    let slot = 0, grid = null, before = null, changed = 0, seen = false, timer = 0, w = 0;
-    next.hidden = false;
-    const draw = () => {
-      const c = face.getContext("2d");
-      if (!w) return;
-      if (face.width !== w) face.width = face.height = w;
-      const n = grid.length, unit = Math.floor((w * 0.74) / n), start = Math.round((w - unit * n) / 2), age = calm.matches ? 9 : (performance.now() - changed) / 1000;
-      c.fillStyle = "#ffffff"; c.fillRect(0, 0, w, w);
-      c.fillStyle = "#000000";
-      for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
-        // Squares grow and shrink from one corner to the other when the code changes.
-        const t = clamp((age - (x + y) * 0.006) / 0.2, 0, 1), size = Math.round(unit * mix(before?.[y]?.[x] ? 1 : 0, grid[y][x] ? 1 : 0, t));
-        if (size) { const gap = (unit - size) / 2; c.fillRect(Math.round(start + x * unit + gap), Math.round(start + y * unit + gap), size, size); }
-      }
-      if (age < 1 && seen) requestAnimationFrame(draw);
-    };
-    const tick = () => {
+    let slot = 0, timer = 0;
+    [letters, next, ticks].forEach((part) => (part.hidden = false));
+    function tick() {
       clearTimeout(timer);
-      const now = Date.now(), fresh = Math.floor(now / 7000);
+      if (!codes.some((code) => code.near)) return;
+      const now = Date.now(), fresh = Math.floor(now / 7000), left = 7 - (Math.floor(now / 1000) % 7);
       if (fresh !== slot) {
-        slot = fresh; before = grid; changed = performance.now();
-        grid = qr(`${address}#in-${codeFor(slot)}`);
+        const grid = qr(`${address}#in-${codeFor(fresh)}`);
+        // Until the first live code is ready, the one that came with the page stays.
+        if (!slot) codes.forEach(({ place, face }) => place.replaceChildren(face));
+        codes.forEach((code) => code.show(grid, !slot || still()));
+        slot = fresh;
+        letters.textContent = codeFor(slot);
+        // Some codes are wider than others.
+        letters.style.removeProperty("--fit");
+        letters.style.setProperty("--fit", Math.min(1, letters.clientWidth / letters.scrollWidth));
         tile.href = `#in-${codeFor(slot)}`;
-        draw();
       }
-      left.textContent = 7 - (Math.floor(now / 1000) % 7);
-      if (seen) timer = setTimeout(tick, 1000 - (now % 1000) + 5);
-    };
-    new ResizeObserver(() => { w = Math.round(tile.clientWidth * Math.min(devicePixelRatio || 1, 2)); if (grid) { changed = -1e6; draw(); } }).observe(tile);
-    new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; if (seen) tick(); }, { rootMargin: "50%" }).observe(tile);
+      one("b", next).textContent = left;
+      [...ticks.children].forEach((part, i) => part.classList.toggle("on", i < left));
+      timer = setTimeout(tick, 1000 - (now % 1000) + 5);
+    }
   }
 
   // Someone scanned the code, or tapped it, and landed here.
   const ticket = one(".ticket");
-  function admit() {
+  function admit(event) {
     const code = location.hash.match(/^#in-([0-9A-Z]{5})$/)?.[1];
     if (!code) return;
-    const now = Math.floor(Date.now() / 7000);
+    // The moment of the scan counts, not the time a slow phone needs to load the page.
+    const now = Math.floor((event ? Date.now() : performance.timeOrigin) / 7000);
     let back = 0;
     while (back < 4000 && codeFor(now + 1 - back) !== code) back++;
     const age = (back - 1) * 7, good = back < 3;
     one("h2", ticket).textContent = good ? "You’re in." : "Too late.";
-    one("p", ticket).textContent = good ? "That code is already changing. Nobody can check in for you with a photo of it."
+    one(".lead", ticket).textContent = good ? "That code is already changing. Nobody can check in for you with a photo of it."
       : `That code died ${back === 4000 ? "long" : age < 90 ? `${age} seconds` : `${Math.round(age / 60)} minutes`} ago. This is how the system stops friends from checking in for each other.`;
     history.replaceState(null, "", location.pathname + location.search);
     if (!ticket.open) ticket.showModal();
+    one("h2", ticket).focus({ preventScroll: true });
   }
-  ticket.addEventListener("close", () => tile?.focus({ preventScroll: true }));
   addEventListener("hashchange", admit);
   admit();
 
@@ -342,10 +462,11 @@
 
   const noticed = one("[data-noticed]");
   if (noticed) {
-    const says = noticed.textContent;
+    const says = noticed.textContent, scene = noticed.closest(".project");
     let gone = 0;
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden) { gone = current?.scene.contains(noticed) ? Date.now() : 0; return; }
+      const { top, bottom, left, width } = scene.getBoundingClientRect(), middle = innerHeight / 2;
+      if (document.hidden) { gone = top < middle && bottom > middle && scene.contains(document.elementFromPoint(left + width / 2, middle)) ? Date.now() : 0; return; }
       const away = Math.round((Date.now() - gone) / 1000);
       if (!gone || away < 2) return;
       noticed.textContent = `You left this page for ${away < 120 ? `${away} seconds` : `${Math.round(away / 60)} minutes`}. It counts that too.`;
@@ -353,35 +474,115 @@
     });
   }
 
-  // ---- Buttons
+  // ---- The message writes itself. The form sends it by email. A text, and a code that carries it to your phone, know the same words.
 
-  const themeColor = one("[name=theme-color]"), light = one(".lamp");
-  light.addEventListener("click", () => {
-    const change = () => {
-      const next = root.dataset.theme === "light" ? "dark" : "light";
-      root.dataset.theme = next;
-      themeColor.content = getComputedStyle(root).getPropertyValue("--page").trim();
-      try { localStorage.theme = next; } catch { /* Private window: it lasts for this visit. */ }
-      measure();
+  const form = one(".letter"), stamp = one(".stamp");
+  if (form) {
+    const ask = one(".ask", form), picks = every("select", ask), text = one('.address a[href^="sms:"]'), number = text.href.match(/^sms:([+\d]+)/)[1];
+    const says = one(".says", form), send = one("[type=submit]", form), other = one(".other", form), byText = one('[href^="sms:"]', other), byMail = one('[href^="mailto:"]', other), byCopy = one("button", other), quietly = says.textContent;
+    let code = null, near = false;
+    // Some browsers make a list as wide as its longest choice. There it gets the width of the chosen one.
+    const snug = () => {
+      if (CSS.supports("field-sizing: content")) return;
+      const ruler = ask.appendChild(document.createElement("span"));
+      ruler.style = "position: absolute; visibility: hidden; white-space: nowrap";
+      for (const list of picks) { ruler.textContent = list.value; list.style.width = `${(ruler.getBoundingClientRect().width / parseFloat(getComputedStyle(ask).fontSize) + 0.06).toFixed(3)}em`; }
+      ruler.remove();
     };
-    if (!document.startViewTransition || calm.matches) return change();
-    const box = light.getBoundingClientRect(), x = box.left + box.width / 2, y = box.top + box.height / 2;
-    root.style.setProperty("--x", `${x}px`); root.style.setProperty("--y", `${y}px`);
-    root.style.setProperty("--far", `${Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))}px`);
-    document.startViewTransition(change);
-  });
+    // The sentence as it stands there. Whoever has not said their name yet leaves that part out.
+    const sentence = (who = true) => {
+      const { name, email } = form.elements, whole = [...ask.childNodes].map((part) => part.querySelector?.("select, input").value.trim() ?? part.textContent).join("");
+      if (!who) return whole.replace(/ I’m [^]*?\. I need/, " I need").replace(/ Write back to [^]*$/, "").trim();
+      return whole.replace(name.value.trim() ? "" : / I’m \./, "").replace(email.value.trim() ? "" : / Write back to \./, "").trim();
+    };
+    // The code on the stamp holds about a hundred letters. A longer sentence goes in without the name and the address: a text shows who sent it.
+    const coded = () => { try { return qr(`SMSTO:${number}:${sentence()}`); } catch { return qr(`SMSTO:${number}:${sentence(false)}`); } };
+    const all = () => [sentence(), form.elements.message.value.trim()].filter(Boolean).join("\n\n");
+    const write = () => {
+      snug();
+      text.href = `sms:${number}?&body=${encodeURIComponent(sentence())}`;
+      if (near) code.show(coded(), still());
+    };
+    if (able) {
+      const place = one(".code", stamp), face = place.appendChild(document.createElement("canvas"));
+      code = mosaic(face, 480);
+      place.hidden = one(".scan").hidden = false;
+      new ResizeObserver(() => code.fit(face.clientWidth)).observe(face);
+      watch(form, (seen, eye) => { if (seen) { near = true; write(); eye.disconnect(); } }, "100%");
+    }
+    document.fonts?.addEventListener?.("loadingdone", snug);
+    ask.addEventListener("change", write);
+    let typing = 0;
+    ask.addEventListener("input", () => { clearTimeout(typing); typing = setTimeout(write, 400); });
+    write();
+    // The price you ask about is the thing you ask for.
+    every("[data-asks]").forEach((link) => link.addEventListener("click", () => { picks[0].selectedIndex = clamp(+link.dataset.asks, 0, picks[0].length - 1); write(); }));
+
+    // Every field says what is wrong with it, in words, right under the sentence.
+    const fields = [form.elements.name, form.elements.email];
+    const problem = (field) => (!field.value.trim() ? `Your ${field.name} is missing.` : field.validity.typeMismatch ? "This email looks incomplete." : "");
+    const mark = (field, wrong) => {
+      const notes = one(".wrongs", form);
+      let note = one(`#${field.id}-wrong`, notes);
+      field.ariaInvalid = wrong ? "true" : null;
+      if (!wrong) { note?.remove(); field.removeAttribute("aria-describedby"); return; }
+      note ??= notes.appendChild(Object.assign(document.createElement("small"), { id: `${field.id}-wrong` }));
+      note.textContent = wrong;
+      field.setAttribute("aria-describedby", note.id);
+    };
+    fields.forEach((field) => field.addEventListener("input", () => { if (field.ariaInvalid && !problem(field)) mark(field, ""); }));
+    const tell = (words, loud = true) => { says.textContent = words; says.classList.toggle("loud", loud); };
+    // When email does not work, nobody has to type it all again.
+    const hand = (words) => { tell(words); byText.href = `sms:${number}?&body=${encodeURIComponent(all())}`; if (byMail) byMail.href = `${byMail.href.split("?")[0]}?subject=${encodeURIComponent(sentence(false).replace(/^Hi [^,]+, /, ""))}&body=${encodeURIComponent(all())}`; other.hidden = false; };
+
+    form.noValidate = true;
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const wrong = fields.filter((field) => { mark(field, problem(field)); return problem(field); });
+      if (wrong.length) { wrong[0].focus(); return; }
+      if (!form.hasAttribute("action")) return hand(`My inbox is not connected here yet. Your words are safe: send them as a text${byMail ? " or an email" : ""}.`);
+      other.hidden = true;
+      send.disabled = true;
+      tell("Sending", false);
+      try {
+        const { need, for: whom, when, ...rest } = Object.fromEntries(new FormData(form));
+        const answer = await fetch(form.getAttribute("action"), { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, signal: AbortSignal.timeout(20000), body: JSON.stringify({ ...rest, subject: `${rest.name}: ${need}, ${whom}, ${when}`, message: [sentence(), rest.message.trim()].filter(Boolean).join("\n\n") }) });
+        const { success } = await answer.json();
+        if (!answer.ok || !success) throw new Error("not sent");
+        form.reset();
+        write();
+        tell("Sent. My answer comes to your email.");
+        setTimeout(() => tell(quietly, false), 12000);
+      } catch {
+        hand("That did not go through. Your words are still here: try again, or send them as a text.");
+      }
+      send.disabled = false;
+    });
+    byCopy.addEventListener("click", async () => { try { await navigator.clipboard.writeText(all()); } catch { return; } byCopy.textContent = "Copied"; setTimeout(() => (byCopy.textContent = "Copy the message"), 2000); });
+  }
+
+  // ---- What time it is where he lives, and when his next working day starts
+
+  const clock = one(".clock");
+  if (clock) {
+    const { from, to } = clock.dataset, time = one("b", clock), says = one("span", clock), read = (options) => new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Manila", ...options }).format(new Date());
+    const tell = () => {
+      const hour = +read({ hour: "2-digit", hourCycle: "h23" }), day = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].indexOf(read({ weekday: "short" }));
+      time.textContent = read({ hour: "numeric", minute: "2-digit" });
+      says.textContent = day > 4 || (day === 4 && hour >= to) ? "I’m back at work on Monday." : hour < from ? `I start work at ${from} AM.` : hour < to ? "I’m at work right now." : `I start work again at ${from} AM.`;
+      setTimeout(tell, 60020 - (Date.now() % 60000));
+    };
+    later(() => { tell(); clock.hidden = false; });
+  }
 
   const copy = one("[data-copy]");
   if (copy && navigator.clipboard) {
     copy.hidden = false;
+    const says = copy.textContent;
     copy.addEventListener("click", async () => {
       try { await navigator.clipboard.writeText(copy.dataset.copy); } catch { return; }
       copy.textContent = "Copied";
-      setTimeout(() => (copy.textContent = "Copy"), 2000);
+      setTimeout(() => (copy.textContent = says), 2000);
     });
   }
-
-  every(".frame").forEach(reflect);
-  measure();
-  startMetal();
 })();

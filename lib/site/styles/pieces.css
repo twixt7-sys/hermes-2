@@ -1,0 +1,65 @@
+/* ---- Type */
+
+.label { font: 500 13px/20px var(--face); font-stretch: 106%; color: var(--dim); }
+.title, .name, .lead, h3, h4, .letters, .price strong, .ask, .answer, .side { font-family: var(--face); font-weight: 800; font-stretch: 112%; }
+.title { font-size: var(--title); line-height: 1.02; letter-spacing: -0.025em; text-wrap: balance; }
+h3, h4 { font-size: 22px; line-height: 1.12; letter-spacing: -0.015em; }
+.lead { font-size: 18px; line-height: 1.26; font-weight: 700; font-stretch: 94%; text-wrap: balance; }
+p, dd { max-width: 54ch; text-wrap: pretty; }
+
+/* ---- Buttons have fine slanted lines, like brushed metal. The main one is violet, the others are gray. */
+
+.button { display: inline-block; padding: 0 24px; border: 1px solid var(--rim); background: var(--surface) var(--steel) 0 0 / 73px 62px; color: var(--text); font: 600 16px/46px var(--sans); text-align: center; text-decoration: none; white-space: nowrap; transition: background-position 0.5s var(--ease), border-color 0.2s; }
+.button.main { border-color: #a47dff; background: #5a2bcc url("images/metal.webp") 0 0 / 73px 62px; color: #ffffff; }
+.button:active { scale: 0.98; }
+.button:disabled { border-style: dashed; background: none; color: var(--dim); cursor: default; }
+.ways { display: flex; flex-wrap: wrap; gap: 8px; max-width: none; }
+.facts div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); }
+.facts dt { line-height: 22px; }
+.facts dd { font-size: 15px; line-height: 22px; }
+/* What is still missing says so itself, a little quieter than the rest. */
+.soon, .facts .soon { max-width: none; color: var(--dim); }
+
+/* ---- The frame. In the logo it holds a T, on the page it holds whatever counts right now. */
+
+.frame, .corners svg { fill: none; stroke: var(--violet); stroke-width: 33; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.t { fill: currentColor; stroke: currentColor; stroke-width: 7; stroke-linejoin: round; }
+.corners { position: absolute; z-index: 2; inset: 0; pointer-events: none; }
+.corners svg { position: absolute; height: 44%; aspect-ratio: 106 / 188; }
+.corners .c1 { top: -4px; left: -4px; }
+.corners .c2 { right: -4px; bottom: -4px; rotate: 180deg; }
+.defs { position: absolute; }
+
+/* The pair that motion.js moves around: each bracket is drawn from its own corner. */
+.pair { position: absolute; z-index: 6; top: 0; left: 0; width: 0; height: 0; pointer-events: none; }
+.pair svg { position: absolute; top: 0; left: 0; width: 1px; height: 1px; transform-origin: 0 0; will-change: transform; }
+
+/* ---- What a part of the page goes through. The names stand in a row, and the line over a name fills up while you scroll. */
+
+/* Names that do not fit next to each other go on to a second row. */
+.parts { display: flex; flex-wrap: wrap; gap: 4px; }
+.parts button { --p: 0; position: relative; flex: 1 1 auto; min-width: 44px; padding: 12px 0; font: 600 13px/20px var(--face); font-stretch: 88%; text-align: left; white-space: nowrap; color: var(--dim); transition: color 0.2s; }
+.parts button::before, .parts button::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--line); }
+.parts button::after { background: var(--violet); transform: scaleX(var(--p)); transform-origin: 0 0; }
+.parts [aria-pressed="true"] { color: var(--text); }
+html:not(.run) .parts [aria-pressed="true"]::after { transform: none; }
+
+/* One text at a time. All of them take the same place, so nothing below them moves. */
+.js .tells { display: grid; grid-template-columns: minmax(0, 1fr); }
+.js .tell { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity 0.2s, visibility 0s 0.2s; }
+.js .tell.on { visibility: inherit; opacity: 1; transition: opacity 0.4s 0.15s; }
+
+/* Slides lie on top of each other. The next one is pulled over the last one with a slanted edge, the slant of the logo. */
+@property --w { syntax: "<percentage>"; inherits: false; initial-value: 101%; }
+.glass { position: relative; isolation: isolate; display: flex; min-width: 0; overflow: hidden; background: var(--film); }
+.glass .slide { flex: 0 0 100%; }
+html:not(.js) .glass { overflow-x: auto; }
+.slide { position: relative; min-width: 0; }
+.slide { background: var(--film); }
+.js .slide { --w: 101%; position: absolute; inset: 0; z-index: 0; visibility: hidden; transition: visibility 0s 0.7s; }
+.js .slide.was { z-index: 1; }
+.js .slide.on { z-index: 2; visibility: inherit; transition: none; }
+.js .turned > .slide.on { -webkit-mask: linear-gradient(319.7deg, #000 var(--w), transparent calc(var(--w) + 0.4%)); mask: linear-gradient(319.7deg, #000 var(--w), transparent calc(var(--w) + 0.4%)); animation: pull 0.7s var(--ease); }
+.js .turned.back > .slide.on { -webkit-mask-image: linear-gradient(139.7deg, #000 var(--w), transparent calc(var(--w) + 0.4%)); mask-image: linear-gradient(139.7deg, #000 var(--w), transparent calc(var(--w) + 0.4%)); }
+@keyframes pull { from { --w: 0%; } }
+.tag { position: absolute; z-index: 1; left: 0; bottom: 0; padding: 4px 12px 4px var(--in); background: var(--page); }

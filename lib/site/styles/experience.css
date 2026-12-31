@@ -1,0 +1,32 @@
+.time-line { position: relative; }
+.axis { max-width: none; }
+.place { margin: 4px 0; }
+.jobs h3 { text-wrap: balance; }
+.jobs li { display: grid; gap: 12px; padding: 16px var(--in) 24px; }
+.jobs li + li { border-top: 1px solid var(--line); }
+.jobs li > p { color: var(--dim); }
+.steps { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); height: 24px; }
+.steps i { border-left: 1px solid var(--line); transform-origin: 0 100%; }
+.steps .done { border: 0; background: var(--text); }
+.steps .ahead { border: 1px solid var(--violet); }
+/* The year the scroll has reached */
+.sweep { position: absolute; z-index: 1; top: 0; bottom: 0; left: 0; width: 2px; background: var(--violet); }
+.axis .on { color: var(--violet-text); }
+/* On a phone the names and the bars make one small chart, and below it stands what the line has reached. */
+@media screen and (max-width: 1023px) {
+  .axis { display: none; }
+  .js .axis { display: flex; margin-left: 42%; padding: 8px var(--in) 0 0; font-size: 12px; font-stretch: 80%; }
+  .axis span { flex: 1; min-width: 0; text-align: center; }
+  .axis b { display: none; }
+  .js .jobs { position: relative; display: grid; grid-template-columns: 42% minmax(0, 1fr); padding-bottom: 24px; }
+  .js .jobs li, .js .job { display: contents; }
+  .js .jobs h3 { grid-area: var(--n) / 1; align-self: center; padding: 0 8px 0 var(--in); font-size: 15px; line-height: 18px; font-stretch: 88%; transition: color 0.3s; }
+  .js .jobs li:not(.on) h3 { color: var(--dim); }
+  .js .steps { grid-area: var(--n) / 2; height: 48px; margin-right: var(--in); padding: 8px 0; }
+  .js .jobs :is(.place, .label, li > p) { grid-column: 1 / 3; margin: 0; padding: 0 var(--in); visibility: hidden; opacity: 0; }
+  .js .jobs .label { grid-row: 20; padding-top: 16px; }
+  /* The longest place stays on one line, or every shorter one would have a gap under it. */
+  .js .jobs .place { grid-row: 21; padding-top: 4px; font: 700 clamp(15px, 4.2vw, 18px)/24px var(--face); font-stretch: 84%; white-space: nowrap; }
+  .js .jobs li > p { grid-row: 22; padding-top: 4px; }
+  .js .jobs .on :is(.place, .label), .js .jobs .on > p { visibility: inherit; opacity: 1; transition: opacity 0.4s; }
+}

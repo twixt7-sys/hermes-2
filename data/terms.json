@@ -1,0 +1,8 @@
+[
+  { "name": "Other costs", "says": "The proposal lists domain and hosting prices before you say yes.", "step": "Proposal" },
+  { "name": "If I can’t deliver", "says": "You get your deposit back.", "step": "Sign" },
+  { "name": "Your data", "says": "Kept confidential. I delete my copies when the project ends.", "step": "Build" },
+  { "name": "It is yours", "says": "Once it is paid in full, you own the work.", "step": "Delivery" },
+  { "name": "If it breaks", "says": "I fix bugs for free, for as long as the agreement says.", "step": "After" },
+  { "name": "If I ever stop", "says": "You get everything the next developer needs to continue.", "step": "After" }
+]

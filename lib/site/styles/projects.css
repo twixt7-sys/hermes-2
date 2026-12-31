@@ -1,0 +1,73 @@
+/* ---- Projects. On a deck they all lie in one place, and each one is as high as the window. */
+
+.deck { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+.project { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); scroll-margin-top: 16px; }
+.project .glass { aspect-ratio: 5 / 4; }
+.told { display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 16px var(--in); border-top: 1px solid var(--line); }
+.told .title { font-size: 32px; }
+/* Whose work it is, and one mark for every card: the ones you have seen, and the one you are at */
+.whose { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: none; }
+.whose .label { color: var(--text); }
+.marks { display: flex; gap: 4px; }
+.marks i { width: 2px; height: 12px; background: var(--rim); opacity: 0.6; }
+.marks .past { background: var(--text); opacity: 1; }
+.marks .on { width: 16px; background: var(--violet); opacity: 1; }
+.told .parts { margin-top: 8px; }
+.told .tell > p:not([class]) { color: var(--dim); }
+.told .tell > * + * { margin-top: 8px; }
+.told .tell > .label + p { margin-top: 0; }
+html:not(.js) .tell + .tell { margin-top: 24px; }
+.told > .ways { margin-top: auto; }
+.staged > .stack { position: sticky; top: var(--rest, 0px); }
+.staged .deck { gap: 0; overflow: clip; }
+.staged .project { grid-area: 1 / 1; }
+/* A project that lies under the next one gets darker. motion.js sets how far it is gone. */
+@property --gone { syntax: "<number>"; inherits: false; initial-value: 0; }
+.project::after { --gone: inherit; content: ""; position: absolute; z-index: 4; inset: 0; background: var(--page); opacity: var(--gone); will-change: opacity; pointer-events: none; }
+/* The violet edge of the project that is being pulled over the last one */
+.blade { position: absolute; z-index: 9; top: 0; left: 0; height: 3px; background: var(--violet); opacity: 0; transform-origin: 0 50%; pointer-events: none; }
+
+.glass img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+/* A round glass that makes the small print of a screen readable */
+.lens { position: absolute; z-index: 3; top: 0; left: 0; width: min(256px, 56%); aspect-ratio: 1; border: 2px solid var(--violet); border-radius: 50%; background: #101010 no-repeat; pointer-events: none; opacity: 0; transition: opacity 0.2s; }
+.lens.on { opacity: 1; }
+
+/* Three screens of a phone. The one it is about is bright. On a phone they move past, one after the other. */
+.reel { --at: 0; display: flex; gap: 12px; padding: 16px 0 0; overflow: hidden; }
+.phone { position: relative; flex: 0 0 60%; overflow: hidden; background: #101010; }
+.js .phone { opacity: 0.35; transition: opacity 0.4s, translate 0.6s var(--ease); translate: calc((33.3% - 100% * var(--at)) - 12px * var(--at)) 0; }
+.js .phone.on { opacity: 1; }
+/* One screen of a phone, standing on the lower edge */
+.stand { display: grid; justify-items: center; padding: 24px 24px 0; }
+.stand picture { width: min(256px, 100%); overflow: hidden; }
+
+/* What was his, written on a plate of steel */
+.mine { display: grid; align-content: center; padding: 12px var(--in); background: var(--surface) var(--steel) 0 0 / 73px 62px; }
+.mine .facts div { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 12px 0; }
+.mine .facts div:first-child { border-top: 0; }
+/* His part leads. What can be checked stands below it, a good deal smaller. */
+.mine .facts { --row: 4px; --lead: 19px; --fact: 14px; }
+.mine .facts div { padding: var(--row) 0; }
+.mine dd { max-width: 48ch; font: 400 var(--fact)/1.4 var(--sans); }
+.mine div:first-child dd { max-width: 30ch; padding-bottom: 8px; font: 800 var(--lead)/1.14 var(--face); font-stretch: 108%; letter-spacing: -0.015em; text-wrap: balance; }
+.mine .facts dt { line-height: 20px; }
+/* On the smallest phones a fact follows its name on the same line. */
+@media (max-width: 359px) {
+  .mine { padding: 4px var(--in); }
+  .mine .facts { --row: 1px; --lead: 16px; --fact: 13px; }
+  .mine div:first-child dd { padding-bottom: 4px; }
+  .mine .facts div:not(:first-child) { display: block; line-height: 18px; }
+  .mine .facts div:not(:first-child) :is(dt, dd) { display: inline; margin-right: 8px; }
+}
+
+/* The attendance code, next to the five letters it stands for */
+.checkin { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; align-items: center; gap: 16px; padding: 16px var(--in); background: var(--surface); }
+.checkin .code { width: 128px; height: 128px; }
+.letters { --size: clamp(48px, 14vw, 88px); min-height: calc(var(--size) * 0.9); font-size: calc(var(--size) * var(--fit, 1)); line-height: calc(var(--size) * 0.9); letter-spacing: 0; white-space: nowrap; margin: 4px 0 8px; }
+.ticks { display: flex; gap: 4px; margin-bottom: 8px; }
+.ticks i { flex: 1; height: 8px; background: var(--line); transition: background-color 0.3s; }
+.ticks .on { background: var(--violet); }
+.next b { color: var(--text); font-weight: inherit; }
+/* A phone cannot scan its own screen, so there it says "Tap". */
+.tap { display: none; }
+@media (hover: none) { .aim { display: none; } .tap { display: inline; } }

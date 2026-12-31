@@ -1,0 +1,14 @@
+/* ---- About */
+
+.about, .contact { isolation: isolate; }
+.section > .scene { left: calc(50% - 50vw); right: calc(50% - 50vw); }
+/* The liquid of the first screen comes back here, without an edge. It stays in the window while the text goes by. */
+.about .scene { --glow: #262626; position: sticky; top: 0; height: 100svh; margin: 0 calc(50% - 50vw) -100svh; -webkit-mask: linear-gradient(transparent, #000 20% 70%, transparent); mask: linear-gradient(transparent, #000 20% 70%, transparent); }
+[data-theme="light"] .about .scene { --glow: #dedede; }
+.focus .held > .title { max-width: none; font-size: clamp(36px, 10vw, 52px); line-height: 1.08; }
+.bio { display: grid; gap: 12px; }
+.bio > div { color: var(--dim); }
+.bio-first { font-size: 20px; line-height: 30px; }
+@media (min-width: 700px) {
+  .focus .held > .title { margin-bottom: 48px; font-size: min(7.6vw, 13svh, 124px); }
+}

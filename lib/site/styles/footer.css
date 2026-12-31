@@ -1,0 +1,17 @@
+/* ---- The end: a small logo, four facts, and a map of the page. */
+
+.foot { border-top: 1px solid var(--line); background: var(--surface); }
+.foot > * { max-width: var(--wide); margin: 0 auto; padding: 0 var(--pad); }
+.foot-top { display: grid; gap: 32px; padding-top: 48px; }
+.maker { display: flex; align-items: center; gap: 12px; font: 600 17px/24px var(--face); font-stretch: 112%; }
+.maker b { font-weight: inherit; color: var(--violet-text); }
+.now { max-width: 30ch; margin-top: 16px; color: var(--dim); }
+.spec > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 24px; }
+.spec dt { color: var(--dim); }
+/* A map of the page. site.js makes the long parts wider. */
+.foot > .map { padding-top: 32px; }
+.map ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.map a, .foot-end { font-size: 14px; line-height: 44px; color: var(--dim); }
+.map a { position: relative; display: block; border-top: 1px solid var(--rim); text-decoration: none; transition: color 0.2s, border-color 0.2s; }
+.foot-end { display: flex; justify-content: space-between; gap: 24px; padding-top: 16px; padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+.foot-end a { min-width: 44px; text-underline-offset: 4px; transition: color 0.2s; }
