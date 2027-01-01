@@ -18,14 +18,17 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/tile.svg" type="image/svg+xml">
 <script>
-  // Dark unless this visitor chose light before, and moving unless they paused it.
+  // Dark unless this visitor chose light before, and moving unless they paused it. Where the device asks for less motion nothing moves, unless they chose to play it.
   (function (root) {
     root.classList.add("js");
+    var play = /[?&]motion=yes/.test(location.search);
     try {
       if (localStorage.theme === "light") { root.dataset.theme = "light"; document.querySelector("[name=theme-color]").content = "#f2f2f2"; }
       if (localStorage.still) root.classList.add("still");
+      if (localStorage.motion) play = true;
     } catch (e) {}
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (play) root.classList.add("motion");
+    else if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     root.classList.add("run");
     // The opening plays for whoever comes in at the top. Further down it is a short one: the logo is there for a moment, then the page.
     // motion.js plays it, and if that never happens the page opens by itself.
@@ -107,6 +110,7 @@
   <i class="read" aria-hidden="true"></i>
 </header>
 <p class="turn">Swipe to turn pages</p>
+<button class="turn go" type="button">Play motion</button>
 <main>
 <div class="act first"><section class="hero" id="top" aria-labelledby="name">
   <div class="scene" data-scene="bath" aria-hidden="true"></div>
@@ -327,10 +331,10 @@
   <h2 class="title" id="experience-name">Working, studying and teaching since 2017.</h2>
   <div class="time-line panel" data-core>
     <p class="axis label" aria-hidden="true"><span><b>20</b>17</span><span><b>20</b>18</span><span><b>20</b>19</span><span><b>20</b>20</span><span><b>20</b>21</span><span><b>20</b>22</span><span><b>20</b>23</span><span><b>20</b>24</span><span><b>20</b>25</span><span><b>20</b>26</span><span><b>20</b>27</span></p>
-    <ol class="jobs"><li style="--n: 1"><div class="job"><h3>IT support, part-time</h3><p class="place">A college in Davao de Oro</p><p class="label">2026 to now</p></div><p>Technical support for the whole school.</p><div class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="done" style="opacity: 1.00"></i><i></i></div></li>
-    <li style="--n: 2"><div class="job"><h3>Freelance developer</h3><p class="place">Theria Solutions</p><p class="label">2025 to now</p></div><p>First a flood alarm, built with an Arduino. Then systems for college offices.</p><div class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="done" style="opacity: 0.92"></i><i class="done" style="opacity: 1.00"></i><i></i></div></li>
-    <li style="--n: 3"><div class="job"><h3>BS Information Technology</h3><p class="place">Graduating in August 2027</p><p class="label">2023 to 2027</p></div><p>Lead full-stack developer of the capstone team behind KnowingEye.</p><div class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="done" style="opacity: 0.75"></i><i class="done" style="opacity: 0.83"></i><i class="done" style="opacity: 0.92"></i><i class="done" style="opacity: 1.00"></i><i class="ahead"></i></div></li>
-    <li style="--n: 4"><div class="job"><h3>Private tutor</h3><p class="place">Elementary and high school students</p><p class="label">2017 to 2022</p></div><p>Six years of explaining hard things simply.</p><div class="steps" aria-hidden="true"><i class="done" style="opacity: 0.24"></i><i class="done" style="opacity: 0.33"></i><i class="done" style="opacity: 0.41"></i><i class="done" style="opacity: 0.50"></i><i class="done" style="opacity: 0.58"></i><i class="done" style="opacity: 0.66"></i><i></i><i></i><i></i><i></i><i></i></div></li></ol>
+    <ol class="jobs"><li style="--n: 1"><div class="job"><h3>IT support, part-time</h3><p class="place">A college in Davao de Oro</p><p class="label">2026 to now</p></div><p>Technical support for the whole school.</p><div class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="done" style="opacity: 0.92"></i><i class="done" style="opacity: 1.00"></i></div></li>
+    <li style="--n: 2"><div class="job"><h3>Freelance developer</h3><p class="place">Theria Solutions</p><p class="label">2025 to now</p></div><p>First a flood alarm, built with an Arduino. Then systems for college offices.</p><div class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="done" style="opacity: 0.85"></i><i class="done" style="opacity: 0.92"></i><i class="done" style="opacity: 1.00"></i></div></li>
+    <li style="--n: 3"><div class="job"><h3>BS Information Technology</h3><p class="place">Graduating in August 2027</p><p class="label">2023 to 2027</p></div><p>Lead full-stack developer of the capstone team behind KnowingEye.</p><div class="steps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="done" style="opacity: 0.69"></i><i class="done" style="opacity: 0.77"></i><i class="done" style="opacity: 0.85"></i><i class="done" style="opacity: 0.92"></i><i class="done" style="opacity: 1.00"></i></div></li>
+    <li style="--n: 4"><div class="job"><h3>Private tutor</h3><p class="place">Elementary and high school students</p><p class="label">2017 to 2022</p></div><p>Six years of explaining hard things simply.</p><div class="steps" aria-hidden="true"><i class="done" style="opacity: 0.24"></i><i class="done" style="opacity: 0.31"></i><i class="done" style="opacity: 0.39"></i><i class="done" style="opacity: 0.47"></i><i class="done" style="opacity: 0.54"></i><i class="done" style="opacity: 0.62"></i><i></i><i></i><i></i><i></i><i></i></div></li></ol>
   </div>
   </div></div>
 </section>
@@ -467,10 +471,10 @@
 <footer class="foot">
   <div class="foot-top">
     <div><p class="maker"><svg class="mark" viewBox="14 10 247 290" aria-hidden="true"><g class="frame"><path class="b1" pathLength="1" d="M104 27L31 89L31 182"/><path class="b2" pathLength="1" d="M171 283L244 221L244 128"/></g><path class="t" d="M82 91L210 91L195 122L153 122L153 228L123 242L123 122L67 122Z"/></svg><span>Theria <b>Solutions</b></span></p><p class="now">Finishing my IT degree. Already working in IT support.</p></div>
-    <dl class="spec"><div><dt>Based in</dt><dd>Davao de Oro, Philippines</dd></div><div><dt>Hours</dt><dd>Weekdays, 9 to 6</dd></div><div><dt>Made with</dt><dd>JavaScript, GSAP and WebGL</dd></div><div><dt>Updated</dt><dd>December 2026</dd></div></dl>
+    <dl class="spec"><div><dt>Based in</dt><dd>Davao de Oro, Philippines</dd></div><div><dt>Hours</dt><dd>Weekdays, 9 to 6</dd></div><div><dt>Made with</dt><dd>JavaScript, GSAP and WebGL</dd></div><div><dt>Updated</dt><dd>January 2027</dd></div></dl>
   </div>
   <nav class="map" aria-label="All parts of the page"><ul><li><a href="#projects">Projects</a></li><li><a href="#prices">Prices</a></li><li><a href="#how-i-work">How I work</a></li><li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#tools">Tools</a></li><li><a href="#highlights">Highlights</a></li><li><a href="#certificates">Certificates</a></li><li><a href="#contact">Contact</a></li></ul></nav>
-  <div class="foot-end"><p>Twixt Tamera, 2026</p><a href="#top">Back to the top</a></div>
+  <div class="foot-end"><p>Twixt Tamera, 2027</p><a href="#top">Back to the top</a></div>
 </footer>
 <dialog class="ticket" aria-labelledby="ticket-name"><p class="label">Attendance</p><h2 class="title" id="ticket-name" tabindex="-1"></h2><p class="lead"></p><form method="dialog"><button class="button main">Close</button></form></dialog>
 </body>

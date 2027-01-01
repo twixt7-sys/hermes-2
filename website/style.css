@@ -654,9 +654,13 @@ html:not(.js) .letter:not([action]) { display: none; }
 .turn:not(.on) { visibility: hidden; opacity: 0; }
 .turn::before, .turn::after { content: ""; width: 6px; height: 8px; background: var(--violet); clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .turn::before { transform: scaleX(-1); }
+/* Where the device asks for less motion, a button stands there instead. It plays everything anyway. */
+.turn.go { display: flex; height: max(48px, var(--band) + 2px); border-color: #a47dff; background: #5a2bcc; color: #ffffff; font: 600 16px/24px var(--sans); pointer-events: auto; }
+.turn.go::before { width: 9px; height: 12px; background: currentColor; transform: none; }
+.turn.go::after { display: none; }
 /* The keys work on a computer too, but nothing says so there: the owner wants no note about them. */
 @media (hover: hover) and (pointer: fine) { .turn { display: none; } }
-@media print { .turn { display: none; } }
+@media print { .turn, .turn.go { display: none; } }
 
 /* ---- Pointers */
 
@@ -991,12 +995,15 @@ figure.quote { display: grid; gap: 16px; padding: 48px; background: var(--deep);
 
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.35s; }
 
+/* Less motion: everything is simply there. Whoever plays it anyway gets the class "motion", and the button in the bar goes back. */
 @media (prefers-reduced-motion: reduce) {
-  .moved:not(.lenis) { scroll-behavior: auto; }
-  *, ::before, ::after, ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; transition: none !important; }
-  .js .pick > :is(img, .code) { filter: none !important; }
-  .js .ring { opacity: 1; rotate: 0deg; scale: 1; }
-  .hush { display: none; }
+  html.moved:not(.lenis, .motion) { scroll-behavior: auto; }
+  html:not(.motion), html:not(.motion) *, html:not(.motion) ::before, html:not(.motion) ::after { animation: none !important; transition: none !important; }
+  html:not(.motion)::view-transition-old(root), html:not(.motion)::view-transition-new(root) { animation: none !important; }
+  html:not(.motion) .pick > :is(img, .code) { filter: none !important; }
+  html:not(.motion) .ring { opacity: 1; rotate: 0deg; scale: 1; }
+  html:not(.motion) .hush .moving { display: none; }
+  html:not(.motion) .hush .paused { display: block; }
 }
 
 /* On paper: black on white, everything developed, and no bar on every page. */

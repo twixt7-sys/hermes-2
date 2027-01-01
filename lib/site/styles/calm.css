@@ -8,10 +8,13 @@
 
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.35s; }
 
+/* Less motion: everything is simply there. Whoever plays it anyway gets the class "motion", and the button in the bar goes back. */
 @media (prefers-reduced-motion: reduce) {
-  .moved:not(.lenis) { scroll-behavior: auto; }
-  *, ::before, ::after, ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; transition: none !important; }
-  .js .pick > :is(img, .code) { filter: none !important; }
-  .js .ring { opacity: 1; rotate: 0deg; scale: 1; }
-  .hush { display: none; }
+  html.moved:not(.lenis, .motion) { scroll-behavior: auto; }
+  html:not(.motion), html:not(.motion) *, html:not(.motion) ::before, html:not(.motion) ::after { animation: none !important; transition: none !important; }
+  html:not(.motion)::view-transition-old(root), html:not(.motion)::view-transition-new(root) { animation: none !important; }
+  html:not(.motion) .pick > :is(img, .code) { filter: none !important; }
+  html:not(.motion) .ring { opacity: 1; rotate: 0deg; scale: 1; }
+  html:not(.motion) .hush .moving { display: none; }
+  html:not(.motion) .hush .paused { display: block; }
 }

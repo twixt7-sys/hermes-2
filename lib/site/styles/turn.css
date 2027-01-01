@@ -4,6 +4,10 @@
 .turn:not(.on) { visibility: hidden; opacity: 0; }
 .turn::before, .turn::after { content: ""; width: 6px; height: 8px; background: var(--violet); clip-path: polygon(0 0, 100% 50%, 0 100%); }
 .turn::before { transform: scaleX(-1); }
+/* Where the device asks for less motion, a button stands there instead. It plays everything anyway. */
+.turn.go { display: flex; height: max(48px, var(--band) + 2px); border-color: #a47dff; background: #5a2bcc; color: #ffffff; font: 600 16px/24px var(--sans); pointer-events: auto; }
+.turn.go::before { width: 9px; height: 12px; background: currentColor; transform: none; }
+.turn.go::after { display: none; }
 /* The keys work on a computer too, but nothing says so there: the owner wants no note about them. */
 @media (hover: hover) and (pointer: fine) { .turn { display: none; } }
-@media print { .turn { display: none; } }
+@media print { .turn, .turn.go { display: none; } }

@@ -19,15 +19,17 @@ const later = (work) => requestAnimationFrame(() => setTimeout(() => (window.req
 (() => {
   const root = document.documentElement;
   const one = (selector, from = document) => from.querySelector(selector), every = (selector, from = document) => [...from.querySelectorAll(selector)];
-  const calm = matchMedia("(prefers-reduced-motion: reduce)"), narrow = matchMedia("(max-width: 1023px)"), small = matchMedia("(max-width: 699px)"), mouse = matchMedia("(hover: hover) and (pointer: fine)");
+  const less = matchMedia("(prefers-reduced-motion: reduce)"), narrow = matchMedia("(max-width: 1023px)"), small = matchMedia("(max-width: 699px)"), mouse = matchMedia("(hover: hover) and (pointer: fine)");
   const clamp = (n, low, high) => Math.min(high, Math.max(low, n)), mix = (a, b, t) => a + (b - a) * t;
   // The same "random" numbers on every visit
   const chance = (n) => { let t = Math.imul(n + 0x6d2b79f5, 0x2c1b3c6d); t = Math.imul(t ^ (t >>> 15), 0x297a2d39 | 1); return ((t ^ (t >>> 13)) >>> 0) / 4294967296; };
   const step = (a, b, n) => { const t = clamp((n - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
   // Tells "act" whether an element is in the window, or within "margin" of it.
   const watch = (el, act, margin = "0px") => { const eye = new IntersectionObserver((seen) => act(seen.at(-1).isIntersecting, eye), { rootMargin: margin }); eye.observe(el); };
+  // The device asks for less motion, and nobody chose to play it anyway.
+  const calm = () => less.matches && !root.classList.contains("motion");
   // The visitor can stop everything that moves by itself.
-  const still = () => root.classList.contains("still") || calm.matches;
+  const still = () => root.classList.contains("still") || calm();
 
   // ---- Arriving. The four chosen frames get their colors once the film is there, or after a moment without it.
 
@@ -95,9 +97,10 @@ const later = (work) => requestAnimationFrame(() => setTimeout(() => (window.req
   // Fields, and whatever scrolls sideways itself, keep their own keys and swipes.
   const taken = (el) => { for (let at = el; at && at !== document.body; at = at.parentElement) if (at.matches?.("input, select, textarea, [contenteditable]") || (at.scrollWidth > at.clientWidth && /auto|scroll/.test(getComputedStyle(at).overflowX))) return true; return false; };
   // It goes there with a link, like the ones in the bar. So the address, the way it travels and the back button are the same.
-  const hint = one(".turn");
+  const hint = one(".turn:not(.go)"), go = one(".go");
   let known = false;
-  const hinted = () => hint?.classList.toggle("on", !known && scrollY < innerHeight * 0.27);
+  // Where nothing moves, the way to change that comes first.
+  const hinted = () => { const early = scrollY < innerHeight * 0.27; go.classList.toggle("on", early && calm()); hint.classList.toggle("on", early && !known && !calm()); };
   try { known = !!localStorage.turned; } catch { /* Private window */ }
   const turnPage = (by) => {
     const goal = pages[(bound?.until > performance.now() ? bound.i : pageAt()) + by];
@@ -160,13 +163,29 @@ const later = (work) => requestAnimationFrame(() => setTimeout(() => (window.req
       themeColor.content = getComputedStyle(root).getPropertyValue("--page").trim();
       remember("theme", next);
     };
-    document.startViewTransition && !calm.matches ? document.startViewTransition(change) : change();
+    document.startViewTransition && !calm() ? document.startViewTransition(change) : change();
   });
 
   const hush = one(".hush");
-  const quiet = (on) => { root.classList.toggle("still", on); hush.ariaPressed = String(on); };
+  const quiet = (on) => { root.classList.toggle("still", on); hush.ariaPressed = String(on || calm()); };
   quiet(root.classList.contains("still"));
-  hush.addEventListener("click", () => { quiet(!root.classList.contains("still")); remember("still", root.classList.contains("still") ? "yes" : ""); });
+  // Where the device asks for less motion, the page begins again: with everything that moves, or without any of it. A browser that remembers nothing is told by the address.
+  const play = (on) => {
+    remember("motion", on ? "yes" : "");
+    remember("still", "");
+    const to = new URL(location.href);
+    let kept = false;
+    try { kept = !!localStorage.motion; } catch { /* Private window */ }
+    to.searchParams.delete("motion");
+    if (on && !kept) to.searchParams.set("motion", "yes");
+    if (to.href === location.href) location.reload(); else location.replace(to);
+  };
+  go.addEventListener("click", () => play(true));
+  hush.addEventListener("click", () => {
+    if (less.matches) return play(calm());
+    quiet(!root.classList.contains("still"));
+    remember("still", root.classList.contains("still") ? "yes" : "");
+  });
 
   // ---- The moving backgrounds, and the things that go round
 
@@ -180,7 +199,7 @@ const later = (work) => requestAnimationFrame(() => setTimeout(() => (window.req
     const long = map.map((link) => document.getElementById(link.hash.slice(1))?.offsetHeight ?? 0), all = long.reduce((sum, one) => sum + one, 0);
     map.forEach((link, i) => link.parentElement.style.setProperty("--part", (long[i] / all).toFixed(3)));
   }, "50%");
-  if (!calm.matches && typeof scenes !== "undefined") {
+  if (!calm() && typeof scenes !== "undefined") {
     const letter = one(".card");
     const middles = {
       bath: (w, h) => [w / 2, h / 2, Math.max(300, Math.min(w, h) / 2)],

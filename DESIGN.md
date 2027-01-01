@@ -124,7 +124,7 @@ The numbers with a name (`--page`, `--line`, `--title` and so on) stand at the t
 83. Light and dark melt into each other in a third of a second.
 84. Animate position, size, shape and see-through, so the graphics card does the work. Only headlines stretch, and only a few at a time.
 85. Stop drawing when nothing changes or nobody can see it. The page must not drain a battery or stutter on an office laptop.
-86. If someone asked their computer for less motion, everything is simply there. **✓**
+86. If someone asked their device for less motion, everything is simply there. Some phones ask for it without their owner knowing. So a button on the first screen, and the one in the bar, play it anyway, and the page remembers. **✓**
 87. Never block scrolling, never snap, never turn the wheel into something sideways. A part stays in the window while the scroll goes through it, and every turn of the wheel moves something. When the window is too low for a part, it scrolls past like on any page. Projects that lie below each other instead of on the deck are uncovered with the same slanted edge, so no phone goes without it.
 88. The pointer does something only where it means something: over a big picture it is a round magnifying glass, and in the liquid it makes waves.
 
