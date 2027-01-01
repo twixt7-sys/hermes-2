@@ -2,6 +2,7 @@
 // and if website/ is up to date. How the page looks is tested by "node hermes.mjs check".
 
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
@@ -147,4 +148,13 @@ test("the page moves by itself on every device, until somebody makes it still", 
   }
   assert.equal(classes(true, { stored: { motion: "no" } }), "js");
   assert.equal(classes(true, { search: "?motion=no", blocked: true }), "js");
+});
+
+// How it behaves in a window was measured by hand, from 320 by 480 pixels up. This only keeps the two files together.
+test("on a low phone the projects move their text together before they give up staying in place", () => {
+  const motion = readFileSync(join(ROOT, "website/motion.js"), "utf8"), style = compose(ROOT)["style.css"];
+  for (const name of ["tight", "tighter"]) {
+    assert.match(motion, new RegExp(`classList\\.toggle\\("${name}"`));
+    assert.match(style, new RegExp(`\\.${name} \\.(told|more)`));
+  }
 });

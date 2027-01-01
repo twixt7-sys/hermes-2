@@ -226,9 +226,15 @@
   const pile = one(".pile"), stack = one(".stack"), deck = one(".deck");
   if (deck) soonest(() => {
     const cards = [...deck.children], titles = cards.map((card) => one(".title", card)), glasses = cards.map((card) => one(".glass", card)), turns = cards.map(turner), blade = deck.appendChild(Object.assign(document.createElement("i"), { className: "blade", ariaHidden: "true" }));
-    // How long each one stays, in windows, and how long the next one takes to come.
-    const stay = cards.map((card) => 0.14 + 0.19 * card.steps), COME = 0.5, LAST = 0.12;
-    const begins = stay.map((_, i) => stay.slice(0, i).reduce((all, n) => all + n + COME, 0)), total = begins.at(-1) + stay.at(-1) + LAST;
+    // How long each one stays, in windows, and how long the next one takes to come. One swipe of a thumb goes much further than one turn of the wheel, so on a phone every project stays longer.
+    const COME = 0.5, LAST = 0.12, phone = matchMedia("(max-width: 699px)");
+    let stay, begins, total;
+    const plan = () => {
+      stay = cards.map((card) => (phone.matches ? 0.26 + 0.34 * card.steps : 0.14 + 0.19 * card.steps));
+      begins = stay.map((_, i) => stay.slice(0, i).reduce((all, n) => all + n + COME, 0));
+      total = begins.at(-1) + stay.at(-1) + LAST;
+    };
+    plan();
     let put = 0, high = 0, w = 0, unit = 1, on = false, runs = [];
     const start = () => top(pile) - put;
     // The edge runs from the lower right corner to the upper left one. "c" is where it is: every point with 62x + 73y = c lies on it.
@@ -279,14 +285,17 @@
       if (paper.matches) return;
       const bar = one(".top").offsetHeight, room = tallness() - bar;
       pile.classList.add("staged");
+      plan();
       // A name that is still narrow may take fewer lines than it will at its full width.
       const narrow = titles.map((title) => title.style.fontStretch);
       titles.forEach((title) => (title.style.fontStretch = ""));
+      // On a phone the picture gets what the text leaves. There has to be something left, so on a low phone the text moves together, in two steps, until the picture has room.
+      const fit = (least) => deck.offsetHeight <= room && cards.every((card, i) => glasses[i].offsetHeight >= least && one(".told", card).scrollHeight <= one(".told", card).clientHeight + 1);
+      const fits = (phone.matches ? [150, 120, 96] : [150]).some((least, step) => { pile.classList.toggle("tight", step > 0); pile.classList.toggle("tighter", step > 1); return fit(least); });
+      if (!fits) pile.classList.remove("tight", "tighter");
       high = deck.offsetHeight; w = deck.offsetWidth; unit = tallness();
       // The headline stays too when there is room for it.
       const all = stack.offsetHeight, from = all - high;
-      // On a phone the picture gets what the text leaves. There has to be something left.
-      const fits = high <= room && cards.every((card, i) => glasses[i].offsetHeight >= 150 && one(".told", card).scrollHeight <= one(".told", card).clientHeight + 1);
       titles.forEach((title, i) => (title.style.fontStretch = narrow[i]));
       put = Math.round(all <= room ? bar + (room - all) / 2 : bar + (room - high) / 2 - from);
       if (fits) { stack.style.setProperty("--rest", `${put}px`); pile.style.height = `${Math.round(all + total * unit)}px`; }
