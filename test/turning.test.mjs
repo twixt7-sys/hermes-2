@@ -1,23 +1,21 @@
 // Turning pages with the left and right keys, or with a swipe. What a key or a finger does is tested in a browser by rule 98, with "node hermes.mjs check".
 
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { compose } from "../lib/build.mjs";
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), ".."), files = compose(ROOT), html = files["index.html"], script = readFileSync(join(ROOT, "website/site.js"), "utf8");
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), ".."), files = compose(ROOT), html = files["index.html"];
 
-test("the note about it is there once, for fingers only: nothing is said about the keys", () => {
+test("the note on the first screen says to scroll, for fingers only: nothing is said about keys or swipes", () => {
   const notes = html.match(/<p class="turn">.*?<\/p>/g);
   assert.equal(notes.length, 1);
-  assert.match(notes[0], />Swipe[^<]*</);
-  assert.doesNotMatch(html, /arrow keys/i);
+  assert.match(notes[0], />Scroll down</);
+  assert.doesNotMatch(html, /arrow keys|swipe/i);
   assert.match(files["style.css"], /@media \(hover: hover\) and \(pointer: fine\) \{ \.turn \{ display: none/);
-  // Without scripts nothing turns, so nothing says it does.
+  // Without scripts nothing would take it away again, so it is not there.
   assert.match(files["style.css"], /\.turn:not\(\.on\) \{ visibility: hidden/);
-  assert.match(script, /remember\("turned", "yes"\)/);
 });
 
 test("every project can be a page: it has an address of its own", () => {

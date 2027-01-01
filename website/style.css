@@ -648,19 +648,14 @@ html:not(.js) .letter:not([action]) { display: none; }
 .ticket .lead { max-width: 32ch; font: 400 20px/30px var(--sans); }
 @keyframes appear { from { opacity: 0; } }
 
-/* ---- Turning the page: a small note over the end of the row of roles, on phones and tablets only. It stands there on the first screen, until somebody has turned a page. site.js shows it. */
+/* ---- The way on: a small note over the end of the row of roles, on phones and tablets only. It stands there on the first screen and goes as soon as somebody scrolls. site.js shows it. */
 
 .turn { position: fixed; z-index: 4; right: 0; bottom: 0; display: flex; align-items: center; gap: 12px; height: calc(var(--band) + 2px); padding: 0 max(var(--pad), calc((100% - var(--wide)) / 2 + var(--pad))) 0 16px; border: solid var(--line); border-width: 1px 0 1px 1px; background: var(--page); color: var(--text); font: 500 13px/24px var(--face); white-space: nowrap; pointer-events: none; transition: opacity 0.3s, visibility 0.3s; }
 .turn:not(.on) { visibility: hidden; opacity: 0; }
-.turn::before, .turn::after { content: ""; width: 6px; height: 8px; background: var(--violet); clip-path: polygon(0 0, 100% 50%, 0 100%); }
-.turn::before { transform: scaleX(-1); }
-/* Where the device asks for less motion, a button stands there instead. It plays everything anyway. */
-.turn.go { display: flex; height: max(48px, var(--band) + 2px); border-color: #a47dff; background: #5a2bcc; color: #ffffff; font: 600 16px/24px var(--sans); pointer-events: auto; }
-.turn.go::before { width: 9px; height: 12px; background: currentColor; transform: none; }
-.turn.go::after { display: none; }
+.turn::after { content: ""; width: 8px; height: 6px; background: var(--violet); clip-path: polygon(0 0, 100% 0, 50% 100%); }
 /* The keys work on a computer too, but nothing says so there: the owner wants no note about them. */
 @media (hover: hover) and (pointer: fine) { .turn { display: none; } }
-@media print { .turn, .turn.go { display: none; } }
+@media print { .turn { display: none; } }
 
 /* ---- Pointers */
 
@@ -995,7 +990,7 @@ figure.quote { display: grid; gap: 16px; padding: 48px; background: var(--deep);
 
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.35s; }
 
-/* Less motion: everything is simply there. Whoever plays it anyway gets the class "motion", and the button in the bar goes back. */
+/* Less motion: everything is simply there. That is for whoever made the page still with the button in the bar, and for a page without scripts. Everybody else has the class "motion". */
 @media (prefers-reduced-motion: reduce) {
   html.moved:not(.lenis, .motion) { scroll-behavior: auto; }
   html:not(.motion), html:not(.motion) *, html:not(.motion) ::before, html:not(.motion) ::after { animation: none !important; transition: none !important; }

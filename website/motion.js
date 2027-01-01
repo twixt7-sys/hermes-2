@@ -1,7 +1,7 @@
 // The opening, and what happens while you scroll. The scroll is the time of a film: every scene is set by how far you are, forwards and backwards.
 // The page stops at each of its parts, goes through what is in it, and only then moves on.
 // Made with GSAP (ScrollTrigger and SplitText) and Lenis, which lie in website/vendor. Without them, or when the visitor
-// asked for less movement and did not choose to play it, nothing here runs and the page simply stands there, complete.
+// asked for less movement and made the page still, nothing here runs and the page simply stands there, complete.
 (() => {
   const root = document.documentElement;
   if ((matchMedia("(prefers-reduced-motion: reduce)").matches && !root.classList.contains("motion")) || [typeof gsap, typeof ScrollTrigger, typeof SplitText, typeof Lenis].includes("undefined")) { root.classList.remove("run", "opening"); return; }

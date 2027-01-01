@@ -129,18 +129,22 @@ test("a sample is never counted as a project", () => {
   assert.equal(real(data.projects), real(data.projects.filter((project) => !project.example)));
 });
 
-test("less motion is respected, until the visitor plays it anyway", () => {
+test("the page moves by itself on every device, until somebody makes it still", () => {
   const html = page(), [, script] = html.match(/<script>\s*(\/\/ Dark unless[\s\S]*?)<\/script>/);
   const classes = (less, { stored = {}, search = "", blocked = false } = {}) => {
-    const names = new Set(), root = { classList: { add: (name) => names.add(name), contains: (name) => names.has(name) }, dataset: {}, style: { setProperty() {} } };
+    const names = new Set(), root = { classList: { add: (...added) => added.forEach((name) => names.add(name)), contains: (name) => names.has(name) }, dataset: {}, style: { setProperty() {} } };
     const world = { document: { documentElement: root }, location: { hash: "", search }, matchMedia: () => ({ matches: less }), performance: { getEntriesByType: () => [] }, requestAnimationFrame() {}, sessionStorage: {}, innerWidth: 390 };
     Object.defineProperty(world, "localStorage", { enumerable: true, get() { if (blocked) throw new Error("blocked"); return stored; } });
     new Function("world", `with (world) { ${script} }`)(world);
     return [...names].join(" ");
   };
-  assert.equal(classes(false), "js run opening");
-  assert.equal(classes(true), "js");
-  assert.equal(classes(true, { stored: { motion: "yes" } }), "js motion run opening");
-  assert.equal(classes(true, { search: "?motion=yes", blocked: true }), "js motion run opening");
-  assert.match(html, /<button class="turn go" type="button">Play motion<\/button>/);
+  // "true" is a device that asks for less motion.
+  for (const less of [false, true]) {
+    assert.equal(classes(less), "js motion run opening");
+    assert.equal(classes(less, { blocked: true }), "js motion run opening");
+    // Whoever tapped the button of an earlier version has this.
+    assert.equal(classes(less, { stored: { motion: "yes" } }), "js motion run opening");
+  }
+  assert.equal(classes(true, { stored: { motion: "no" } }), "js");
+  assert.equal(classes(true, { search: "?motion=no", blocked: true }), "js");
 });

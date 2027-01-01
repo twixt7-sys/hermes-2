@@ -269,7 +269,7 @@ The lines are made from the corners of the logo in `lib/brand.mjs`, which also c
 
 ### Turning pages
 
-On a computer the left and right keys go to the part before or after, on a phone a swipe to the side does. A page is a part from the bar, and under Projects every project is one. New parts and projects are included by themselves. On phones and tablets a note on the first screen ("Swipe to turn pages") says so. On a computer nothing mentions the keys. The note goes away for good once somebody has turned a page. To see it again, delete `turned` from the site's storage in the browser, or open a private window. The code is in `website/site.js` under "Turning the page", the look of the note in `lib/site/styles/turn.css`, its words in `lib/site/frame.mjs`.
+On a computer the left and right keys go to the part before or after, on a phone a swipe to the side does. A page is a part from the bar, and under Projects every project is one. New parts and projects are included by themselves. Nothing on the page mentions it. The code is in `website/site.js` under "Turning the page". On phones and tablets a note on the first screen says "Scroll down". It goes as soon as somebody scrolls, and is back at the top of the page. Its look is in `lib/site/styles/turn.css`, its words in `lib/site/frame.mjs`.
 
 ### Pictures that do not update by themselves
 

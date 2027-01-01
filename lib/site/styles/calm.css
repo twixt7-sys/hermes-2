@@ -8,7 +8,7 @@
 
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.35s; }
 
-/* Less motion: everything is simply there. Whoever plays it anyway gets the class "motion", and the button in the bar goes back. */
+/* Less motion: everything is simply there. That is for whoever made the page still with the button in the bar, and for a page without scripts. Everybody else has the class "motion". */
 @media (prefers-reduced-motion: reduce) {
   html.moved:not(.lenis, .motion) { scroll-behavior: auto; }
   html:not(.motion), html:not(.motion) *, html:not(.motion) ::before, html:not(.motion) ::after { animation: none !important; transition: none !important; }

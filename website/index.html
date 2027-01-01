@@ -18,18 +18,17 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="images/tile.svg" type="image/svg+xml">
 <script>
-  // Dark unless this visitor chose light before, and moving unless they paused it. Where the device asks for less motion nothing moves, unless they chose to play it.
+  // Dark unless this visitor chose light before, and moving unless they paused it. It moves on devices that ask for less motion too, until somebody makes the page still there.
   (function (root) {
     root.classList.add("js");
-    var play = /[?&]motion=yes/.test(location.search);
+    var calm = /[?&]motion=no/.test(location.search);
     try {
       if (localStorage.theme === "light") { root.dataset.theme = "light"; document.querySelector("[name=theme-color]").content = "#f2f2f2"; }
       if (localStorage.still) root.classList.add("still");
-      if (localStorage.motion) play = true;
+      if (localStorage.motion === "no") calm = true;
     } catch (e) {}
-    if (play) root.classList.add("motion");
-    else if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    root.classList.add("run");
+    if (calm && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    root.classList.add("motion", "run");
     // The opening plays for whoever comes in at the top. Further down it is a short one: the logo is there for a moment, then the page.
     // motion.js plays it, and if that never happens the page opens by itself.
     var came = (performance.getEntriesByType("navigation")[0] || {}).type, below = 0;
@@ -109,8 +108,7 @@
   </div>
   <i class="read" aria-hidden="true"></i>
 </header>
-<p class="turn">Swipe to turn pages</p>
-<button class="turn go" type="button">Play motion</button>
+<p class="turn">Scroll down</p>
 <main>
 <div class="act first"><section class="hero" id="top" aria-labelledby="name">
   <div class="scene" data-scene="bath" aria-hidden="true"></div>
